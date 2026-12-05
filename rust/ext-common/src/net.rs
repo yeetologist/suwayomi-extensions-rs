@@ -1,85 +1,25 @@
 use std::fmt::Write;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use suwayomi_source_api::SourceError;
+pub use suwayomi_source_api::{Http, Request, Response};
 
-#[derive(Debug, Clone, Default)]
-pub struct Request {
-    pub method: String,
-    pub url: String,
-    pub headers: Vec<(String, String)>,
-    pub body: Option<Vec<u8>>,
-}
-
-impl Request {
-    #[must_use]
-    pub fn get(url: impl Into<String>) -> Self {
-        Self {
-            method: "GET".to_owned(),
-            url: url.into(),
-            ..Self::default()
-        }
-    }
-
-    #[must_use]
-    pub fn post(url: impl Into<String>, body: Vec<u8>) -> Self {
-        Self {
-            method: "POST".to_owned(),
-            url: url.into(),
-            body: Some(body),
-            ..Self::default()
-        }
-    }
-
-    #[must_use]
-    pub fn header(mut self, name: &str, value: impl Into<String>) -> Self {
-        self.headers.push((name.to_owned(), value.into()));
-        self
-    }
-}
-
-#[derive(Debug, Clone)]
-pub struct Response {
-    pub code: u16,
-    pub url: String,
-    pub headers: Vec<(String, String)>,
-    pub body: Vec<u8>,
-}
-
-impl Response {
-    #[must_use]
-    pub fn header(&self, name: &str) -> Option<&str> {
-        self.headers
-            .iter()
-            .find(|(key, _)| key.eq_ignore_ascii_case(name))
-            .map(|(_, value)| value.as_str())
-    }
-
-    #[must_use]
-    pub fn text(&self) -> String {
-        String::from_utf8_lossy(&self.body).into_owned()
-    }
-
-    #[must_use]
-    pub fn is_success(&self) -> bool {
-        (200..300).contains(&self.code)
-    }
-
-    pub fn success(self) -> Result<Self, SourceError> {
-        if self.is_success() {
-            Ok(self)
-        } else {
-            Err(SourceError::Http { code: self.code })
-        }
-    }
-}
-
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub enum Net {
-    Live(reqwest::Client),
+    Host(Arc<dyn Http>),
     Tape(PathBuf),
+}
+
+impl std::fmt::Debug for Net {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Host(_) => formatter.write_str("Net::Host"),
+            Self::Tape(dir) => formatter.debug_tuple("Net::Tape").field(dir).finish(),
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -90,61 +30,12 @@ struct TapeMeta {
 }
 
 impl Net {
-    pub fn live(user_agent: &str) -> Result<Self, SourceError> {
-        reqwest::Client::builder()
-            .user_agent(user_agent)
-            .cookie_store(true)
-            .build()
-            .map(Self::Live)
-            .map_err(|error| SourceError::Other(error.to_string()))
-    }
-
     pub async fn send(&self, request: Request) -> Result<Response, SourceError> {
         match self {
-            Self::Live(client) => live(client, request).await,
+            Self::Host(http) => http.send(request).await,
             Self::Tape(dir) => tape(dir, &request),
         }
     }
-}
-
-async fn live(client: &reqwest::Client, request: Request) -> Result<Response, SourceError> {
-    let method = reqwest::Method::from_bytes(request.method.as_bytes())
-        .map_err(|error| SourceError::Other(error.to_string()))?;
-    let mut builder = client.request(method, &request.url);
-    for (name, value) in &request.headers {
-        builder = builder.header(name, value);
-    }
-    if let Some(body) = request.body {
-        builder = builder.body(body);
-    }
-    let response = builder.send().await.map_err(|error| SourceError::Io {
-        host_unreachable: error.is_connect(),
-    })?;
-    let code = response.status().as_u16();
-    let url = response.url().to_string();
-    let headers = response
-        .headers()
-        .iter()
-        .map(|(name, value)| {
-            (
-                name.as_str().to_owned(),
-                String::from_utf8_lossy(value.as_bytes()).into_owned(),
-            )
-        })
-        .collect();
-    let body = response
-        .bytes()
-        .await
-        .map_err(|_| SourceError::Io {
-            host_unreachable: false,
-        })?
-        .to_vec();
-    Ok(Response {
-        code,
-        url,
-        headers,
-        body,
-    })
 }
 
 #[must_use]

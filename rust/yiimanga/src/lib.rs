@@ -4,7 +4,6 @@ mod parse;
 
 pub mod sites;
 
-use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
@@ -202,20 +201,13 @@ impl Yiimanga {
         ]
     }
 
-    async fn fetch_to_file(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
-        let content_type = response
-            .header("content-type")
-            .unwrap_or("application/octet-stream")
-            .to_owned();
-        let bytes = u64::try_from(response.body.len()).unwrap_or(u64::MAX);
-        std::fs::write(dest, &response.body).map_err(|_| SourceError::Io {
-            host_unreachable: false,
-        })?;
-        Ok(Fetched {
-            content_type,
-            bytes,
-        })
+    async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }
 
@@ -311,22 +303,21 @@ impl Source for Yiimanga {
     async fn fetch_image(
         &self,
         page: &Page,
-        dest: &Path,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = match &page.image_url {
             Some(url) if !url.is_empty() => url.clone(),
             _ => self.image_url(page).await?,
         };
-        let fetched = self.fetch_to_file(&url, dest).await?;
+        let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
             let _ = tx.send(100).await;
         }
         Ok(fetched)
     }
 
-    async fn fetch_thumbnail(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        self.fetch_to_file(url, dest).await
+    async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
+        self.fetch_to_file(url).await
     }
 
     async fn set_preference(
@@ -353,7 +344,7 @@ mod tests {
 
     #[test]
     fn list_urls_match_the_theme() -> Result<(), SourceError> {
-        let net = Net::Tape(Path::new("unused").to_path_buf());
+        let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
         let source = Yiimanga::new(sites::MANHWAGALAXY, net, clock);
         assert_eq!(
@@ -373,7 +364,7 @@ mod tests {
 
     #[tokio::test]
     async fn filters_stay_empty_without_filter_fetching() -> Result<(), SourceError> {
-        let net = Net::Tape(Path::new("unused").to_path_buf());
+        let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
         let source = Yiimanga::new(sites::MANHWADDICT, net, clock);
         assert_eq!(source.filters().await?, Vec::new());
@@ -382,7 +373,7 @@ mod tests {
 
     #[tokio::test]
     async fn filter_fetching_sites_show_the_hint_until_loaded() -> Result<(), SourceError> {
-        let net = Net::Tape(Path::new("unused-tape").to_path_buf());
+        let net = Net::Tape("unused-tape".into());
         let clock: Clock = Arc::new(|| 0);
         let source = Yiimanga::new(sites::HENTAI20LOL, net, clock);
         let filters = source.filters().await?;

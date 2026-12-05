@@ -6,7 +6,6 @@ mod site_key;
 mod site_keys;
 
 use std::collections::{HashMap, HashSet};
-use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -769,7 +768,6 @@ impl Source for Comix {
     async fn fetch_image(
         &self,
         page: &Page,
-        dest: &Path,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = match &page.image_url {
@@ -777,38 +775,25 @@ impl Source for Comix {
             _ => self.image_url(page).await?,
         };
         let clean_url = url.split('#').next().unwrap_or(&url);
-        let resp = self.net.send(Request::get(clean_url)).await?.success()?;
-        let content_type = resp
-            .header("content-type")
-            .unwrap_or("application/octet-stream")
-            .to_owned();
-        let bytes = u64::try_from(resp.body.len()).unwrap_or(u64::MAX);
-        std::fs::write(dest, &resp.body).map_err(|_| SourceError::Io {
-            host_unreachable: false,
-        })?;
+        let fetched = self
+            .net
+            .send(Request::get(clean_url))
+            .await?
+            .success()?
+            .into_fetched();
         if let Some(tx) = progress {
             let _ = tx.send(100).await;
         }
-        Ok(Fetched {
-            content_type,
-            bytes,
-        })
+        Ok(fetched)
     }
 
-    async fn fetch_thumbnail(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        let resp = self.net.send(Request::get(url)).await?.success()?;
-        let content_type = resp
-            .header("content-type")
-            .unwrap_or("application/octet-stream")
-            .to_owned();
-        let bytes = u64::try_from(resp.body.len()).unwrap_or(u64::MAX);
-        std::fs::write(dest, &resp.body).map_err(|_| SourceError::Io {
-            host_unreachable: false,
-        })?;
-        Ok(Fetched {
-            content_type,
-            bytes,
-        })
+    async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }
 

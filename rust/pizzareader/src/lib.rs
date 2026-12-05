@@ -1,4 +1,3 @@
-use std::path::Path;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -97,20 +96,13 @@ impl PizzaReader {
         format!("{}{}", self.site.base_url, chapter.url)
     }
 
-    async fn fetch_to_file(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
-        let content_type = response
-            .header("content-type")
-            .unwrap_or("application/octet-stream")
-            .to_owned();
-        let bytes = u64::try_from(response.body.len()).unwrap_or(u64::MAX);
-        std::fs::write(dest, &response.body).map_err(|_| SourceError::Io {
-            host_unreachable: false,
-        })?;
-        Ok(Fetched {
-            content_type,
-            bytes,
-        })
+    async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }
 
@@ -243,19 +235,18 @@ impl Source for PizzaReader {
     async fn fetch_image(
         &self,
         page: &Page,
-        dest: &Path,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = self.image_url(page).await?;
-        let fetched = self.fetch_to_file(&url, dest).await?;
+        let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
             let _ = tx.send(100).await;
         }
         Ok(fetched)
     }
 
-    async fn fetch_thumbnail(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        self.fetch_to_file(url, dest).await
+    async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
+        self.fetch_to_file(url).await
     }
 }
 

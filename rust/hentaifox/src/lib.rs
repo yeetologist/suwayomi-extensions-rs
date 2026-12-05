@@ -2,7 +2,6 @@ mod date;
 mod html;
 mod parse;
 
-use std::path::Path;
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -219,20 +218,13 @@ impl HentaiFox {
         }]
     }
 
-    async fn fetch_to_file(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        let resp = self.net.send(Request::get(url)).await?.success()?;
-        let content_type = resp
-            .header("content-type")
-            .unwrap_or("application/octet-stream")
-            .to_owned();
-        let bytes = u64::try_from(resp.body.len()).unwrap_or(u64::MAX);
-        std::fs::write(dest, &resp.body).map_err(|_| SourceError::Io {
-            host_unreachable: false,
-        })?;
-        Ok(Fetched {
-            content_type,
-            bytes,
-        })
+    async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }
 
@@ -512,21 +504,20 @@ impl Source for HentaiFox {
     async fn fetch_image(
         &self,
         page: &Page,
-        dest: &Path,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = match &page.image_url {
             Some(url) if !url.is_empty() => url.clone(),
             _ => self.image_url(page).await?,
         };
-        let fetched = self.fetch_to_file(&url, dest).await?;
+        let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
             let _ = tx.send(100).await;
         }
         Ok(fetched)
     }
 
-    async fn fetch_thumbnail(&self, url: &str, dest: &Path) -> Result<Fetched, SourceError> {
-        self.fetch_to_file(url, dest).await
+    async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
+        self.fetch_to_file(url).await
     }
 }
