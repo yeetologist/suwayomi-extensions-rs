@@ -130,6 +130,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "azora": {
+        "jar": "tachiyomi-ar.azora-v1.6.75.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "orionscans": {
+        "jar": "tachiyomi-en.orionscans-v1.6.29.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
