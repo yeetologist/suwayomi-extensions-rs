@@ -239,10 +239,15 @@ mod tests {
         let wasm = out.join("in");
         std::fs::create_dir_all(&wasm).unwrap();
         std::fs::write(wasm.join("yiimanga.wasm"), b"engine").unwrap();
-        std::fs::write(wasm.join("hentaifox.wasm"), b"fox").unwrap();
-        std::fs::write(wasm.join("comix.wasm"), b"comix").unwrap();
+        let rust = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+        for krate in std::fs::read_dir(&rust).unwrap().flatten() {
+            let name = krate.file_name().to_string_lossy().into_owned();
+            if name != "yiimanga" && krate.path().join("src/wasm.rs").is_file() {
+                std::fs::write(wasm.join(format!("{name}.wasm")), name).unwrap();
+            }
+        }
         let paths = Paths {
-            rust: PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(".."),
+            rust,
             wasm,
             out: out.clone(),
             base_url: "https://example.org/store".to_owned(),

@@ -12,13 +12,10 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 | store | 2026-12-06: `cargo run -p store -- <wasm-dir> <out> <base-url>` builds the signed index (engines with sites/*.json descriptors, standalone crates with extension.json); CI `.github/workflows/rust-store.yml` builds every crate with src/wasm.rs, signs with secret STORE_SIGNING_KEY and deploys to Pages; local end-to-end with the server verified |
 | comix | done 2026-12-05: 23/23 recorded cases, 3 unit tests (signing, decrypt), rquickjs + TS shims; 2026-12-05: reads the key from `secure-*.js` (signs `z|` + `~`, `x-enc: 3` raw-deflate body) and falls back to the old apicore/`x-enc: 2` path the tape was recorded on; live popular verified as comix.wasm; WAF challenge returns an error (ADR-006), no recorded case for it |
 | server wiring: registry prefers Rust ports, kill switch | done 2026-12-05 (server 984117c1): `rust/core/src/source/rust_ports.rs` registers HentaiFox (5 langs) and Comix at boot under their original ids; path deps on this repo (git dep fails on Windows path length); live smoke test not run |
-| wave 1: zeistmanga (cases: ar/manhatok, pt/duoscans) | claimed by opencode agent 2026-12-05, worktree ext-wt/zeistmanga, branch rust/zeistmanga |
-| wave 1: mangacatalog (cases: en/readichithewitchmangaonline, en/readberserkmanga) | claimed by opencode agent 2026-12-05, worktree ext-wt/mangacatalog, branch rust/mangacatalog |
 | yiimanga | done 2026-12-05: recorded cases pass, clippy pedantic clean; reviewed and merged by supervisor |
 | pizzareader | done 2026-12-05: all recorded cases pass (fmteam, phoenixscans), 8 unit tests, clippy pedantic clean, 8 sites (FMTEAM manga-URL override as a Site field) |
-| wave 1: foolslide (cases: en/deathtollscans, it/nifteam) | claimed by opencode agent 2026-12-05, worktree ext-wt/foolslide, branch rust/foolslide |
-| wave 2: madara (230 sites, 99 with no overrides) | open |
-| wave 2: mangathemesia (109 sites, 69 with no overrides) | open |
+
+| theme engine wave | done 2026-12-06: masonry, solomanga, mangacatalog, madara, foolslide, mangathemesia, zinmangaart, zeistmanga, uzaymanga, manga18, guya, rawspa, iken, zmanga, fansubscat as engines with sites/*.json (madara 158 of 230 sites, mangathemesia 95 of 109; sites needing interceptors, crypto or custom APIs listed in each agent report), every recorded case passes, wasm32 release builds, one site per theme installed from a locally signed store and browsed live through the server; pizzareader still a single-site crate |
 
 ## Blocked (ADR-014)
 (none yet)
