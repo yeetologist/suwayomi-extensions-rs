@@ -246,12 +246,13 @@ fn non_empty(text: String) -> Option<String> {
 mod tests {
     use super::*;
 
-    fn url() -> Url {
-        Url::parse("https://manhwaddict.com/manga/taming-my-stepsister/").unwrap()
+    fn url() -> Result<Url, SourceError> {
+        Url::parse("https://manhwaddict.com/manga/taming-my-stepsister/")
+            .map_err(|error| SourceError::Other(error.to_string()))
     }
 
     #[test]
-    fn manga_list_uses_the_heading_link() {
+    fn manga_list_uses_the_heading_link() -> Result<(), SourceError> {
         let doc = Html::parse_document(
             r#"
             <div class="latest-list">
@@ -272,7 +273,7 @@ mod tests {
             <div id="pagination"><ul><li class="next"><a href="/page/2/">&raquo;</a></li></ul></div>
             "#,
         );
-        let page = parse_manga_list(&doc, &url()).unwrap();
+        let page = parse_manga_list(&doc, &url()?)?;
         assert_eq!(page.mangas.len(), 2);
         assert_eq!(page.mangas[0].url, "/manga/a/");
         assert_eq!(page.mangas[0].title.as_deref(), Some("A"));
@@ -282,10 +283,11 @@ mod tests {
         );
         assert_eq!(page.mangas[1].url, "/manga/b/");
         assert!(page.has_next_page);
+        Ok(())
     }
 
     #[test]
-    fn details_follow_the_info_rows() {
+    fn details_follow_the_info_rows() -> Result<(), SourceError> {
         let doc = Html::parse_document(
             r#"
             <div class="post-title"><h1>Taming My Stepsister</h1></div>
@@ -315,7 +317,7 @@ mod tests {
             <div class="dsct"><p>One</p><p>Two</p></div>
             "#,
         );
-        let manga = parse_details(&doc, &url()).unwrap();
+        let manga = parse_details(&doc, &url()?)?;
         assert_eq!(manga.title.as_deref(), Some("Taming My Stepsister"));
         assert_eq!(manga.author.as_deref(), Some("Cocodore"));
         assert_eq!(manga.artist.as_deref(), Some("Cocodore"));
@@ -329,10 +331,11 @@ mod tests {
             manga.thumbnail_url.as_deref(),
             Some("https://manhwaddict.com/uploads/x.jpg")
         );
+        Ok(())
     }
 
     #[test]
-    fn chapters_take_the_name_link_and_date() {
+    fn chapters_take_the_name_link_and_date() -> Result<(), SourceError> {
         let doc = Html::parse_document(
             r#"
             <ul class="row-content-chapter">
@@ -343,17 +346,18 @@ mod tests {
             </ul>
             "#,
         );
-        let chapters = parse_chapters(&doc, &url()).unwrap();
+        let chapters = parse_chapters(&doc, &url()?)?;
         assert_eq!(chapters.len(), 2);
         assert_eq!(chapters[0].url, "/manga/a/chapter-2/");
         assert_eq!(chapters[0].name, "Chapter 2");
         assert_eq!(chapters[0].date_upload, parse_list_date(Some("Nov 26")));
         assert_eq!(chapters[1].date_upload, 0);
         assert_eq!(chapters[1].chapter_number, -1.0);
+        Ok(())
     }
 
     #[test]
-    fn pages_keep_the_document_order() {
+    fn pages_keep_the_document_order() -> Result<(), SourceError> {
         let doc = Html::parse_document(
             r#"
             <div class="read-content">
@@ -362,7 +366,7 @@ mod tests {
             </div>
             "#,
         );
-        let pages = parse_pages(&doc, &url()).unwrap();
+        let pages = parse_pages(&doc, &url()?)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(pages[0].index, 0);
         assert_eq!(
@@ -373,10 +377,11 @@ mod tests {
             pages[1].image_url.as_deref(),
             Some("https://manhwaddict.com/uploads/2.jpg")
         );
+        Ok(())
     }
 
     #[test]
-    fn genres_are_deduplicated_by_slug_and_sorted_by_name() {
+    fn genres_are_deduplicated_by_slug_and_sorted_by_name() -> Result<(), SourceError> {
         let doc = Html::parse_document(
             r#"
             <div class="genre-list">
@@ -387,8 +392,9 @@ mod tests {
             </div>
             "#,
         );
-        let base = Url::parse("https://hentai20.lol/").unwrap();
-        let genres = parse_genres(&doc, &base).unwrap();
+        let base = Url::parse("https://hentai20.lol/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let genres = parse_genres(&doc, &base)?;
         assert_eq!(
             genres,
             vec![
@@ -396,5 +402,6 @@ mod tests {
                 ("Drama".to_owned(), "drama".to_owned())
             ]
         );
+        Ok(())
     }
 }

@@ -71,21 +71,25 @@ mod tests {
         Html::parse_document(html)
     }
 
-    #[test]
-    fn text_is_whitespace_normalized_like_jsoup() {
-        let html = doc("<div class=\"x\">\n  Taming <b>My</b>\n  Stepsister </div>");
-        let el = html.select(&parse_selector(".x").unwrap()).next().unwrap();
-        assert_eq!(jsoup_text(el), "Taming My Stepsister");
+    fn first<'a>(html: &'a Html, css: &str) -> Result<ElementRef<'a>, Box<dyn std::error::Error>> {
+        let selector = Selector::parse(css).map_err(|error| format!("{error}"))?;
+        html.select(&selector)
+            .next()
+            .ok_or_else(|| format!("no element matches {css}").into())
     }
 
     #[test]
-    fn own_text_skips_child_elements() {
+    fn text_is_whitespace_normalized_like_jsoup() -> Result<(), Box<dyn std::error::Error>> {
+        let html = doc("<div class=\"x\">\n  Taming <b>My</b>\n  Stepsister </div>");
+        assert_eq!(jsoup_text(first(&html, ".x")?), "Taming My Stepsister");
+        Ok(())
+    }
+
+    #[test]
+    fn own_text_skips_child_elements() -> Result<(), Box<dyn std::error::Error>> {
         let html = doc("<span class=\"pages\">Posted: <span>2 days ago</span></span>");
-        let el = html
-            .select(&parse_selector(".pages").unwrap())
-            .next()
-            .unwrap();
-        assert_eq!(own_text(el), "Posted:");
+        assert_eq!(own_text(first(&html, ".pages")?), "Posted:");
+        Ok(())
     }
 
     #[test]
@@ -102,13 +106,13 @@ mod tests {
     }
 
     #[test]
-    fn abs_url_resolves_against_the_base() {
+    fn abs_url_resolves_against_the_base() -> Result<(), Box<dyn std::error::Error>> {
         let html = doc("<a href=\"/manga/x/\">x</a>");
-        let base = Url::parse("https://manhwaddict.com/page/1/").unwrap();
-        let a = html.select(&parse_selector("a").unwrap()).next().unwrap();
+        let base = Url::parse("https://manhwaddict.com/page/1/")?;
         assert_eq!(
-            abs_url(&base, a, "href"),
+            abs_url(&base, first(&html, "a")?, "href"),
             "https://manhwaddict.com/manga/x/"
         );
+        Ok(())
     }
 }

@@ -352,41 +352,44 @@ mod tests {
     }
 
     #[test]
-    fn list_urls_match_the_theme() {
+    fn list_urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape(Path::new("unused").to_path_buf());
         let clock: Clock = Arc::new(|| 0);
         let source = Yiimanga::new(sites::MANHWAGALAXY, net, clock);
         assert_eq!(
-            source.list_url(&[], 2).unwrap().as_str(),
+            source.list_url(&[], 2)?.as_str(),
             "https://manhwagalaxy.com/page/2/"
         );
         assert_eq!(
-            source.list_url(&["genre", "action"], 3).unwrap().as_str(),
+            source.list_url(&["genre", "action"], 3)?.as_str(),
             "https://manhwagalaxy.com/genre/action/page/3/"
         );
         assert_eq!(
-            source.search_url("a b", 1).unwrap().as_str(),
+            source.search_url("a b", 1)?.as_str(),
             "https://manhwagalaxy.com/search/?q=a+b&page=1"
         );
+        Ok(())
     }
 
     #[tokio::test]
-    async fn filters_stay_empty_without_filter_fetching() {
+    async fn filters_stay_empty_without_filter_fetching() -> Result<(), SourceError> {
         let net = Net::Tape(Path::new("unused").to_path_buf());
         let clock: Clock = Arc::new(|| 0);
         let source = Yiimanga::new(sites::MANHWADDICT, net, clock);
-        assert_eq!(source.filters().await.unwrap(), Vec::new());
+        assert_eq!(source.filters().await?, Vec::new());
+        Ok(())
     }
 
     #[tokio::test]
-    async fn filter_fetching_sites_show_the_hint_until_loaded() {
+    async fn filter_fetching_sites_show_the_hint_until_loaded() -> Result<(), SourceError> {
         let net = Net::Tape(Path::new("unused-tape").to_path_buf());
         let clock: Clock = Arc::new(|| 0);
         let source = Yiimanga::new(sites::HENTAI20LOL, net, clock);
-        let filters = source.filters().await.unwrap();
+        let filters = source.filters().await?;
         assert!(
             matches!(filters.as_slice(), [Filter::Header { name }] if name == FILTER_HINT),
             "unexpected filters: {filters:?}"
         );
+        Ok(())
     }
 }

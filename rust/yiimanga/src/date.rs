@@ -69,11 +69,12 @@ mod tests {
     }
 
     #[test]
-    fn resolves_to_local_midnight() {
+    fn resolves_to_local_midnight() -> Result<(), Box<dyn std::error::Error>> {
         let local = Local
             .with_ymd_and_hms(2026, 11, 1, 0, 0, 0)
             .earliest()
-            .expect("local midnight exists");
+            .ok_or("local midnight exists")?;
         assert_eq!(parse_list_date(Some("Nov 26")), local.timestamp_millis());
+        Ok(())
     }
 }
