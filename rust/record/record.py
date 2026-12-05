@@ -142,6 +142,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "zinmanganet": {
+        "jar": "tachiyomi-en.zinmanganet-v1.6.64.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "zinmangaart": {
+        "jar": "tachiyomi-en.zinmangaart-v1.6.0.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
