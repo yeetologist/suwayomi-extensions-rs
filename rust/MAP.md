@@ -16,9 +16,13 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 | pizzareader | done 2026-12-05: all recorded cases pass (fmteam, phoenixscans), 8 unit tests, clippy pedantic clean, 8 sites (FMTEAM manga-URL override as a Site field) |
 
 | theme engine wave | done 2026-12-06: masonry, solomanga, mangacatalog, madara, foolslide, mangathemesia, zinmangaart, zeistmanga, uzaymanga, manga18, guya, rawspa, iken, zmanga, fansubscat as engines with sites/*.json (madara 158 of 230 sites, mangathemesia 95 of 109; sites needing interceptors, crypto or custom APIs listed in each agent report), every recorded case passes, wasm32 release builds, one site per theme installed from a locally signed store and browsed live through the server; pizzareader still a single-site crate |
+| left-out sites, recording 2026-12-06 | 56 of 90 recorded and replaying (madara 43, mangathemesia 9, yiimanga 4); ported later per the left-out plan (ext-common helpers first, then overrides, filters/DTO APIs, interceptors) |
 
 ## Blocked (ADR-014)
-(none yet)
+- Cloudflare challenge or TLS failure while recording live (needs WebView/Turnstile, last wave): dragontranslationorg, hentaitecanet, littletyrant, setsuscans, manhwalatino, doodmanga, manhuabug, pinkseaunicorn, manhuathai, manhwabreakup, niverafansub, milasub, manhwadashraw, anyonemanga, barmanga, taurusfansub, mangahubfr, toonfr, huntersscans, averisfansub, portalyaoi, hentaicube, hijala, mangakimi.
+- The original does not replay its own recording (nondeterministic requests or the host errors): mangasnosekai, bakamh, rosesquadscans, opiatoon, hentai4free, yaoifanclub, lectorhentai, goonscans, rizzcomic.
+- No official jar in the repo index: mangarama. libgroup (mangalib hangs while the host loads it).
+- Themes whose originals do not replay: wpcomics, mangahub, crunchyscanst, mccms, grouple, vinetheme, aurora, natsuid, sinmh, duckscans, multichan.
 
 ## Recording notes
 - Use the official jars from the repo index (`gzip -dc index.pb`, `releases/download/.../*.jar`); locally built APKs fail in the host (debug: kotlinx.serialization 1.11 vs server 1.13; release: VerifyError after dex2jar).
