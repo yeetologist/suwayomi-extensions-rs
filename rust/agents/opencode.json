@@ -9,6 +9,15 @@
           }
         }
       }
+    },
+    "omniroute": {
+      "models": {
+        "deepseek-v4": {
+          "options": {
+            "reasoningEffort": "high"
+          }
+        }
+      }
     }
   },
   "permission": {
