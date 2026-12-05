@@ -9,7 +9,7 @@ Decision: Each extension is a library crate in `rust/<name>` implementing `suway
 Consequences: No runtime plugin loading yet.
 
 ## ADR-002: Scope
-Status: accepted (2026-12-05)
+Status: superseded by ADR-011
 Decision: Comix (src/en/comix) and HentaiFox (src/all/hentaifox, with only the parts of lib-multisrc/galleryadults it uses). Other extensions and other galleryadults sites are out of scope.
 
 ## ADR-003: Equivalence bar
@@ -37,7 +37,7 @@ Status: accepted (2026-12-05)
 Decision: Stop for the user after HentaiFox and after Comix. When a Rust port exists, the server uses it instead of the JVM extension; `RUST_ANYTHING_UNIT_<NAME>=original` sends it back.
 
 ## ADR-008: Bulk agent
-Status: accepted (2026-12-05)
+Status: superseded by ADR-015
 Decision: Mechanical work goes to `agy -p "<prompt>" --model "Gemini 4 Neon (Low)"` (no `--effort`); every result is reviewed and gated before merge. Agents never read env vars, credentials or files outside their worktree.
 
 ## ADR-009: rquickjs for Comix's apicore key, shims in TypeScript
@@ -51,3 +51,30 @@ Status: accepted (2026-12-05)
 Context: ADR-003 needs a concrete comparison; some recorded values cannot match byte for byte.
 Decision: ext-common's case runner compares JSON exactly except: `date_upload` within 10 s (relative dates, clock pinned to the recording time); a recorded `url: null` (host artifact after a details fetch) matches any URL; `chapter_number` compared as the same f32 value (SChapter.chapter_number is f32; Kotlin prints the shortest f32 text); errors compared by host error code, plus the HTTP status for HTTP errors, not by message text.
 Consequences: Any further relaxation needs a new ADR approved by the user.
+
+## ADR-011: Scope is the whole repo, in waves (supersedes ADR-002)
+Status: accepted (2026-12-05)
+Context: 1,724 extensions; about 900 are thin subclasses of 86 multisrc themes.
+Decision: Port everything in waves, themes first. A unit is a theme plus its sites with no overrides, or one standalone extension. Sites that override theme code become their own units later. WebView, Turnstile and JS-engine extensions go last and fail with a clear error, as in ADR-006.
+Consequences: ADR-002 no longer limits scope.
+
+## ADR-012: Wave 1 and wave 2
+Status: accepted (2026-12-05)
+Decision: Wave 1 is zeistmanga, mangacatalog, yiimanga, pizzareader and foolslide, one agent each. Wave 2 is Madara and MangaThemesia, each split across agents by area (listing/search, details/chapters, pages/filters/preferences).
+
+## ADR-013: A theme is proved by two live sites
+Status: accepted (2026-12-05)
+Decision: A theme port is done when it matches the recorded cases (ADR-003, ADR-010) of 2 live sites with no overrides. Every other site with no overrides is enabled by its id and base URL alone. The theme is one crate in `rust/<theme>` and each site is a constructor argument.
+Consequences: Sites with no overrides that were not recorded have no cases of their own.
+
+## ADR-014: Dead and Cloudflare-blocked sites are skipped
+Status: accepted (2026-12-05)
+Decision: A site that cannot be recorded (down, or a Cloudflare challenge) is marked `blocked` in MAP.md and skipped, and another site with no overrides provides the theme's cases.
+
+## ADR-015: Bulk agent is opencode with DeepSeek, high reasoning (supersedes ADR-008)
+Status: accepted (2026-12-05)
+Decision: Up to 5 concurrent `opencode run -m gutsai/deepseek-v4.1-flash-1017:free --auto` jobs with `OPENCODE_CONFIG=rust/agents/opencode.json` (reasoningEffort high). Each job works in its own git worktree and branch and only writes Rust in its unit's crate. The orchestrator builds APKs, records cases, reviews, gates, and merges one branch at a time. Agents never record, never edit cases or tapes, and never read env vars, credentials or files outside their worktree.
+
+## ADR-016: Checkpoint after each wave
+Status: accepted (2026-12-05)
+Decision: Stop for the user after each wave (extends ADR-007).

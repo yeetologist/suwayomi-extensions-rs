@@ -479,6 +479,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
+name = "foolslide"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "tokio",
+]
+
+[[package]]
 name = "foreign-types"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -954,6 +963,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "mangacatalog"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "tokio",
+]
+
+[[package]]
 name = "markup5ever"
 version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1177,6 +1195,15 @@ name = "pin-project-lite"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+
+[[package]]
+name = "pizzareader"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "tokio",
+]
 
 [[package]]
 name = "pkg-config"
@@ -2267,6 +2294,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
+name = "yiimanga"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "tokio",
+]
+
+[[package]]
 name = "yoke"
 version = "0.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2287,6 +2323,15 @@ dependencies = [
  "quote",
  "syn 3.0.10",
  "synstructure",
+]
+
+[[package]]
+name = "zeistmanga"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "tokio",
 ]
 
 [[package]]

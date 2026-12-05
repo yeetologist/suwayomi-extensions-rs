@@ -40,6 +40,72 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "/title/zzzzz-missing", "title": "missing"},
     },
+    "manhatok": {
+        "jar": "tachiyomi-ar.manhatok-v1.6.20.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "/2099/01/zzzz-missing.html", "title": "missing"},
+    },
+    "duoscans": {
+        "jar": "tachiyomi-pt.duoscans-v1.6.19.jar",
+        "langs": ["pt-BR"],
+        "query": "love",
+        "missing": {"url": "/2099/01/zzzz-missing.html", "title": "missing"},
+    },
+    "readichithewitchmangaonline": {
+        "jar": "tachiyomi-en.readichithewitchmangaonline-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {
+            "url": "https://ww2.readichithewitch.com/manga/zzzz-missing/",
+            "title": "missing",
+        },
+    },
+    "readberserkmanga": {
+        "jar": "tachiyomi-en.readberserkmanga-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {
+            "url": "https://readberserk.com/manga/zzzz-missing/",
+            "title": "missing",
+        },
+    },
+    "manhwaddict": {
+        "jar": "tachiyomi-en.manhwaddict-v1.6.1.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "/manga/zzzz-missing/", "title": "missing"},
+    },
+    "yaoiscanme": {
+        "jar": "tachiyomi-en.yaoiscanme-v1.6.1.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "/manga/zzzz-missing/", "title": "missing"},
+    },
+    "fmteam": {
+        "jar": "tachiyomi-fr.fmteam-v1.6.10.jar",
+        "langs": ["fr"],
+        "query": "love",
+        "missing": {"url": "/comics/zzzz-missing", "title": "missing"},
+    },
+    "phoenixscans": {
+        "jar": "tachiyomi-it.phoenixscans-v1.6.10.jar",
+        "langs": ["it"],
+        "query": "love",
+        "missing": {"url": "/comics/zzzz-missing", "title": "missing"},
+    },
+    "deathtollscans": {
+        "jar": "tachiyomi-en.deathtollscans-v1.6.7.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "/series/zzzz-missing/", "title": "missing"},
+    },
+    "nifteam": {
+        "jar": "tachiyomi-it.nifteam-v1.6.8.jar",
+        "langs": ["it"],
+        "query": "love",
+        "missing": {"url": "/series/zzzz-missing/", "title": "missing"},
+    },
 }
 
 
