@@ -734,8 +734,15 @@ name = "mangacatalog"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "chrono",
  "ext-common",
+ "md-5 0.10.6",
+ "percent-encoding",
+ "scraper",
+ "serde",
+ "serde_json",
  "tokio",
+ "url",
 ]
 
 [[package]]
