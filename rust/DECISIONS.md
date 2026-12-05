@@ -59,7 +59,7 @@ Decision: Port everything in waves, themes first. A unit is a theme plus its sit
 Consequences: ADR-002 no longer limits scope.
 
 ## ADR-012: Wave 1 and wave 2
-Status: accepted (2026-12-05)
+Status: superseded by ADR-017
 Decision: Wave 1 is zeistmanga, mangacatalog, yiimanga, pizzareader and foolslide, one agent each. Wave 2 is Madara and MangaThemesia, each split across agents by area (listing/search, details/chapters, pages/filters/preferences).
 
 ## ADR-013: A theme is proved by two live sites
@@ -77,5 +77,16 @@ Decision: Up to 5 concurrent `opencode run -m gutsai/deepseek-v4.1-flash-1017:fr
 Consequences: Agents run with `--standalone` (a private server that inherits the blanked environment; the shared service would not), secret env vars set empty, and the permission denials in rust/agents/opencode.json, as the server port does since its 2026-12-04 secret leak. Reports must paste raw clippy and test lines.
 
 ## ADR-016: Checkpoint after each wave
-Status: accepted (2026-12-05)
+Status: superseded by ADR-018
 Decision: Stop for the user after each wave (extends ADR-007).
+
+## ADR-017: One agent per theme, from a recorded queue (supersedes ADR-012)
+Status: accepted (2026-12-05)
+Context: Splitting one crate across several agents means merging changes to the same files, and the user wants throughput.
+Decision: Each theme goes to one agent. The queue after wave 1 is madara, mangathemesia, wpcomics, iken, zinmangaart, uzaymanga, masonry, zmanga, solomanga, mmrcms, yiimadara, liliana, guya, manga18, goda, gattsu, sinmh. Before a theme starts, the orchestrator records 2 live sites with no overrides (official jars from the repo index; a missing-manga URL derived from the first popular entry).
+
+## ADR-018: Five agents nonstop (supersedes ADR-016)
+Status: accepted (2026-12-05)
+Context: The user has a deadline and asked for 5 agents running at all times.
+Decision: When an agent finishes, the next recorded theme starts at once. Review, gate and merge happen while the others run. Status reports go to the user without pausing the pipeline.
+

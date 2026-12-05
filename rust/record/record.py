@@ -106,6 +106,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "/series/zzzz-missing/", "title": "missing"},
     },
+    "arhentai": {
+        "jar": "tachiyomi-ar.arhentai-v1.6.62.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "arabtaku": {
+        "jar": "tachiyomi-ar.arabtaku-v1.6.2.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
@@ -316,6 +328,10 @@ def scenario(
         ):
             case("13-image-url", "source.imageUrl", page=pages[0])
     missing: JsonObject = {**manga, **conf["missing"]}
+    url = manga.get("url")
+    if missing.get("url") == "AUTO" and isinstance(url, str):
+        head = url.rstrip("/").rpartition("/")[0]
+        missing["url"] = head + "/zzzz-missing" + ("/" if url.endswith("/") else "")
     case(
         "14-details-missing",
         "source.mangaUpdate",
