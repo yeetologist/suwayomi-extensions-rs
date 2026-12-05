@@ -74,6 +74,7 @@ Decision: A site that cannot be recorded (down, or a Cloudflare challenge) is ma
 ## ADR-015: Bulk agent is opencode with DeepSeek, high reasoning (supersedes ADR-008)
 Status: accepted (2026-12-05)
 Decision: Up to 5 concurrent `opencode run -m gutsai/deepseek-v4.1-flash-1017:free --auto` jobs with `OPENCODE_CONFIG=rust/agents/opencode.json` (reasoningEffort high). Each job works in its own git worktree and branch and only writes Rust in its unit's crate. The orchestrator builds APKs, records cases, reviews, gates, and merges one branch at a time. Agents never record, never edit cases or tapes, and never read env vars, credentials or files outside their worktree.
+Consequences: Agents run with `--standalone` (a private server that inherits the blanked environment; the shared service would not), secret env vars set empty, and the permission denials in rust/agents/opencode.json, as the server port does since its 2026-12-04 secret leak. Reports must paste raw clippy and test lines.
 
 ## ADR-016: Checkpoint after each wave
 Status: accepted (2026-12-05)
