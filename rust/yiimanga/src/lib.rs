@@ -3,6 +3,8 @@ mod html;
 mod parse;
 
 pub mod sites;
+#[cfg(target_arch = "wasm32")]
+mod wasm;
 
 use std::sync::{Arc, Mutex};
 
@@ -36,18 +38,16 @@ pub struct Yiimanga {
 impl Yiimanga {
     #[must_use]
     pub fn new(config: Site, net: Net, _now: Clock) -> Self {
-        let id = config.id.unwrap_or_else(|| {
-            crate::sites::source_id(config.name, config.lang, config.version_id)
-        });
+        let id = config.id;
         let info = SourceInfo {
             id,
-            name: config.name.to_owned(),
-            lang: config.lang.to_owned(),
+            name: config.name.clone(),
+            lang: config.lang.clone(),
             supports_latest: config.popular_path.is_some(),
             is_configurable: false,
             display_name: format!("{} ({})", config.name, config.lang.to_uppercase()),
-            base_url: Some(config.base_url.to_owned()),
-            home_url: Some(config.base_url.to_owned()),
+            base_url: Some(config.base_url.clone()),
+            home_url: Some(config.base_url.clone()),
         };
         Self {
             config,
@@ -58,7 +58,7 @@ impl Yiimanga {
     }
 
     fn base(&self) -> Result<Url, SourceError> {
-        Url::parse(self.config.base_url)
+        Url::parse(&self.config.base_url)
             .map_err(|error| SourceError::Other(format!("invalid base url: {error}")))
     }
 
@@ -78,7 +78,7 @@ impl Yiimanga {
         let mut url = self.base()?;
         url.set_path("/search/");
         url.query_pairs_mut()
-            .append_pair(self.config.search_param, query)
+            .append_pair(&self.config.search_param, query)
             .append_pair("page", &page.to_string());
         Ok(url)
     }
@@ -121,7 +121,7 @@ impl Yiimanga {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.first().copied() != Some(self.config.manga_path) {
+        if segments.first().copied() != Some(self.config.manga_path.as_str()) {
             return Ok(None);
         }
         let Some(slug) = segments.get(1).copied().filter(|slug| !slug.is_empty()) else {
@@ -140,7 +140,7 @@ impl Yiimanga {
         {
             return Ok(genres.clone());
         }
-        let (doc, base) = self.get_doc(self.config.base_url.to_owned()).await?;
+        let (doc, base) = self.get_doc(self.config.base_url.clone()).await?;
         let genres = parse_genres(&doc, &base)?;
         if let Ok(mut guard) = self.genres.lock() {
             *guard = Some(genres.clone());
@@ -223,10 +223,10 @@ impl Source for Yiimanga {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let Some(path) = self.config.popular_path else {
+        let Some(path) = &self.config.popular_path else {
             return self.latest(page).await;
         };
-        let mut url = self.list_url(&[path], page)?;
+        let mut url = self.list_url(&[path.as_str()], page)?;
         url.query_pairs_mut().append_pair("order", "views");
         self.fetch_list(&url).await
     }
@@ -346,7 +346,7 @@ mod tests {
     fn list_urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Yiimanga::new(sites::MANHWAGALAXY, net, clock);
+        let source = Yiimanga::new(sites::site("manhwagalaxy").unwrap(), net, clock);
         assert_eq!(
             source.list_url(&[], 2)?.as_str(),
             "https://manhwagalaxy.com/page/2/"
@@ -366,7 +366,7 @@ mod tests {
     async fn filters_stay_empty_without_filter_fetching() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Yiimanga::new(sites::MANHWADDICT, net, clock);
+        let source = Yiimanga::new(sites::site("manhwaddict").unwrap(), net, clock);
         assert_eq!(source.filters().await?, Vec::new());
         Ok(())
     }
@@ -375,7 +375,7 @@ mod tests {
     async fn filter_fetching_sites_show_the_hint_until_loaded() -> Result<(), SourceError> {
         let net = Net::Tape("unused-tape".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Yiimanga::new(sites::HENTAI20LOL, net, clock);
+        let source = Yiimanga::new(sites::site("hentai20lol").unwrap(), net, clock);
         let filters = source.filters().await?;
         assert!(
             matches!(filters.as_slice(), [Filter::Header { name }] if name == FILTER_HINT),
