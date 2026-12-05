@@ -18,6 +18,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Jakarta
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
