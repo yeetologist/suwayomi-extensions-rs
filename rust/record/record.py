@@ -118,6 +118,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "shijiescans": {
+        "jar": "tachiyomi-tr.shijiescans-v1.6.3.jar",
+        "langs": ["tr"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "arbxcomix": {
+        "jar": "tachiyomi-ar.arbxcomix-v1.6.62.jar",
+        "langs": ["ar"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
