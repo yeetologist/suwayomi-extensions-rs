@@ -14,7 +14,7 @@ static IMPORT_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static EXPORT_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"export\{[^}]*\};?").ok());
 
 #[must_use]
-pub fn read_apicore_key(source: &str) -> Option<SiteKey> {
+pub fn read_apicore_key(source: &str, legacy: bool) -> Option<SiteKey> {
     let rewritten = IMPORT_RE.as_ref()?.replace_all(
         source,
         "const $1=globalThis.__n,$2=globalThis.__r,$3=globalThis.__t;",
@@ -33,5 +33,5 @@ pub fn read_apicore_key(source: &str) -> Option<SiteKey> {
     let mut parts = raw.split(',');
     let kid = parts.next()?.to_owned();
     let material: Option<Vec<u8>> = parts.map(|part| part.parse::<u8>().ok()).collect();
-    SiteKey::of(kid, &material?)
+    SiteKey::of(kid, &material?, legacy)
 }

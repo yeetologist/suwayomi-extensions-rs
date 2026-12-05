@@ -12,6 +12,8 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use async_trait::async_trait;
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 use chrono::{Datelike, TimeZone, Utc};
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
@@ -47,7 +49,6 @@ const BROWSE_PAGE_LIMIT: i32 = 28;
 const CHAPTER_PAGE_LIMIT: i32 = 100;
 const BAD_GATEWAY_RETRY_MS: u64 = 5_000;
 const ALT_HOSTS_FRAGMENT: &str = "alt=";
-const ENCRYPTED_BODY_VERSION: &str = "2";
 const CAPTCHA_REQUIRED: &str = "captcha_required";
 const WAF_CHALLENGE_PATH: &str = "/@waf/challenge";
 const WAF_ERROR: &str = "Open comix.to in a browser to pass the site's check";
@@ -253,13 +254,17 @@ impl Comix {
 
     async fn read_api<T: DeserializeOwned>(&self, url: &Url, from: &str) -> Result<T, SourceError> {
         let (response, key) = self.call_api(url, from).await?;
-        let encrypted = response.header("x-enc") == Some(ENCRYPTED_BODY_VERSION);
-        let text = if encrypted {
-            let body: EncryptedBody = serde_json::from_slice(&response.body)
-                .map_err(|error| SourceError::Other(error.to_string()))?;
-            key.decrypt(&body.e)?
-        } else {
-            response.text()
+        let text = match response.header("x-enc") {
+            Some("2") => {
+                let body: EncryptedBody = serde_json::from_slice(&response.body)
+                    .map_err(|error| SourceError::Other(error.to_string()))?;
+                let data = STANDARD
+                    .decode(body.e.as_bytes())
+                    .map_err(|error| SourceError::Other(error.to_string()))?;
+                key.decrypt(&data)?
+            }
+            Some("3") => key.decrypt(&response.body)?,
+            _ => response.text(),
         };
         serde_json::from_str(&text).map_err(|error| SourceError::Other(error.to_string()))
     }

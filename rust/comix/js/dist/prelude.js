@@ -1,6 +1,7 @@
 (() => {
   // prelude.ts
   var scope = globalThis;
+  scope.navigator = { appCodeName: "Mozilla" };
   scope.__t = (factory) => {
     let module;
     let pending = factory;

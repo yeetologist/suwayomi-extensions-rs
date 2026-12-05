@@ -12,6 +12,7 @@ async-trait = "0.1.92"
 base64 = "0.23.1"
 chrono = "0.4.45"
 ext-common = { path = "../ext-common" }
+miniz_oxide = "0.9.1"
 regex = "1.13.2"
 rquickjs = "0.15.0"
 scraper = "0.29.0"

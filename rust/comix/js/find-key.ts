@@ -8,18 +8,33 @@ const isKeyHolder = (value: unknown): value is KeyHolder =>
   typeof (value as KeyHolder).kid === "string" &&
   typeof (value as KeyHolder).material === "function";
 
+const read = (holder: Record<string, unknown>, name: string): unknown => {
+  try {
+    return holder[name];
+  } catch {
+    return undefined;
+  }
+};
+
+const keyOf = (value: unknown): string | null => {
+  if (!isKeyHolder(value)) return null;
+  const material = value.material();
+  return material && material.length === 1088
+    ? `${value.kid},${Array.from(material).join(",")}`
+    : null;
+};
+
 const findKey = (): string | null => {
   for (const name of Object.getOwnPropertyNames(globalThis)) {
-    let value: unknown;
-    try {
-      value = scope[name];
-    } catch {
-      continue;
-    }
-    if (!isKeyHolder(value)) continue;
-    const material = value.material();
-    if (material && material.length === 1088) {
-      return `${value.kid},${Array.from(material).join(",")}`;
+    const holder = read(scope, name);
+    const direct = keyOf(holder);
+    if (direct) return direct;
+    if (!holder || typeof holder !== "object") continue;
+    const proto = Object.getPrototypeOf(holder);
+    if (proto !== null && proto !== Object.prototype) continue;
+    for (const key of Object.getOwnPropertyNames(holder)) {
+      const found = keyOf(read(holder as Record<string, unknown>, key));
+      if (found) return found;
     }
   }
   return null;

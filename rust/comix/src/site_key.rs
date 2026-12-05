@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use base64::Engine as _;
-use base64::engine::general_purpose::{STANDARD, URL_SAFE_NO_PAD};
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use ext_common::api::SourceError;
 use url::Url;
 
@@ -81,11 +81,12 @@ pub struct SiteKey {
     inner: [u32; 8],
     outer: [u32; 8],
     mask: [u8; MASK_SIZE],
+    legacy: bool,
 }
 
 impl SiteKey {
     #[must_use]
-    pub fn of(id: String, material: &[u8]) -> Option<Self> {
+    pub fn of(id: String, material: &[u8], legacy: bool) -> Option<Self> {
         if material.len() < MATERIAL_SIZE {
             return None;
         }
@@ -98,22 +99,21 @@ impl SiteKey {
             inner,
             outer,
             mask,
+            legacy,
         })
     }
 
     #[must_use]
     pub fn sign(&self, url: &Url) -> String {
         let canonical_url = canonical(url);
-        let inner_digest = compress(self.inner, canonical_url.as_bytes());
+        let (prefix, separator) = if self.legacy { ("", '.') } else { ("z|", '~') };
+        let inner_digest = compress(self.inner, format!("{prefix}{canonical_url}").as_bytes());
         let digest = compress(self.outer, &inner_digest);
         let encoded = URL_SAFE_NO_PAD.encode(&digest[..12]);
-        format!("{}.{encoded}", self.id)
+        format!("{}{separator}{encoded}", self.id)
     }
 
-    pub fn decrypt(&self, encoded: &str) -> Result<String, SourceError> {
-        let data = STANDARD
-            .decode(encoded.as_bytes())
-            .map_err(|error| SourceError::Other(error.to_string()))?;
+    pub fn decrypt(&self, data: &[u8]) -> Result<String, SourceError> {
         if data.len() < 2 {
             return Err(SourceError::Other(
                 "Encrypted response is too short".to_owned(),
@@ -121,11 +121,17 @@ impl SiteKey {
         }
         let start = (usize::from(data[0]) << 8) | usize::from(data[1]);
         let rotation = start % MASK_SIZE;
-        let plain: Vec<u8> = data[2..]
+        let deflated: Vec<u8> = data[2..]
             .iter()
             .enumerate()
             .map(|(index, byte)| byte ^ self.mask[(rotation + index) % MASK_SIZE])
             .collect();
+        let plain = if self.legacy {
+            deflated
+        } else {
+            miniz_oxide::inflate::decompress_to_vec(&deflated)
+                .map_err(|error| SourceError::Other(error.to_string()))?
+        };
         String::from_utf8(plain).map_err(|error| SourceError::Other(error.to_string()))
     }
 }
@@ -278,15 +284,14 @@ mod tests {
         for (i, byte) in material[64..].iter_mut().enumerate() {
             *byte = u8::try_from(i % 251).unwrap();
         }
-        let key = SiteKey::of("kid1".to_owned(), &material).unwrap();
-        let plain = b"{\"ok\":true}";
+        let key = SiteKey::of("kid1".to_owned(), &material, false).unwrap();
+        let plain = miniz_oxide::deflate::compress_to_vec(b"{\"ok\":true}", 6);
         let start: u16 = 1030;
         let rotation = usize::from(start) % MASK_SIZE;
         let mut payload = vec![(start >> 8) as u8, (start & 0xff) as u8];
         for (i, byte) in plain.iter().enumerate() {
             payload.push(byte ^ material[64 + (rotation + i) % MASK_SIZE]);
         }
-        let encoded = STANDARD.encode(&payload);
-        assert_eq!(key.decrypt(&encoded).unwrap(), "{\"ok\":true}");
+        assert_eq!(key.decrypt(&payload).unwrap(), "{\"ok\":true}");
     }
 }

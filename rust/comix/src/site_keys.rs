@@ -16,6 +16,8 @@ const READ_RETRY: Duration = Duration::from_secs(60);
 
 static APICORE_IMPORT_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"\./(apicore-[\w-]+\.js)").ok());
+static SECURE_IMPORT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"\./(secure-[\w-]+\.js)").ok());
 static BUILD_ID_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^main-([a-z0-9]+)-").ok());
 
@@ -124,7 +126,21 @@ where
         return Ok(None);
     };
     let apicore_js = fetch_text(apicore_url.to_string()).await?;
-    let Some(site_key) = read_apicore_key(&apicore_js) else {
+    if let Some(site_key) = read_apicore_key(&apicore_js, true) {
+        return Ok(Some(CachedKey { site_key, build }));
+    }
+    let Some(secure_name) = SECURE_IMPORT_RE
+        .as_ref()
+        .and_then(|re| re.captures(&main_js))
+        .and_then(|caps| caps.get(1))
+        .map(|m| m.as_str().to_owned())
+    else {
+        return Ok(None);
+    };
+    let Ok(secure_url) = main_url.join(&secure_name) else {
+        return Ok(None);
+    };
+    let Some(site_key) = read_apicore_key(&fetch_text(secure_url.to_string()).await?, false) else {
         return Ok(None);
     };
     Ok(Some(CachedKey { site_key, build }))

@@ -4,6 +4,7 @@ type Factory = (exports: Exports, module: Module) => void;
 type Getters = Record<string, () => unknown>;
 
 const scope = globalThis as unknown as Record<string, unknown>;
+scope.navigator = { appCodeName: "Mozilla" };
 
 scope.__t = (factory: Factory | null) => {
   let module: Module | undefined;
