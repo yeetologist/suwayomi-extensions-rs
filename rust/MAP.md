@@ -12,7 +12,7 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 | server wiring: registry prefers Rust ports, kill switch | done 2026-12-05 (server 984117c1): `rust/core/src/source/rust_ports.rs` registers HentaiFox (5 langs) and Comix at boot under their original ids; path deps on this repo (git dep fails on Windows path length); live smoke test not run |
 | wave 1: zeistmanga (cases: ar/manhatok, pt/duoscans) | claimed by opencode agent 2026-12-05, worktree ext-wt/zeistmanga, branch rust/zeistmanga |
 | wave 1: mangacatalog (cases: en/readichithewitchmangaonline, en/readberserkmanga) | claimed by opencode agent 2026-12-05, worktree ext-wt/mangacatalog, branch rust/mangacatalog |
-| wave 1: yiimanga (cases: en/manhwaddict, en/yaoiscanme) | claimed by opencode agent 2026-12-05, worktree ext-wt/yiimanga, branch rust/yiimanga |
+| yiimanga | done 2026-12-05: recorded cases pass, clippy pedantic clean; reviewed and merged by supervisor |
 | pizzareader | done 2026-12-05: all recorded cases pass (fmteam, phoenixscans), 8 unit tests, clippy pedantic clean, 8 sites (FMTEAM manga-URL override as a Site field) |
 | wave 1: foolslide (cases: en/deathtollscans, it/nifteam) | claimed by opencode agent 2026-12-05, worktree ext-wt/foolslide, branch rust/foolslide |
 | wave 2: madara (230 sites, 99 with no overrides) | open |
