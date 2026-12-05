@@ -7,7 +7,7 @@ Goal: Rust ports of extensions so the server runs no JVM (server ADR-023). Decis
 |---|---|
 | server: source-api crate (server ADR-024) | done (server c192d9a6) |
 | recording: host record/replay of site responses (ADR-003) | done: 59 cases (hentaifox en/all, comix en), replay 59/59 four times |
-| hentaifox | open |
+| hentaifox | done 2026-12-05: 33/33 recorded cases (en, all), clippy pedantic clean, mutation check fails as it should; not yet wired into the server |
 | comix | open |
 
 ## Checkpoints
