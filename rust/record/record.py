@@ -238,6 +238,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "maidmanga": {
+        "jar": "tachiyomi-id.maidmanga-v1.6.16.jar",
+        "langs": ["id"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "crotpedia": {
+        "jar": "tachiyomi-id.crotpedia-v1.6.6.jar",
+        "langs": ["id"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
