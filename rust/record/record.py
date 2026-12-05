@@ -6,6 +6,20 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import TextIO, TypedDict, cast
+
+type JsonValue = (
+    bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
+)
+type JsonObject = dict[str, JsonValue]
+
+
+class ExtConf(TypedDict):
+    jar: str
+    langs: list[str]
+    query: str
+    missing: dict[str, str]
+
 
 HERE = Path(__file__).resolve().parent
 SERVER = Path(os.environ.get("SUWAYOMI_SERVER", "D:/Documents/Github/Suwayomi-Server"))
@@ -13,7 +27,7 @@ SERVER_JAR = SERVER / "server/build/Suwayomi-Server-v2.4.2512.jar"
 HOST_JAR = SERVER / "rust/extension-host/build/extension-host.jar"
 SEP = ";" if os.name == "nt" else ":"
 
-EXTS = {
+EXTS: dict[str, ExtConf] = {
     "hentaifox": {
         "jar": "tachiyomi-all.hentaifox-v1.6.22.jar",
         "langs": ["en", "all"],
@@ -30,7 +44,7 @@ EXTS = {
 
 
 class Host:
-    def __init__(self, tape, mode, data_root, log):
+    def __init__(self, tape: Path, mode: str, data_root: Path, log: TextIO) -> None:
         env = dict(os.environ, HOST_HTTP_TAPE=str(tape), HOST_HTTP_TAPE_MODE=mode)
         self.proc = subprocess.Popen(
             [
@@ -53,7 +67,7 @@ class Host:
         self.stdout = self.proc.stdout
         self.next_id = 0
 
-    def call(self, method, params):
+    def call(self, method: str, params: JsonObject) -> JsonObject:
         self.next_id += 1
         line = json.dumps(
             {"jsonrpc": "2.0", "id": self.next_id, "method": method, "params": params}
@@ -64,11 +78,11 @@ class Host:
             text = self.stdout.readline()
             if not text:
                 raise RuntimeError("host exited")
-            message = json.loads(text)
-            if message.get("id") == self.next_id:
+            message = cast(JsonValue, json.loads(text))
+            if isinstance(message, dict) and message.get("id") == self.next_id:
                 return message
 
-    def close(self):
+    def close(self) -> None:
         self.stdin.close()
         try:
             self.proc.wait(timeout=10)
@@ -77,39 +91,49 @@ class Host:
             self.proc.wait()
 
 
-def same(expected, actual, shift):
+def same(expected: JsonValue, actual: JsonValue, shift: int) -> bool:
     if isinstance(expected, dict) and isinstance(actual, dict):
         if expected.keys() != actual.keys():
             return False
         for key in expected:
+            expected_val = expected[key]
+            actual_val = actual[key]
             if (
                 key == "date_upload"
-                and isinstance(expected[key], int)
-                and isinstance(actual[key], int)
+                and isinstance(expected_val, int)
+                and isinstance(actual_val, int)
             ):
                 if (
-                    expected[key] != actual[key]
-                    and abs(actual[key] - expected[key] - shift) > 10000
+                    expected_val != actual_val
+                    and abs(actual_val - expected_val - shift) > 10000
                 ):
                     return False
-            elif not same(expected[key], actual[key], shift):
+            elif not same(expected_val, actual_val, shift):
                 return False
         return True
     if isinstance(expected, list) and isinstance(actual, list):
         return len(expected) == len(actual) and all(
-            same(e, a, shift) for e, a in zip(expected, actual)
+            same(e, a, shift) for e, a in zip(expected, actual, strict=False)
         )
     return expected == actual
 
 
-def run_case(host, out, mode, name, method, params, failures):
+def run_case(
+    host: Host,
+    out: Path,
+    mode: str,
+    name: str,
+    method: str,
+    params: JsonObject,
+    failures: list[str],
+) -> JsonValue:
     started = int(time.time() * 1000)
     reply = host.call(method, params)
-    case = {"method": method, "params": params}
+    case: JsonObject = {"method": method, "params": params}
     if "error" in reply:
-        case["error"] = {
-            k: reply["error"][k] for k in ("code", "message") if k in reply["error"]
-        }
+        err = reply["error"]
+        if isinstance(err, dict):
+            case["error"] = {k: err[k] for k in ("code", "message") if k in err}
     else:
         case["result"] = reply["result"]
     path = out / f"{name}.json"
@@ -120,8 +144,11 @@ def run_case(host, out, mode, name, method, params, failures):
         )
         time.sleep(1)
     else:
-        expected = json.loads(path.read_text(encoding="utf-8"))
-        shift = started - expected.pop("recordedAt", started)
+        expected = cast(JsonValue, json.loads(path.read_text(encoding="utf-8")))
+        if not isinstance(expected, dict):
+            raise RuntimeError(f"invalid case: {path}")
+        recorded_at = expected.pop("recordedAt", started)
+        shift = started - (recorded_at if isinstance(recorded_at, int) else started)
         if not same(expected, case, shift):
             failures.append(name)
             path.with_suffix(".actual").write_text(
@@ -133,8 +160,16 @@ def run_case(host, out, mode, name, method, params, failures):
     return case.get("result")
 
 
-def scenario(host, out, mode, sid, conf, supports_latest, failures):
-    def case(name, method, **params):
+def scenario(
+    host: Host,
+    out: Path,
+    mode: str,
+    sid: JsonValue,
+    conf: ExtConf,
+    supports_latest: bool,
+    failures: list[str],
+) -> None:
+    def case(name: str, method: str, **params: JsonValue) -> JsonValue:
         return run_case(
             host, out, mode, name, method, dict(params, sourceId=sid), failures
         )
@@ -148,10 +183,17 @@ def scenario(host, out, mode, sid, conf, supports_latest, failures):
         case("06-latest-1", "source.latest", page=1)
     case("07-search-query", "source.search", page=1, query=conf["query"], filters=[])
     case("08-search-query-2", "source.search", page=2, query=conf["query"], filters=[])
-    if filters:
+    if isinstance(filters, list):
         for position, item in enumerate(filters):
-            if item.get("type") == "Select" and len(item.get("values", [])) > 1:
-                for index in range(1, len(item["values"])):
+            if not isinstance(item, dict):
+                continue
+            values = item.get("values")
+            if (
+                item.get("type") == "Select"
+                and isinstance(values, list)
+                and len(values) > 1
+            ):
+                for index in range(1, len(values)):
                     case(
                         f"09-search-select-{position}-{index}",
                         "source.search",
@@ -160,8 +202,12 @@ def scenario(host, out, mode, sid, conf, supports_latest, failures):
                         filters=[{"position": position, "selectState": index}],
                     )
                 break
-            if item.get("type") == "Sort" and len(item.get("values", [])) > 1:
-                for index in range(len(item["values"])):
+            if (
+                item.get("type") == "Sort"
+                and isinstance(values, list)
+                and len(values) > 1
+            ):
+                for index in range(len(values)):
                     case(
                         f"09-search-sort-{position}-{index}",
                         "source.search",
@@ -175,9 +221,14 @@ def scenario(host, out, mode, sid, conf, supports_latest, failures):
                         ],
                     )
                 break
-    if not popular or not popular.get("mangas"):
+    if not isinstance(popular, dict):
         return
-    manga = popular["mangas"][0]
+    mangas = popular.get("mangas")
+    if not isinstance(mangas, list) or not mangas:
+        return
+    manga = mangas[0]
+    if not isinstance(manga, dict):
+        return
     update = case(
         "10-manga-update",
         "source.mangaUpdate",
@@ -186,13 +237,19 @@ def scenario(host, out, mode, sid, conf, supports_latest, failures):
         fetchDetails=True,
         fetchChapters=True,
     )
-    chapters = (update or {}).get("chapters") or []
+    raw_chapters = update.get("chapters") if isinstance(update, dict) else None
+    chapters = raw_chapters if isinstance(raw_chapters, list) else []
     case("11-urls", "source.urls", manga=manga, chapters=chapters[:3])
     if chapters:
         pages = case("12-page-list", "source.pageList", chapter=chapters[0])
-        if pages and not pages[0].get("imageUrl"):
+        if (
+            isinstance(pages, list)
+            and pages
+            and isinstance(pages[0], dict)
+            and not bool(pages[0].get("imageUrl"))
+        ):
             case("13-image-url", "source.imageUrl", page=pages[0])
-    missing = dict(manga, **conf["missing"])
+    missing: JsonObject = {**manga, **conf["missing"]}
     case(
         "14-details-missing",
         "source.mangaUpdate",
@@ -211,7 +268,7 @@ def scenario(host, out, mode, sid, conf, supports_latest, failures):
     )
 
 
-def load(host, conf):
+def load(host: Host, conf: ExtConf) -> list[JsonObject]:
     loaded = host.call(
         "ext.load",
         {
@@ -221,13 +278,16 @@ def load(host, conf):
     )
     if "error" in loaded:
         raise RuntimeError(loaded["error"])
-    return loaded["result"]
+    result = loaded.get("result")
+    if not isinstance(result, list):
+        raise RuntimeError("invalid ext.load result")
+    return [item for item in result if isinstance(item, dict)]
 
 
-def main():
+def main() -> None:
     mode = sys.argv[1]
     names = sys.argv[2:] or list(EXTS)
-    failures = []
+    failures: list[str] = []
     for name in names:
         conf = EXTS[name]
         base = HERE / name
@@ -239,14 +299,14 @@ def main():
             data_root = Path(tempfile.mkdtemp(prefix=f"ext-record-{name}-"))
             with open(HERE / f"{name}-{lang}-{mode}.log", "w", encoding="utf-8") as log:
                 host = Host(out / "tape", mode, data_root, log)
-                info = next(i for i in load(host, conf) if i["lang"] == lang)
+                info = next(i for i in load(host, conf) if i.get("lang") == lang)
                 scenario(
                     host,
                     out,
                     mode,
                     info["id"],
                     conf,
-                    info.get("supportsLatest", True),
+                    bool(info.get("supportsLatest", True)),
                     failures,
                 )
                 host.close()
