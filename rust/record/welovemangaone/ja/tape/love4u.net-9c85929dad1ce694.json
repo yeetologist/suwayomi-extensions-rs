@@ -1,0 +1,73 @@
+{
+    "method": "GET",
+    "request": "https://love4u.net/wlmr-isekai-de-tochi-o-katte-noujou-o-tsukurou-raw-chapter-74.html",
+    "url": "https://love4u.net/manga-18/isekai-de-tochi-o-katte-noujou-o-tsukurou-raw-chapter-74.308538.html",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 18:43:59 GMT"
+        ],
+        [
+            "content-type",
+            "text/html; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "expires",
+            "Thu, 19 Nov 1981 08:52:00 GMT"
+        ],
+        [
+            "cache-control",
+            "no-store, no-cache, must-revalidate"
+        ],
+        [
+            "pragma",
+            "no-cache"
+        ],
+        [
+            "set-cookie",
+            "history=%7B%2218%22%3A%22308538%22%7D; expires=Sun, 05-Dec-2027 18:43:59 GMT; Max-Age=31536000; path=/"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Kt5M2s4UJha83cO9sxUlnLNx4uSMiYUFn%2FrSo59ATL%2FdDFlGv7oVua7Iv7IsRt7raalexJ9q4wBFlf8EpNWXBEyNTMCuVcGvT4IKMDxpn4SIDZ25NmwI1lUFvbL0\"}]}"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "server-timing",
+            "cfCacheStatus;desc=\"DYNAMIC\""
+        ],
+        [
+            "server-timing",
+            "cfEdge;dur=12,cfOrigin;dur=263"
+        ],
+        [
+            "cf-ray",
+            "a65533199bfffd24-SIN"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ]
+    ]
+}

@@ -1,0 +1,69 @@
+{
+    "method": "GET",
+    "request": "https://love4u.net/manga-list.html?page=1&sort=last_update",
+    "url": "https://love4u.net/manga-list.html?page=1&sort=last_update",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 18:43:49 GMT"
+        ],
+        [
+            "content-type",
+            "text/html; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "expires",
+            "Thu, 19 Nov 1981 08:52:00 GMT"
+        ],
+        [
+            "cache-control",
+            "no-store, no-cache, must-revalidate"
+        ],
+        [
+            "pragma",
+            "no-cache"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=PiHF8EUkX3jznl1FuJ8XwaSUFwjARCfA0ypQpOrGPac46h4HQKl1iQrsipRt%2F8aoDhIsDD0CPe9XtbyN9tr4ockt%2FMnl1X1hDDjkK9CusOJI71x65Dlnuw4SZjG%2F\"}]}"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "server-timing",
+            "cfCacheStatus;desc=\"DYNAMIC\""
+        ],
+        [
+            "server-timing",
+            "cfEdge;dur=13,cfOrigin;dur=320"
+        ],
+        [
+            "cf-ray",
+            "a65532d8be7afd24-SIN"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ]
+    ]
+}

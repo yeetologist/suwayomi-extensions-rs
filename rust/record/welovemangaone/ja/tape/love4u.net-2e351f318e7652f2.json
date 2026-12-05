@@ -1,0 +1,49 @@
+{
+    "method": "GET",
+    "request": "https://love4u.net/zzzz-missing/",
+    "url": "https://love4u.net/zzzz-missing/",
+    "code": 404,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 18:44:01 GMT"
+        ],
+        [
+            "content-type",
+            "text/html"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "server-timing",
+            "cfCacheStatus;desc=\"DYNAMIC\""
+        ],
+        [
+            "server-timing",
+            "cfEdge;dur=3,cfOrigin;dur=214"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=AyupN8opMiVUGUKdQIwOULbg0150SfcWcHX%2Bw6oeUaa8NgYc6QAaJDrvcjZDp9L9y5SpWN6lofouXvOs1XmeYKTJM07%2BRoORmwuOjjxbnLE3frriEwmW7gzJaiwN\"}]}"
+        ],
+        [
+            "cf-ray",
+            "a6553323af4efd24-SIN"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ]
+    ]
+}
