@@ -1,6 +1,8 @@
 mod date;
 mod html;
 mod parse;
+#[cfg(target_arch = "wasm32")]
+mod wasm;
 
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};

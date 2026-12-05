@@ -4,6 +4,8 @@ mod filters;
 mod markdown;
 mod site_key;
 mod site_keys;
+#[cfg(target_arch = "wasm32")]
+mod wasm;
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
@@ -236,6 +238,9 @@ impl Comix {
                 continue;
             }
             if response.code == 502 && !retried {
+                #[cfg(target_arch = "wasm32")]
+                std::thread::sleep(Duration::from_millis(BAD_GATEWAY_RETRY_MS));
+                #[cfg(not(target_arch = "wasm32"))]
                 tokio::time::sleep(Duration::from_millis(BAD_GATEWAY_RETRY_MS)).await;
                 retried = true;
                 continue;
