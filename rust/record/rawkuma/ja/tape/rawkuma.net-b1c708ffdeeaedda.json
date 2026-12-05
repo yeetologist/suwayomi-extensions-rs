@@ -1,0 +1,89 @@
+{
+    "method": "GET",
+    "request": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=tensei-shitara-joban-de-shinu-naka-boss-datta-heroine-kenzokuka-de-ikinokoru&slug%5B%5D=isekai-meikyuu-de-harem-o&slug%5B%5D=hazure-skill-soine-ga-kakuseishi-boku-ga-saikyou-harem-o-kizuku-made-micchaku-soine-de-ganbou-kaihou-yuuwakusare-makutte-komattemasu&slug%5B%5D=chounin-a-wa-akuyaku-reijou-wo-doushitemo-sukuitai&slug%5B%5D=tensei-shitara-slime-datta-ken&slug%5B%5D=reincarnation-coliseum-the-weakest-skill-conquers-the-strongest-women-and-creates-a-harem&slug%5B%5D=shinjiteita-nakama-tachi-ni-dungeon-okuchi-de-korosarekaketa-ga-gift-mugen-gacha-de-level-9999-no-nakama-tachi-wo-te-ni-irete-moto-party-member-to-sekai-ni-fukushuu-zamaa-shimasu&slug%5B%5D=tsuihou-sareta-tensei-ouji-auto-craft-skill-de-ryouchi-o-bakusoku-de-kaitakushi-saikyou-no-mura-o-tsukutteshimau-saikyou-crafting-skill-de-hajimeru-rakuraku-ryouchi-kaitaku-slow-life&slug%5B%5D=isekai-koushoku-musou-roku-isekai-tensei-no-chie-to-chikara-o-tada-hitasura-xxxx-suru-tame-ni-tsukau&slug%5B%5D=okiraku-ryoushu-no-tanoshii-ryouchi-bouei-seisan-kei-majutsu-de-na-mo-na-kimura-wo-saikyou-no-jousai-toshi-ni&slug%5B%5D=sono-akuyaku-kizoku-mama-hiroin-ga-suki-sugiru&slug%5B%5D=the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge&slug%5B%5D=tsuki-ga-michibiku-isekai-douchuu&slug%5B%5D=makutsu-no-ou-yomei-ikkagetsu-no-doutei-mahou-shoujo-harem-o-kizuite-ou-e-kunrinsu&slug%5B%5D=ataerareta-skill-wo-tsukatte-kasei-de-isekai-bijotachi-to-ichaicha-shitai&slug%5B%5D=tensei-ni-hakobijin-no-isekai-kouryakuhou&slug%5B%5D=mato-seihei-no-slave&slug%5B%5D=netorare-manga-no-kuzu-otoko-ni-tensei-shita-hazu-ga-heroine-ga-yottekuru-ken&slug%5B%5D=seinaru-otome-to-himegoto-wo&slug%5B%5D=kage-no-jitsuryokusha-ni-naritakute&slug%5B%5D=savage-hero&slug%5B%5D=oreaku-ore-wa-seikan-kokka-no-akutoku-ryoushu&slug%5B%5D=taida-na-akujoku-kizoku-ni-tensei-shita-ore-scenario-o-bukkowa-shitara-kikaku-gai-no-maryoku-de-saikyou-ni-natta&slug%5B%5D=shangri-la-frontier-kusoge-hunter-kami-gee-ni-idoman-to-su&per_page=25&_embed",
+    "url": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=tensei-shitara-joban-de-shinu-naka-boss-datta-heroine-kenzokuka-de-ikinokoru&slug%5B%5D=isekai-meikyuu-de-harem-o&slug%5B%5D=hazure-skill-soine-ga-kakuseishi-boku-ga-saikyou-harem-o-kizuku-made-micchaku-soine-de-ganbou-kaihou-yuuwakusare-makutte-komattemasu&slug%5B%5D=chounin-a-wa-akuyaku-reijou-wo-doushitemo-sukuitai&slug%5B%5D=tensei-shitara-slime-datta-ken&slug%5B%5D=reincarnation-coliseum-the-weakest-skill-conquers-the-strongest-women-and-creates-a-harem&slug%5B%5D=shinjiteita-nakama-tachi-ni-dungeon-okuchi-de-korosarekaketa-ga-gift-mugen-gacha-de-level-9999-no-nakama-tachi-wo-te-ni-irete-moto-party-member-to-sekai-ni-fukushuu-zamaa-shimasu&slug%5B%5D=tsuihou-sareta-tensei-ouji-auto-craft-skill-de-ryouchi-o-bakusoku-de-kaitakushi-saikyou-no-mura-o-tsukutteshimau-saikyou-crafting-skill-de-hajimeru-rakuraku-ryouchi-kaitaku-slow-life&slug%5B%5D=isekai-koushoku-musou-roku-isekai-tensei-no-chie-to-chikara-o-tada-hitasura-xxxx-suru-tame-ni-tsukau&slug%5B%5D=okiraku-ryoushu-no-tanoshii-ryouchi-bouei-seisan-kei-majutsu-de-na-mo-na-kimura-wo-saikyou-no-jousai-toshi-ni&slug%5B%5D=sono-akuyaku-kizoku-mama-hiroin-ga-suki-sugiru&slug%5B%5D=the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge&slug%5B%5D=tsuki-ga-michibiku-isekai-douchuu&slug%5B%5D=makutsu-no-ou-yomei-ikkagetsu-no-doutei-mahou-shoujo-harem-o-kizuite-ou-e-kunrinsu&slug%5B%5D=ataerareta-skill-wo-tsukatte-kasei-de-isekai-bijotachi-to-ichaicha-shitai&slug%5B%5D=tensei-ni-hakobijin-no-isekai-kouryakuhou&slug%5B%5D=mato-seihei-no-slave&slug%5B%5D=netorare-manga-no-kuzu-otoko-ni-tensei-shita-hazu-ga-heroine-ga-yottekuru-ken&slug%5B%5D=seinaru-otome-to-himegoto-wo&slug%5B%5D=kage-no-jitsuryokusha-ni-naritakute&slug%5B%5D=savage-hero&slug%5B%5D=oreaku-ore-wa-seikan-kokka-no-akutoku-ryoushu&slug%5B%5D=taida-na-akujoku-kizoku-ni-tensei-shita-ore-scenario-o-bukkowa-shitara-kikaku-gai-no-maryoku-de-saikyou-ni-natta&slug%5B%5D=shangri-la-frontier-kusoge-hunter-kami-gee-ni-idoman-to-su&per_page=25&_embed",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 14:10:04 GMT"
+        ],
+        [
+            "content-type",
+            "application/json; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "vary",
+            "Origin"
+        ],
+        [
+            "cf-edge-cache",
+            "cache,platform=wordpress"
+        ],
+        [
+            "x-robots-tag",
+            "noindex"
+        ],
+        [
+            "link",
+            "<https://rawkuma.net/wp-json/>; rel=\"https://api.w.org/\""
+        ],
+        [
+            "x-content-type-options",
+            "nosniff"
+        ],
+        [
+            "access-control-expose-headers",
+            "X-WP-Total, X-WP-TotalPages, Link"
+        ],
+        [
+            "access-control-allow-headers",
+            "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type"
+        ],
+        [
+            "x-wp-total",
+            "24"
+        ],
+        [
+            "x-wp-totalpages",
+            "1"
+        ],
+        [
+            "allow",
+            "GET"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7o9p5PInHkQr%2BXLEcFEVQPze%2FtMg9ta78pzmhDetsrXOEmFgYg89pCVDfDxRhuHEqD0dA3mCO0wqYxfOesmpV7dgGL%2Fr6z1jFVVctNrMuDY6O9QqxjAk6gSaopxtsg%3D%3D\"}]}"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-ray",
+            "a653a1d2982e40aa-SIN"
+        ]
+    ]
+}

@@ -1,0 +1,53 @@
+{
+ "method": "source.search",
+ "params": {
+  "page": 1,
+  "query": "",
+  "filters": [
+   {
+    "position": 0,
+    "sortState": {
+     "index": 4,
+     "ascending": false
+    }
+   }
+  ],
+  "sourceId": 5746834068092446709
+ },
+ "result": {
+  "mangas": [
+   {
+    "url": "{\"id\":294774,\"slug\":\"ieiya\"}",
+    "title": "遺影屋",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2026/03/Ieiya.jpg",
+    "artist": "HIIRAGI Hinagi",
+    "author": "HIIRAGI Hinagi",
+    "description": "“普通”ではない遺影を描く画家・白藤翠山。ある日彼のもとに、「苦しんでいる表情の父親」を遺影として描いてほしいと願う男が現れる。肉親の“苦悶の表情”を残したい男の心中とは――。\n\nSuizan Shirafuji is a painter known for his unconventional memorial portraits. One day, a man comes to him requesting a memorial portrait depicting his father “suffering.” What could drive a man to ask that his own father be remembered with an expression of anguish…?\n\nAlternative Names:\n- The Memorial Portrait Artist\n- Ieiya",
+    "genre": "Drama, Shounen, Supernatural, Manga",
+    "status": 2,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 294774
+    }
+   },
+   {
+    "url": "{\"id\":295268,\"slug\":\"totsunyuu-sakusen-kiss-ga-night\"}",
+    "title": "突入作戦:キスガナイト",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2026/03/Totsunyuu-Sakusen-Kiss-ga-Night.jpg",
+    "artist": "HIGO Akira",
+    "author": "HIGO Akira",
+    "description": "華やかなパーティ会場で、ロマンチックな雰囲気に浸る男女。ムードに任せ、唇が重なりかけたその瞬間――…慌てて2人は顔を逸らす。実は潜入捜査官である2人。作戦成功のカギを握るのは、二人の「キス」なのである…！前代未聞の極秘任務、始まる！\n\nA man and woman are swept up in the romantic atmosphere of the gorgeous party they’re attending. Surrendering themselves to the mood, their lips almost touch when… they quickly break away in panic. The two of them are actually undercover officers, and the key to the success of the operation is the moment they share a kiss…! A secret mission like never before is about to begin!\n\nAlternative Names:\n- Totsunyuu Sakusen: Kiss ga Nai to\n- Undercover Operation: Need-A-Kiss\n- Totsunyuu Sakusen: Kiss ga Night",
+    "genre": "Comedy, Romance, Shounen, Manga",
+    "status": 2,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 295268
+    }
+   }
+  ],
+  "hasNextPage": true
+ },
+ "recordedAt": 1796479810003
+}

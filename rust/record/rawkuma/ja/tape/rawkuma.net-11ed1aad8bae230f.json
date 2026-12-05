@@ -1,0 +1,89 @@
+{
+    "method": "GET",
+    "request": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=futari-ecchi&slug%5B%5D=love-shooting-star-cowwwwpa&slug%5B%5D=kyuutei-tanyashi-no-shiawase-na-nichijou-black-na-shokuba-wo-tsuihousareta-ga-ringoku-de-koushaku-reijou-ni-dekiaisare-nagara-white-na-seikatsu-okurimasu&slug%5B%5D=daikenja-no-manadeshi-bougyo-mahou-no-susumecomic&slug%5B%5D=boukensha-license-o-hakudatsusareta-ossan-dakedo-manamusume-ga-dekita-node-nonbiri-jinsei-o-ouka-suru&slug%5B%5D=boku-no-kowareta-seigi-wa-loop-suru-isekai-de-ai-to-tsumi-wo-tenbin-ni-kakeru&slug%5B%5D=danzai-sareteiru-akuyaku-reijou-to-irekawatte-konyakusha-tachi-o-buttobashitara-dekiai-ga-matteimashita&slug%5B%5D=ikenie-to-shite-suterareta-no-de-henkyou-hakke-ni-jibun-wo-urimasu-itsunomanika-seijo-to-yobare-dekiaisareteimashita&slug%5B%5D=exorcist-wo-otosenai&slug%5B%5D=otonari-san-no-gal-ga-boku-wo-horesasetakute-zenryoku-sugiru&slug%5B%5D=dame-ningen-no-itoshikata&slug%5B%5D=black-clover&slug%5B%5D=renai-no-jugyou&slug%5B%5D=saegusa-san-wa-megane-senpai-to-koi-wo-egaku&slug%5B%5D=seiken-ga-saikyou-no-sekai-de-shounen-wa-yumi-ni-aisareru-fuuin-sareta-maou-ga-kureta-chikara-de-seikenshi-tachi-wo-engo-shimasu&slug%5B%5D=maou-no-ore-ga-dorei-elf-o-yome-ni-shitanda-ga-dou-medereba-ii&slug%5B%5D=isekai-sauna-de-totonoi-slow-life-muchina-onna-boukensha-to-love-love-konyoku-shichau&slug%5B%5D=isekai-teni-shitara-aiken-ga-saikyou-ni-narimashita-silver-fenrir-to-ore-ga-isekai-kurashi-wo-hajimetara&slug%5B%5D=konyakusha-ga-ashita-kekkon-suru-sou-desu&slug%5B%5D=tensei-shite-arayuru-mono-ni-sukarenagara-isekai-de-suki-na-koto-wo-shite-ikiteiku&slug%5B%5D=ore-no-manamusume-wa-akuyaku-reijou&slug%5B%5D=koibami-shoujo&slug%5B%5D=osake-to-senpai-kanojo-to-no-amaama-doukyo-lovecome-wa-nijuusai-ni-natte-kara&slug%5B%5D=renai-mahou-gakuin-otomege-sekai-de-saikyou-wo-mezasu&per_page=25&_embed",
+    "url": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=futari-ecchi&slug%5B%5D=love-shooting-star-cowwwwpa&slug%5B%5D=kyuutei-tanyashi-no-shiawase-na-nichijou-black-na-shokuba-wo-tsuihousareta-ga-ringoku-de-koushaku-reijou-ni-dekiaisare-nagara-white-na-seikatsu-okurimasu&slug%5B%5D=daikenja-no-manadeshi-bougyo-mahou-no-susumecomic&slug%5B%5D=boukensha-license-o-hakudatsusareta-ossan-dakedo-manamusume-ga-dekita-node-nonbiri-jinsei-o-ouka-suru&slug%5B%5D=boku-no-kowareta-seigi-wa-loop-suru-isekai-de-ai-to-tsumi-wo-tenbin-ni-kakeru&slug%5B%5D=danzai-sareteiru-akuyaku-reijou-to-irekawatte-konyakusha-tachi-o-buttobashitara-dekiai-ga-matteimashita&slug%5B%5D=ikenie-to-shite-suterareta-no-de-henkyou-hakke-ni-jibun-wo-urimasu-itsunomanika-seijo-to-yobare-dekiaisareteimashita&slug%5B%5D=exorcist-wo-otosenai&slug%5B%5D=otonari-san-no-gal-ga-boku-wo-horesasetakute-zenryoku-sugiru&slug%5B%5D=dame-ningen-no-itoshikata&slug%5B%5D=black-clover&slug%5B%5D=renai-no-jugyou&slug%5B%5D=saegusa-san-wa-megane-senpai-to-koi-wo-egaku&slug%5B%5D=seiken-ga-saikyou-no-sekai-de-shounen-wa-yumi-ni-aisareru-fuuin-sareta-maou-ga-kureta-chikara-de-seikenshi-tachi-wo-engo-shimasu&slug%5B%5D=maou-no-ore-ga-dorei-elf-o-yome-ni-shitanda-ga-dou-medereba-ii&slug%5B%5D=isekai-sauna-de-totonoi-slow-life-muchina-onna-boukensha-to-love-love-konyoku-shichau&slug%5B%5D=isekai-teni-shitara-aiken-ga-saikyou-ni-narimashita-silver-fenrir-to-ore-ga-isekai-kurashi-wo-hajimetara&slug%5B%5D=konyakusha-ga-ashita-kekkon-suru-sou-desu&slug%5B%5D=tensei-shite-arayuru-mono-ni-sukarenagara-isekai-de-suki-na-koto-wo-shite-ikiteiku&slug%5B%5D=ore-no-manamusume-wa-akuyaku-reijou&slug%5B%5D=koibami-shoujo&slug%5B%5D=osake-to-senpai-kanojo-to-no-amaama-doukyo-lovecome-wa-nijuusai-ni-natte-kara&slug%5B%5D=renai-mahou-gakuin-otomege-sekai-de-saikyou-wo-mezasu&per_page=25&_embed",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 14:09:54 GMT"
+        ],
+        [
+            "content-type",
+            "application/json; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "vary",
+            "Origin"
+        ],
+        [
+            "cf-edge-cache",
+            "cache,platform=wordpress"
+        ],
+        [
+            "x-robots-tag",
+            "noindex"
+        ],
+        [
+            "link",
+            "<https://rawkuma.net/wp-json/>; rel=\"https://api.w.org/\""
+        ],
+        [
+            "x-content-type-options",
+            "nosniff"
+        ],
+        [
+            "access-control-expose-headers",
+            "X-WP-Total, X-WP-TotalPages, Link"
+        ],
+        [
+            "access-control-allow-headers",
+            "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type"
+        ],
+        [
+            "x-wp-total",
+            "24"
+        ],
+        [
+            "x-wp-totalpages",
+            "1"
+        ],
+        [
+            "allow",
+            "GET"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WJbpyxHAlSf2GEnW1xeG0m8uDPdjYTqFsUHJJSyD%2BlQ%2FxovVfyPRN56EnX6GbTAwEy4oVr5e8eyHeaLaiPJjB19f4%2FVogY1IBXLV3RYY%2BEvH9sYiI8wahNgHF9mgYw%3D%3D\"}]}"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-ray",
+            "a653a19a6e7640aa-SIN"
+        ]
+    ]
+}

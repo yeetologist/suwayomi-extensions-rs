@@ -1,0 +1,81 @@
+{
+    "method": "GET",
+    "request": "https://rawkuma.net/wp-admin/admin-ajax.php?manga_id=58247&page=7997&action=chapter_list",
+    "url": "https://rawkuma.net/wp-admin/admin-ajax.php?manga_id=58247&page=7997&action=chapter_list",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 14:10:08 GMT"
+        ],
+        [
+            "content-type",
+            "text/html; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "cf-edge-cache",
+            "cache,platform=wordpress"
+        ],
+        [
+            "x-robots-tag",
+            "noindex"
+        ],
+        [
+            "x-content-type-options",
+            "nosniff"
+        ],
+        [
+            "referrer-policy",
+            "strict-origin-when-cross-origin"
+        ],
+        [
+            "x-frame-options",
+            "SAMEORIGIN"
+        ],
+        [
+            "content-security-policy",
+            "frame-ancestors 'self';"
+        ],
+        [
+            "expires",
+            "Wed, 11 Jan 1984 05:00:00 GMT"
+        ],
+        [
+            "cache-control",
+            "no-cache, must-revalidate, max-age=0, no-store, private"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Sf%2BUDsIm2pp04nS62ZOlv9zviXftq9fnq0kZs8K3hz3bi%2Fcwvvcbl87wvJ2H%2FJ5DTIsVVeZddHbUlYExgqLxcEWnQnEn9HhsSzn5VtE7A9qX%2F4%2B%2BRpygO5ZDbbx52A%3D%3D\"}]}"
+        ],
+        [
+            "cf-ray",
+            "a653a1f00e4e40aa-SIN"
+        ]
+    ]
+}

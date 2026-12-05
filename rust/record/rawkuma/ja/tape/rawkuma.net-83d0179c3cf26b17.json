@@ -1,0 +1,89 @@
+{
+    "method": "GET",
+    "request": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=saijaku-na-boku-wa-kabenuke-bugs-de-nariagaru&slug%5B%5D=parallel-paradise&slug%5B%5D=saijaku-kizoku-ni-tensei-shita-node-akuyaku-tachi-wo-atsumete-mita&slug%5B%5D=dare-demo-dakeru-kimi-ga-suki&slug%5B%5D=isekai-koushoku-musou-roku-isekai-tensei-no-chie-to-chikara-o-tada-hitasura-xxxx-suru-tame-ni-tsukau&slug%5B%5D=okiraku-ryoushu-no-tanoshii-ryouchi-bouei-seisan-kei-majutsu-de-na-mo-na-kimura-wo-saikyou-no-jousai-toshi-ni&slug%5B%5D=sono-akuyaku-kizoku-mama-hiroin-ga-suki-sugiru&slug%5B%5D=dungeon-no-aru-sekai-de-kashikoku-sukoyaka-ni-ikiru-houhou&slug%5B%5D=blue-lock&slug%5B%5D=ochikobore-datta-ani-ga-jitsu-wa-saikyou-shijou-saikyou-no-yuusha-wa-tenseishi-gakuen-de-mujikaku-ni-musou-suru&slug%5B%5D=tensei-shitara-sainou-ga-atta-ken-isekai-itte-mo-douryoku-suru&slug%5B%5D=henkyou-no-yakushi-miyako-de-s-rank-boukensha-to-naru&slug%5B%5D=chou-nankan-dungeon-de-10-mannen-shugyou-shita-kekka-sekai-saikyou-ni-saijaku-munou-no-gekokujou&slug%5B%5D=isekai-tensei-de-kenja-ni-natte-boukensha-seikatsu-mahou-kairyou-de-isekai-saikyou&slug%5B%5D=netorare-manga-no-kuzu-otoko-ni-tensei-shita-hazu-ga-heroine-ga-yottekuru-ken&slug%5B%5D=makutsu-no-ou-yomei-ikkagetsu-no-doutei-mahou-shoujo-harem-o-kizuite-ou-e-kunrinsu&slug%5B%5D=ntrevenge&slug%5B%5D=tensei-shitara-heimin-deshita-seikatsu-suijun-ni-taerarenai-no-de-kizoku-o-mezashimasu&slug%5B%5D=mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai&slug%5B%5D=mato-seihei-no-slave&slug%5B%5D=mairimashita-iruma-kun&slug%5B%5D=grapara&slug%5B%5D=ore-dake-fuguu-skill-no-isekai-shoukan-hangyakuki&slug%5B%5D=isekai-walking&per_page=25&_embed",
+    "url": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=saijaku-na-boku-wa-kabenuke-bugs-de-nariagaru&slug%5B%5D=parallel-paradise&slug%5B%5D=saijaku-kizoku-ni-tensei-shita-node-akuyaku-tachi-wo-atsumete-mita&slug%5B%5D=dare-demo-dakeru-kimi-ga-suki&slug%5B%5D=isekai-koushoku-musou-roku-isekai-tensei-no-chie-to-chikara-o-tada-hitasura-xxxx-suru-tame-ni-tsukau&slug%5B%5D=okiraku-ryoushu-no-tanoshii-ryouchi-bouei-seisan-kei-majutsu-de-na-mo-na-kimura-wo-saikyou-no-jousai-toshi-ni&slug%5B%5D=sono-akuyaku-kizoku-mama-hiroin-ga-suki-sugiru&slug%5B%5D=dungeon-no-aru-sekai-de-kashikoku-sukoyaka-ni-ikiru-houhou&slug%5B%5D=blue-lock&slug%5B%5D=ochikobore-datta-ani-ga-jitsu-wa-saikyou-shijou-saikyou-no-yuusha-wa-tenseishi-gakuen-de-mujikaku-ni-musou-suru&slug%5B%5D=tensei-shitara-sainou-ga-atta-ken-isekai-itte-mo-douryoku-suru&slug%5B%5D=henkyou-no-yakushi-miyako-de-s-rank-boukensha-to-naru&slug%5B%5D=chou-nankan-dungeon-de-10-mannen-shugyou-shita-kekka-sekai-saikyou-ni-saijaku-munou-no-gekokujou&slug%5B%5D=isekai-tensei-de-kenja-ni-natte-boukensha-seikatsu-mahou-kairyou-de-isekai-saikyou&slug%5B%5D=netorare-manga-no-kuzu-otoko-ni-tensei-shita-hazu-ga-heroine-ga-yottekuru-ken&slug%5B%5D=makutsu-no-ou-yomei-ikkagetsu-no-doutei-mahou-shoujo-harem-o-kizuite-ou-e-kunrinsu&slug%5B%5D=ntrevenge&slug%5B%5D=tensei-shitara-heimin-deshita-seikatsu-suijun-ni-taerarenai-no-de-kizoku-o-mezashimasu&slug%5B%5D=mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai&slug%5B%5D=mato-seihei-no-slave&slug%5B%5D=mairimashita-iruma-kun&slug%5B%5D=grapara&slug%5B%5D=ore-dake-fuguu-skill-no-isekai-shoukan-hangyakuki&slug%5B%5D=isekai-walking&per_page=25&_embed",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 14:09:46 GMT"
+        ],
+        [
+            "content-type",
+            "application/json; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "vary",
+            "Origin"
+        ],
+        [
+            "cf-edge-cache",
+            "cache,platform=wordpress"
+        ],
+        [
+            "x-robots-tag",
+            "noindex"
+        ],
+        [
+            "link",
+            "<https://rawkuma.net/wp-json/>; rel=\"https://api.w.org/\""
+        ],
+        [
+            "x-content-type-options",
+            "nosniff"
+        ],
+        [
+            "access-control-expose-headers",
+            "X-WP-Total, X-WP-TotalPages, Link"
+        ],
+        [
+            "access-control-allow-headers",
+            "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type"
+        ],
+        [
+            "x-wp-total",
+            "24"
+        ],
+        [
+            "x-wp-totalpages",
+            "1"
+        ],
+        [
+            "allow",
+            "GET"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=GYKyCAiUfkU%2BXTOnR3pb%2BKVATg5yK1%2F5tKYhjG%2FiqRWioeiNI3rzbZnS1SkY0pqbQTQhNc7CfsrS4sfWZIRnMrrF8dNPRNzZMVzfRCvYP5RlNZPNy2O%2FmYv0p0M%2F3g%3D%3D\"}]}"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-ray",
+            "a653a1658a6340aa-SIN"
+        ]
+    ]
+}

@@ -1,0 +1,383 @@
+{
+ "method": "source.search",
+ "params": {
+  "page": 1,
+  "query": "",
+  "filters": [
+   {
+    "position": 0,
+    "sortState": {
+     "index": 3,
+     "ascending": false
+    }
+   }
+  ],
+  "sourceId": 5746834068092446709
+ },
+ "result": {
+  "mangas": [
+   {
+    "url": "{\"id\":58247,\"slug\":\"tensei-shitara-joban-de-shinu-naka-boss-datta-heroine-kenzokuka-de-ikinokoru\"}",
+    "title": "Tensei Shitara Joban de Shinu Naka Boss Datta – Heroine Kenzokuka de Ikinokoru",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i501209.jpg",
+    "artist": "Seiji (Friendly Land)",
+    "author": "INASHITA Shinai",
+    "description": "事故に遭って目が覚めたら、ゲームの序盤で死ぬ中ボスに転生! やがて襲ってくるはずの勇者に殺されないために、××して女たちを眷属にして仲間を増やせ! 興奮必至の異世界サバイバルファンタジー!\n\nToyo Akutsu unfortunately died in an accident, but the next moment he was somehow reincarnated in the world of a famous RPG as Ashnold, the weakest of the Four Heavenly Kings. At this rate, he will lose to the Hero and die. Even if they were miraculously defeated, the Heroes would raise their level and return. To survive, he has no choice but to use the forbidden bug technique 「Betrayal Bug」 to make the Hero’s group become his followers and control their bodies and minds.\n\nWill Akutsu (Ash) be able to subjugate all the heroines, build a harem, and survive the death flag event?\n\nAlternative Names:\n- I Got Reincarnated as a Mid-Boss Who Dies at the Start of a Game\n- เกิดใหม่ในร่างบอสกลางเกมชะตาขาด -จึงต้องใช้สกิลพิศวาส พิฆาตความตาย-\n- 転生したら序盤で死ぬ中ボスだった\n- 転生したら序盤で死ぬ中ボスだった－ヒロイン眷属化で生き残る－\n- 转生后是初期死亡中头目－靠着将女主角眷属化而幸存\n- When I Reincarnation\n- I Was A Mid-boss Who Died In The Game.\n- 転生したら序盤で死ぬ中ボスだった ―ヒロイン眷属化で生き残る―",
+    "genre": "Action, Adult, Adventure, Comedy, Fantasy, Harem, Romance, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 58247
+    }
+   },
+   {
+    "url": "{\"id\":1036,\"slug\":\"isekai-meikyuu-de-harem-o\"}",
+    "title": "Isekai Meikyuu de Harem o",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i478386.jpg",
+    "artist": "HYOUJU Issei",
+    "author": "SOGANO Shachi",
+    "description": "怪しげなウェブサイトでゲームキャラメイクをしたら何故か異世界で目覚めた道夫。しかしその世界の「奴隷」制度を知った道夫はゲーム設定時に獲得したスキルを使い夢のハーレム生活を送るため冒険に出るのだった!\n\nOne day, high school student Michio Kaga attempts to start a strange online game he found while browsing the internet. Instead, he gets transported to a rural village in the game’s world, equipped with special skills and an overpowered sword. After collecting his thoughts, he finds himself battling against bandits and soon realizes that he cannot log out. Resigning himself to fate and accepting this reality, Michio sets out on a journey—enjoying his new life, conquering dungeons to earn money, and building a harem to satisfy all his manly desires.\n\nAlternative Names:\n- A Harem in the Fantasy World Dungeon\n- Başka Dünyada ki Bir Labirentte Harem Kurmak\n- Fantazi Dünyası Zindanında Bir Harem\n- Getting a Harem in an Otherworldly Labyrinth\n- Harem in the Fantasy World Dungeon (French)\n- Harem in the Labyrinth of Another World\n- Isekai Meikyuu de Harem wo\n- Isekai Meikyū de Harem o\n- ฮาเร็มนี้พี่ขอสร้างที่ต่างโลก (ฉบับการ์ตูน) (Phoenix Next)\n- 異世界迷宮でハーレムを\n- 이세계 미궁에서 하렘을",
+    "genre": "Action, Adult, Adventure, Comedy, Fantasy, Harem, Romance, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 1036
+    }
+   },
+   {
+    "url": "{\"id\":83552,\"slug\":\"hazure-skill-soine-ga-kakuseishi-boku-ga-saikyou-harem-o-kizuku-made-micchaku-soine-de-ganbou-kaihou-yuuwakusare-makutte-komattemasu\"}",
+    "title": "Hazure Skill “Soine” ga Kakuseishi, Boku ga Saikyou Harem o Kizuku made: Micchaku Soine de Ganbou Kaihou!? Yuuwakusare Makutte Komattemasu!!",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i483511.jpg",
+    "artist": "Denji Houniki",
+    "author": "Marusei",
+    "description": "国内外から秀才が集まる、世界屈指のトップ校ラーサルジア王立アカデミーに見事入学したレグナード。彼は落ちこぼれだったものの持ち前の努力で狭き門を突破し、期待に胸を膨らませていた。しかし、神からスキルを与えられる『祝福の儀』で彼が授かったのは、『添い寝の祝福』という謎のハズレスキルだった!ヘンテコスキルを授かった故に同級生からは奇異の目で見られ、クラスのいじめっ子からはパシリにされる毎日…。そんな中、とあるキッカケから優等生のフロストと一夜を共にしたことによって、このスキルの真の能力を知ることになり…。一緒に添い寝で完全回復! さらに隠れた願望暴いて女の子に迫られまくり!?『努力』と『添い寝』で成り上がる、最強ハーレムファンタジー開幕!\n\nRegnard defies expectations by enrolling in the esteemed Royal Academy of Lasarzia despite being a dropout. However, during the Blessing Ceremony, he receives a peculiar skill called “Blessing of Sleeping Together,” leading to ridicule from classmates. Despite the mockery, Regnard discovers the true potential of this skill when he spends the night with Frost, an honor student. This revelation leads to unexpected adventures and a harem fantasy, as Regnard navigates the challenges of his newfound abilities and hidden desires.\n[Official Raw](https://gaugau.futabanex.jp/list/work/64ed668fb5762232ce000002)\n\nAlternative Names:\n- Hazure Sukiru \"sleeping Together\" Ga Kakuseishi\n- Boku Ga Saikyou Harem Wo Kizuku Made\n- Hazure Skill \"Soine\" ga Kakuseishi\n- Boku ga Saikyou Harem o Kizuku made - Micchaku Soine de Ganbou Kaihou!? Yuuwakusare Makutte Komattemasu!!\n- Boku ga Saikyou Harem wo Kizuku Made - Micchaku Soine de Ganbou Kaihou!? Yuuwakusare Makutte Komattemasu!!\n- Until My Loser Skill \"Sleeping Together\" Is Awakened and I Build the Strongest Harem: Unleash Your Desires by Sleeping Close to Each Other!? I’m Getting Tempted So Much and I’m in Trouble!!\n- ハズレスキル『添い寝』が覚醒し、僕が最強ハーレムを築くまで　～密着添い寝で願望解放！？誘惑されまくって困ってます！！～",
+    "genre": "Adult, Comedy, Ecchi, Fantasy, Harem, Romance, School Life, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 83552
+    }
+   },
+   {
+    "url": "{\"id\":3113,\"slug\":\"chounin-a-wa-akuyaku-reijou-wo-doushitemo-sukuitai\"}",
+    "title": "Chounin A wa Akuyaku Reijou wo Doushitemo Sukuitai",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i496923.jpg",
+    "artist": "MEGURO Sankichi",
+    "author": "ISSHIKI Koutarou",
+    "description": "乙女ゲームの世界にモブ以下の存在、町人として転生したアレン。 なんとか記憶を取り戻し、ヒロインが原因で数年後には家族も自分も滅んでしまう、と気づき一念発起! 前世のゲーム知識(チート)を駆使して奮闘、成り上がる……? ヒロインVS町人アレンの戦い、そして世界はひっくり返るのか――!!? 第2回アース・スターノベル大賞、佳作受賞作待望のコミカライズ!!\n\nAllen, an eight-year-old boy from a poor family in the royal capital, is living a poor but happy life together with his mother. One day, however, memories of his previous life suddenly come back to him and he remembers that he is in an dating sim game and that the capital will be destroyed by war if he doesn’t do something about it.\nIf this continues, both he and his mother will be killed!\nWith a sense of urgency, he decides to rise to the occasion in order to save his precious mother’s life and save his favorite character, the villainous young lady Anastasia, the only girl he liked in the game, from her all too tragic and ruinous end.\nThis is the story of a man who isn’t even a character in the game, but who strives with his steely determination and uses all the knowledge he has to turn overcome fate!\n\nAlternative Names:\n- Dù là phản diện những tôi vẫn muốn giúp cô ấy\n- El Aldeano A quiere salvar a la villana ¡Sin importar qué!\n- O camponês quer salvar a Vilã A qualquer custo!\n- Penduduk Desa A ingin menyelamatkan tokoh antagonis apapun yang terjadi!\n- Villager A Wants to Save the Villainess No Matter What!\n- Крестьянин хочет спасти злодейку любой ценой!\n- 市民A无论如何都想拯救反派千金\n- 町人Aは悪役令嬢をどうしても救いたい\n- 町人Aは悪役令嬢をどうしても救いたい ～どぶと空と氷の姫君～\n- CHOUNIN A WA AKUYAKU REIJOU O DOUSHITE MO SUKUITAI",
+    "genre": "Action, Adult, Adventure, Ecchi, Fantasy, Romance, School Life, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 3113
+    }
+   },
+   {
+    "url": "{\"id\":1546,\"slug\":\"tensei-shitara-slime-datta-ken\"}",
+    "title": "Tensei Shitara Slime Datta Ken",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i490267.jpg",
+    "artist": "KAWAKAMI Taiki",
+    "author": "Fuse",
+    "description": "From Kodansha:\n\nAs players of Monster Hunter and Dungeons & Dragons know, the slime is not exactly the king of the fantasy monsters. So when a 37-year-old Tokyo salaryman dies and wakes up in a world of dragons and magic, he’s a little disappointed to find he’s become a blind, boneless slime monster. Mikami’s middle age hasn’t gone as he planned: He never found a girlfriend, he got stuck in a dead-end job, and he was abruptly stabbed to death in the street at 37. So when he wakes up in a new world straight out of a fantasy RPG, he’s disappointed but not exactly surprised to find that he’s not a knight or a wizard but a blind slime demon. But there are chances for even a slime to become a hero.\nOfficial English:\n\n[Azuki](https://www.azuki.co/series/that-time-i-got-reincarnated-as-a-slime)\n\n[Coolmic](https://coolmic.me/titles/587)\n\n[INKR Comics](https://inkr.com/title/233)\n\n[K Manga](https://kmanga.kodansha.com/title/10044/episode/317350)\n\n[Kodansha USA](https://kodansha.us/series/that-time-i-got-reincarnated-as-a-slime/)\n\n[Manga Planet](https://mangaplanet.com/comic/618e32db10673)\n\nAlternative Names:\n- Aquella vez que me convertí en slime\n- Aquella vez que reencarné en Slime\n- Esa vez cuando me reencarné como un limo\n- Kun jälleensynnyin hirviönä\n- Meine Wiedergeburt als Schleim in einer anderen Welt\n- Moi\n- quand je me réincarne en Slime\n- Odrodzony jako galareta\n- Slime Olarak Reenkarne Olduğum Zaman\n- Tensei Slime\n- That Time I Got Reincarnated as a Slime\n- О моём перерождении в слизь\n- ذلك الوقت الذي تجسدت فيه كسلايم\n- เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว (Luckpim)\n- 关于我转生后成为史莱姆的那件事\n- 転生したらスライムだった件\n- 關於我轉生變成史萊姆這檔事\n- 전생했더니 슬라임이었던건에 대하여",
+    "genre": "Action, Adventure, Comedy, Drama, Fantasy, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 1546
+    }
+   },
+   {
+    "url": "{\"id\":220742,\"slug\":\"reincarnation-coliseum-the-weakest-skill-conquers-the-strongest-women-and-creates-a-harem\"}",
+    "title": "Reincarnation Coliseum: The Weakest Skill Conquers the Strongest Women and Creates a Harem",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Reincarnation-Coliseum.jpg",
+    "artist": "zunta",
+    "author": "HARAWATA Saizou",
+    "description": "成績フツーで、体育フツー。だけどゲームだったら百戦錬磨の高校生・見鏡耕治。\n\n突如現れた魔法陣によって異世界召喚された彼は、召喚時の特典として与えられるスキルが\n\n「コピー」スキルという、その世界ではゴミ同然のお荷物スキルを引いてしまったことにより、\n\n見鏡を召喚した張本人・神官長ザイードによって剣闘奴隷堕ちしてしまう。\n敗北したら犯されるらしい、最悪のバトルコロシアムに身を投じることになり、\n\n戦慄と絶望に苛まれる見鏡だが、そのなかで彼は、ある一つの事実にたどり着く。\n\nその瞬間、絶望は希望に変わり、コロシアムは見鏡の独壇場となる――！！\n\nAlternative Names:\n- Reincarnation Colosseum - Using the Weakest Skills in Order to Defeat the Strongest Women and Create a Slave Harem\n- 転生コロシアム～最弱スキルで最強の女たちを攻略して奴隷ハーレム作ります～",
+    "genre": "Action, Comedy, Fantasy, Psychological, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 220742
+    }
+   },
+   {
+    "url": "{\"id\":83424,\"slug\":\"shinjiteita-nakama-tachi-ni-dungeon-okuchi-de-korosarekaketa-ga-gift-mugen-gacha-de-level-9999-no-nakama-tachi-wo-te-ni-irete-moto-party-member-to-sekai-ni-fukushuu-zamaa-shimasu\"}",
+    "title": "Shinjiteita Nakama-tachi ni Dungeon Okuchi de Korosarekaketa ga Gift “Mugen Gacha” de Level 9999 no Nakama-tachi wo Te ni Irete Moto Party Member to Sekai ni Fukushuu & “Zamaa!” Shimasu!",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/Shinjiteita-Nakama-tachi-ni-Dungeon-Okuchi-de-Korosarekaketa-ga-Gift-scaled.jpg",
+    "artist": "OOMAE Takafumi",
+    "author": "MEIKYOU Shisui",
+    "description": "仲間に裏切られ、最凶のダンジョン『奈落』の底に突き落とされた少年・ライト。彼に残されたのはゴミだと思われたスキル『無限ガチャ』のみ！最悪な状況から少年の逆転劇が始まる!!!\n\nIn this fantasy tale, a weak human adventurer is determined to turn the tables on his traitorous party members–with the help of a special skill and sexy new allies!\nA kid named Light is the only human member of the adventuring party known as the Concord of the Tribes…but humans are by far the weakest of the races. When his comrades abandon him to the lowest levels of the dungeon, Light resorts to the gift of Infinite Gacha to create a harem of Lvl 9999 allies! With his new, and sexy, friends, Light can escape the dungeon, and more importantly, take revenge upon the Concord of the Tribes, and perhaps even break the entire world!\n(Source: Seven Seas)\n[Official English](https://sevenseasentertainment.com/series/backstabbed-in-a-backwater-dungeon/)\n\n[Official Raw (chapters)](https://pocket.shonenmagazine.com/episode/2550689798859425479), [Official Raw](https://sevenseasentertainment.com/series/backstabbed-in-a-backwater-dungeon/)\n\nAlternative Names:\n- Backstabbed in a Backwater Dungeon\n- Backstabbed in a Backwater Dungeon: My Party Tried to Kill Me\n- But Thanks to an Infinite Gacha I Got LVL 9999 Friends and Am Out For Revenge\n- Backstabbed in a Backwater Dungeon: My Trusted Companions Tried to Kill Me\n- but Thanks to the Gift of an Unlimited Gacha I Got LVL 9999 Friends and Am Out for Revenge on my Former Party Members and the World\n- Gift \"Mugen Gacha\" de Level 9999\n- Gift Mugen Gacha\n- I Was Killed by the Dungeon Backwise to the Associates\n- but I Get a Level of 9999 Friends in the Gift \"Infinite Gacha\" and Revenge the World and Revenge to the World!\n- My Gift LVL 9999 Unlimited Gacha\n- Я был убит товарищами в глубине подземелья\n- но я обрел товарищей 9999 уровня\n- чтобы отомстить предыдущим товарищам и миру!\n- ギフト無限ガチャ\n- 信じていた仲間達にダンジョン奥地で殺されかけたがギフト『無限ガチャ』でレベル9999の仲間達を手に入れて元パーティーメンバーと世界に復讐&『ざまぁ!』します!\n- 差點在迷宮深處被信任的夥伴殺掉，但靠著天賜技能「無限扭蛋」獲得等級9999的夥伴，我要向前隊友和世界展開復仇&「給他們好看！」\n- 被信赖的伙伴在地下城深处追杀依靠恩惠『无限扭蛋』召唤等级9999的同伴们向世界和原队友复仇还要再补上一句『活该！』\n- Shinjiteita Nakama Tachi Ni Dan John Okuchi De Korosarekaketaga Gift Mugen Ga Cha De Level 9999 No Nakama Tachi Wo Te Ni Irete Motoparty Member to Sekai Ni Fukushu zama a!",
+    "genre": "Action, Adventure, Drama, Fantasy, Harem, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 83424
+    }
+   },
+   {
+    "url": "{\"id\":193857,\"slug\":\"tsuihou-sareta-tensei-ouji-auto-craft-skill-de-ryouchi-o-bakusoku-de-kaitakushi-saikyou-no-mura-o-tsukutteshimau-saikyou-crafting-skill-de-hajimeru-rakuraku-ryouchi-kaitaku-slow-life\"}",
+    "title": "Tsuihou Sareta Tensei Ouji, “Auto Craft” Skill de Ryouchi o Bakusoku de Kaitakushi Saikyou no Mura o Tsukutteshimau: Saikyou Crafting Skill de Hajimeru, Rakuraku Ryouchi Kaitaku Slow Life",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Tsuihou-Sareta-Tensei-Ouji-scaled.jpg",
+    "artist": "Daichi (II)",
+    "author": "KUMANO Genkotsu",
+    "description": "「貴様を死の大地の領主に任命する!!」第三王子テオドルフは、女神からギフトを貰えなかったことを理由に、死の大地と呼ばれる不毛の地へ追放されてしまう!作物も育たない、瘴気にまみれたその地で生き残ることは不可能……に思われたが、実は転生者であるテオドルフには女神より貰ったある「力」があった!その力は「自動製作《オートクラフト》」!!あらゆる物を全自動で作り出すこのチートギフトで、死の大地を楽々開拓していく——!!\n\nThird Prince Theodulf has been banished to a wasteland known as the Land of Death because he didn’t receive a gift from the Goddess. It’s a barren land where the air is so noxious, nothing can grow there. Surviving there is impossible…or so everyone thought! As it turns out, Theodulf is a reincarnated being and has received a power known as “Auto-Craft” from the Goddess. Using this powerful gift to automatically create everything, the prince proceeds to turn the Land of Death into one brimming with life!!\n\nAlternative Names:\n- Tsuihou Sareta Tensei Ouji\n- Jidou Seisaku “auto Craft” Sukiru De Ryouchi Wo De Bakusoku Saikyou No Mura Wo Tsukutte Shimau 〜 Saikyou Craft Sukiru De Hajimeru\n- Rakuraku Ryouchi Kaitaku Suro Raifu\n- The Exiled Prince of Auto-Crafting\n- The Reincarnated Useless Prince Exiled to the Land of Death\n- Creates the Strongest Village by Expanding his Territory at Lightning Speed with the Skill Auto Craft: Starting a Leisurely Life of Territory Development with the Strongest Craft Skill\n- \"Auto Craft\" Skill de Ryouchi o Bakusoku de Kaitakushi Saikyou no Mura o Tsukutteshimau - Saikyou Crafting Skill de Hajimeru\n- Rakuraku Ryouchi Kaitaku Slow Life\n- \"Jidou Seisaku\" Skill de Ryouchi o Bakusoku de Kaitakushi Saikyou no Mura o Tsukutteshimau - Saikyou Crafting Skill de Hajimeru\n- \"Jidou Seisaku\" Skill de Ryouchi o Bakusoku de Kaitakushi Saikyou no Mura o Tsukutteshimau: Saikyou Crafting Skill de Hajimeru\n- 追放された転生王子、『自動製作』スキルで領地を爆速で開拓し最強の村を作ってしまう　〜最強クラフトスキルで始める、楽々領地開拓スローライフ〜\n- 追放された転生王子、『自動製作（オートクラフト）』スキルで領地を爆速で開拓し最強の村を作ってしまう　〜最強クラフトスキルで始める、楽々領地開拓スローライフ〜",
+    "genre": "Action, Adventure, Comedy, Ecchi, Fantasy, Harem, Romance, Shotacon, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 193857
+    }
+   },
+   {
+    "url": "{\"id\":58163,\"slug\":\"isekai-koushoku-musou-roku-isekai-tensei-no-chie-to-chikara-o-tada-hitasura-xxxx-suru-tame-ni-tsukau\"}",
+    "title": "Isekai Koushoku Musou Roku: Isekai Tensei no Chie to Chikara o, Tada Hitasura ×××× Suru Tame ni Tsukau",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i494407.jpg",
+    "artist": "Ohanachan",
+    "author": "Ikuhito",
+    "description": "ノクターンノベルズ大人気作! 異世界転生したとある男は新天地で「竿師」なる天職を手にする! だが、その異能は敵を倒すためでもなく、権力を手にするためでもなく、ただひたすらに全力で次々と現れる美少女を抱くことに使うのだ! 異色の異世界制覇譚、ここに開幕!\n\nThe protagonist, “Sao” has been reborn with his memories from his past life. He’s born as a son of a rural villager, but his true identity is a reincarnated person with cheat abilities and the knowledge of the modern world. With the class “Rod Master,” he received as he grows up, and the many skills that came up with it, he can defeat enemies, help people, and even for sex.\n\nAlternative Names:\n- Isekai Koushoku Musou Roku\n- Records of Lustful Warriors in Another World\n- Records of Unparallelled Otherworld Lechery: Using The Wisdom And Power Of Otherworld Reincarnation Just To Have XXX\n- 異世界好色無双録　～異世界転生の知恵と力を、ただひたすら××××するために使う～\n- 이세계 호색무쌍록 ~이세계전생의 지식과 힘을\n- 그저 xxxx를 위해서 쓴다~",
+    "genre": "Action, Adult, Adventure, Comedy, Fantasy, Harem, Romance, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 58163
+    }
+   },
+   {
+    "url": "{\"id\":3287,\"slug\":\"okiraku-ryoushu-no-tanoshii-ryouchi-bouei-seisan-kei-majutsu-de-na-mo-na-kimura-wo-saikyou-no-jousai-toshi-ni\"}",
+    "title": "Okiraku Ryoushu no Tanoshii Ryouchi Bouei ~Seisan-kei Majutsu de Na mo na Kimura wo Saikyou no Jousai Toshi ni~",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i485542.jpg",
+    "artist": "AOIRO Maro",
+    "author": "INOUE Mitsuru",
+    "description": "貴族の少年ヴァンに転生した男は、努力の末神童扱いを受けるまでに成長するも「生産魔術」の持ち主と知れると、即辺境の村の領主へと追いやられてしまう。しかし、役立たずと呼ばれた魔術は、材料さえあれば何でも生産できるまさに規格外! 前世の知識とチート魔術で、小さく貧しい村は巨大都市へと成長してゆき――!?\n\nA man reincarnated as an aristocratic boy, Van, grows up to be treated as a child prodigy after all his efforts, but when he is known as the owner of “production magic”, he is immediately driven to the lord of a frontier village. However, the sorcery that was called useless is truly out of the standard because it can produce anything as long as you have the materials! With the knowledge of his previous life and cheat magic, a small poor village grows into a huge city――!?\n[Official Web Version](https://comic-gardo.com/episode/3269754496561190983)\n**Official Translation:**\n\n[English](https://sevenseasentertainment.com/series/easygoing-territory-defense-by-the-optimistic-lord-production-magic-turns-a-nameless-village-into-the-strongest-fortified-city-manga/)\n\nAlternative Names:\n- Easygoing Territory Defense by the Optimistic Lord: Production Magic Turns a Nameless Village into the Strongest Fortified City\n- El arte de gobernar relajadamente: la historia de un señor feudal que convirtió lo ordinario en lo extraordinario\n- Fun Territorial Defense of the Carefree Lord\n- Fun Territory Defense by the Optimistic Lord\n- Fun Territory Defense of the Easy-going Lord ~The Nameless Village Is Made Into the Strongest Fortified City by Production Magic~\n- หนูน้อยเจ้าแคว้นกับแผนพิทักษ์เมือง\n- お気楽領主の楽しい領地防衛～生産系魔術で名もなき村を最強の城塞都市に～\n- 安闲领主的愉快领地防卫～以生产系魔术将无名小村打造成最强要塞都市～\n- 무사태평 영주의 즐거운 영지 방어",
+    "genre": "Action, Adventure, Comedy, Fantasy, Harem, Romance, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 3287
+    }
+   },
+   {
+    "url": "{\"id\":194926,\"slug\":\"sono-akuyaku-kizoku-mama-hiroin-ga-suki-sugiru\"}",
+    "title": "Sono Akuyaku Kizoku, Mama Hiroin ga Suki Sugiru",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Sono-Akuyaku-Kizoku-Mama-Hiroin-ga-Suki-Sugiru.webp",
+    "artist": "おおみね",
+    "author": "望公太",
+    "description": "ゲームに登場するママキャラたちは、\n\n全員がバッドエンドルートしかない、\n\nあまりにも不遇すぎるサブヒロインでした――。\n「なんで……なんでこんな\n\nかわいいママが死ななきゃならないんだよぉおお！」\n彼女たちの救済ルートを求めるも、叶わず落胆の日々を送っていた主人公。\n\nだが、ある日突然このゲーム世界に転生することに。\n・・・ただし、\n\n闇落ちルートしかない悪役貴族として。\nゲームのママキャラが好きすぎる男の、\n\n彼女たち（と自分）を救うための起死回生の日々が、\n\nそして、ふくよかなるハーレム生活が幕を開ける！！！！\n\nAlternative Names:\n- Sono Akuyaku Kizoku\n- Mama Hiroin Ga Suki Sugiru ~ Shinshina Doryoku De Saikyou To Nari Fuguna Oshi Kyara Tasukemakuru ~\n- その悪役貴族、ママヒロインが好きすぎる ～真摯な努力で最強となり不遇な推しキャラ助けまくる～",
+    "genre": "Adult, Fantasy, Harem, Romance, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 194926
+    }
+   },
+   {
+    "url": "{\"id\":5317,\"slug\":\"the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge\"}",
+    "title": "The Exiled Reincarnated Heavy Knight Is Unrivaled in Game Knowledge",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i489886.jpg",
+    "artist": "BROCCO Lee",
+    "author": "Nekoko",
+    "description": "「役立たずめ……剣聖の息子でありながら、こんな大ハズレを引こうとは!」 十五歳の〈加護の儀〉。剣聖の血筋であるエルマは、典型的なハズレクラスである重騎士を発現し、次期当主の座を奪われて追放されてしまう。重騎士は偏ったステータスに、使い所のないスキル。挙げ句に臆病で怠惰な者が得るクラスだとまでいわれていた。 だが、エルマは知っていた。この世界は彼が遊び尽くしたゲームの世界であり――重騎士こそが、最強のクラスであることを。エルマは生前の知識をフル活用し、この世界の効率的な攻略を始めるのだった。\n\n“You good-for-nothing bastard. You are the son of a Sword Saint, yet you dare pull such a defective class?!”\nDuring the “Divine Blessing Ceremony” of the 15-year-old Elma, who came from a lineage of Sword Saints, he had manifested a commonly deemed defective class known as the Heavy Knight. He had been deprived of his position as the next head of the Edvan Household and was then exiled. The Heavy Knight class had an unbalanced status and useless skills, to top it off, it was even said to be a class cowardly and indolent people have. \nBut, Elma knew better—that this world was the world of the game he had used to play before—and that the Heavy Knight class was the strongest class to exist. Elma made full use of the knowledge he had in his previous life and began his efficient walkthrough of the world he was reincarnated into.\n[Original Japanese](https://bookwalker.jp/series/358612),\n\n[Official English](https://kmanga.kodansha.com/title/10577)\n\nAlternative Names:\n- The Exiled Heavy Knight Knows How to Game the System\n- Tsuihou Sareta Tensei Juu Kishi wa Game Chishiki de Musou Suru\n- 大ハズレだと追放された転生重騎士はゲーム知識で無双する\n- 被追放的转生重骑士用游戏知识开无双\n- 追放された転生重騎士はゲーム知識で無双する",
+    "genre": "Action, Adventure, Drama, Fantasy, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 5317
+    }
+   },
+   {
+    "url": "{\"id\":646,\"slug\":\"tsuki-ga-michibiku-isekai-douchuu\"}",
+    "title": "Tsuki ga Michibiku Isekai Douchuu",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i477224.jpg",
+    "artist": "KINO Kotora",
+    "author": "AZUMI Kei",
+    "description": "主人公・深澄真はごく普通の高校生……だったはずが、両親の都合で異世界へと召喚されることに。しかもその世界の唯一神である女神に「顔が不細工」と罵られ、問答無用で最果ての荒野に飛ばされてしまう。人の温もりを求めて荒野を彷徨う真だが、出会うのはなぜか人外ばかり。ようやく仲間にした美女ふたりも、元竜に元巨大蜘蛛というクセ者ぞろい(でもめちゃめちゃ強いんです)。とことん不運、されどチートな真の異世界珍道中のゆくえは――!? 薄幸系男子の異世界ファンタジー、待望のコミカライズ!\n\nMisumi Makoto was just a normal high-school student until the day he was summoned to another world because of an agreement his parents had made with a goddess. Except when he meets the only goddess in the world he’s sent to, she insults him by calling him “extremely unattractive” and makes an arbitrary decision to banish him to a deserted wilderness. Makoto searches the desolate land to find other humans, but for some reason only finds creatures that are all nonhuman. Even the two pretty women who decide to follow him on his journey used to be a dragon and a giant spider. Along with two extremely eccentric characters (but really reliable in battles), so begins Makoto’s unlucky adventure in the new world! A fantasy about a teenage boy who keeps getting hit by one problem after another! \n[Original WebComic](http://www.alphapolis.co.jp/manga/official/48000051)\n\nAlternative Names:\n- Moon-led Journey Across Another World\n- Podróżując pod księżycem przez inny świat (Polish)\n- Tsuki ga Michibiku Isekai Dochu\n- TsukiMichi\n- Tsukimichi: Moonlit Fantasy\n- Лунный бог\n- приключение и другой мир\n- 月が導く異世界道中\n- 月光下的异世界之旅\n- 달이 이끄는 이세계 여행길",
+    "genre": "Action, Adventure, Comedy, Drama, Fantasy, Harem, Shounen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 646
+    }
+   },
+   {
+    "url": "{\"id\":194526,\"slug\":\"makutsu-no-ou-yomei-ikkagetsu-no-doutei-mahou-shoujo-harem-o-kizuite-ou-e-kunrinsu\"}",
+    "title": "Makutsu no Ou ~Yomei Ikkagetsu no Doutei, Mahou Shoujo Harem o Kizuite Ou e Kunrinsu~",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Makutsu-no-Ou-Yomei-Ikkagetsu-no-Doutei-Mahou-Shoujo-Harem-o-Kizuite-Ou-e-Kunrinsu.jpg",
+    "artist": "Shiro Fugu",
+    "author": "Neko Miko Zucchini",
+    "description": "異世界に転移し、魔獣の棲む森をさまよっていた清水正一は、可憐な妖精・アミィちゃんに命を救われる。さらに異世界で生き抜くためのスキルを与えられるも、代償として「月1で女の子を絶頂させないと死ぬ」身体になってしまった! 女性経験のない正一は尻込みするものの、アミィちゃんの巧みな話術により、心の奥底にひそむ欲望に正直になっていき…。\n\n魔法少女とヤらないと死ぬ!?  陰キャ非モテ童貞と後背位マニアの妖精が織りなす、成り上がり開拓記!\n\nAfter being transported to another world and wandering a forest inhabited by monsters, Shimizu Shouichi’s life is saved by a cute fairy called Ami. He is given the skills to survive in the other world, but in exchange, he has to make a girl climax once a month or he will die! Shouichi, who has no experience with women, is hesitant at first, but Ami’s skillful conversation skills lead him to become honest about the desires hidden deep within his heart… If he doesn’t have sex with a magical girl, he will die!?  A tale of the rise of an introverted, unpopular virgin and a doggy-style-obsessed fairy!\n\nAlternative Names:\n- The King of the Demon Cave: A Male Virgin with One Month Left to Live\n- Builds a Magical Girl Harem and Reigns as King\n- 魔窟の王～余命一か月の童貞、魔法少女ハーレムを築いて王へ君臨す～\n- MAKUTSU NO OU ~ YOMEI ICHI KAGETSU NO DOUTEI\n- MAHOU SHOUJO HAREM WO KIZUITE OU HE KUNRINSU ~",
+    "genre": "Action, Adult, Adventure, Comedy, Fantasy, Harem, Romance, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 194526
+    }
+   },
+   {
+    "url": "{\"id\":12186,\"slug\":\"ataerareta-skill-wo-tsukatte-kasei-de-isekai-bijotachi-to-ichaicha-shitai\"}",
+    "title": "Ataerareta Skill wo Tsukatte Kasei de Isekai Bijotachi to Ichaicha shitai",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i495791.jpg",
+    "artist": "INOMOTO Rikako",
+    "author": "RENKI Shun",
+    "description": "その日も山田一太はいつもと変わらずバイトをしていた。バイトが終わり裏口の扉を開けると、そこには真っ白な空間が広がっていて、神と名乗る者がいた。 一太は偶然神によって選ばれ、異世界に行くことになった。一太は戸惑いながらも、取り合えず生きていこうと決めた。 神からもらったスキルを使って如何にこの異世界を生き抜くか考えながら、一太はこの異世界にいる美女と肉体関係を持つために色々と頑張っていく。\n\nThat day, Ichita Yamada was working part-time as usual. When he opened the back door after finishing his part-time job, he found a blank space and a person who called himself God. It was by chance that he was chosen by God to go to another world. He was perplexed, but decided to live anyway. Thinking about how to survive in this other world using the skills he received from God, he tries his best to have a physical relationship with a beautiful woman in this other world.\n\nAlternative Names:\n- Aku ingin menggunakan keterampilan yang diberikan untuk mendapatkan uang dan menggoda wanita cantik dari dunia lain.\n- I Want to Earn Money Using the Skills I’ve Been Given and Flirt with Beautiful Women From Other World\n- 与えられたスキルを使って稼いで異世界美女達とイチャイチャしたい",
+    "genre": "Adult, Fantasy, Harem, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 12186
+    }
+   },
+   {
+    "url": "{\"id\":58633,\"slug\":\"tensei-ni-hakobijin-no-isekai-kouryakuhou\"}",
+    "title": "Tensei ni Hakobijin no Isekai Kouryakuhou",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i467081.jpg",
+    "artist": "Hayashi (II)",
+    "author": "KOUMI Taro",
+    "description": "自由に憧れる男が転生して選んだのは不遇職「荷運び人」ーー知恵と度胸で女も異世界も最速攻略!ノクターンノベルズ発エロティックファンタジー新連載!!\n\nA man who yearns for freedom is reincarnated and chooses the undesirable job “Carrier”. The fastest way to conquer both women and the world is with wisdom and courage.\n\nAlternative Names:\n- A Reincarnated Carrier's Strategy for Another World\n- Chuyển sinh làm Shipper\n- Người Vận Chuyển Dị Thế Giới\n- Reincarnated Carrier's Strategy for Different World\n- The Way to Conquer a Different World as a Reincarnated Porter\n- เกิดใหม่เป็นคนแบกกระเป๋า\n- 転生荷運び人の異世界攻略法\n- 转生搬运工的异世界攻略法\n- 전생 짐꾼의 이세계 공략법",
+    "genre": "Action, Adult, Comedy, Fantasy, Harem, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 58633
+    }
+   },
+   {
+    "url": "{\"id\":1106,\"slug\":\"mato-seihei-no-slave\"}",
+    "title": "Mato Seihei no Slave",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i498640.jpg",
+    "artist": "TAKEMURA Youhei",
+    "author": "Takahiro (タカヒロ)",
+    "description": "『アカメが斬る!』のタカヒロと『パパのいうことを聞きなさい!』の竹村洋平が強力タッグを結成。日本各所に異世界「魔都」への扉が出現!化け物から人々を守る“痛快&可愛い”ヒロインたちのバトルファンタジー!!\n\nDecades ago, gates to an otherworldly and dangerous dimension known as Mato-the “Demon City”-appeared across Japan. Those who partook in the “peaches” growing there gained unique abilities-but only if they’re girls. When down-in-the-dumps high school boy Yuuki Wakura finds himself caught up in a gate, he’s saved by Kyouka Uzen, the beautiful commander of the 7th squad of the Demon Defense Force, who orders him to become her slave?\n[Original manga online](https://shonenjumpplus.com/episode/10834108156641784254)\n\nAlternative Names:\n- Chained Soldier\n- Demon Slave\n- Slave of the Magic Capital's Elite Troops\n- SLAVE ทาสสุดแกร่งแห่งหน่วยป้องกันอสูร\n- Раб спецотряда демонического города\n- عبد الساحرة القديسة\n- 魔都精兵のスレイブ\n- 마도정병의 슬레이브",
+    "genre": "Action, Adult, Adventure, Comedy, Drama, Fantasy, Harem, Romance, Sci-fi, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 1106
+    }
+   },
+   {
+    "url": "{\"id\":58405,\"slug\":\"netorare-manga-no-kuzu-otoko-ni-tensei-shita-hazu-ga-heroine-ga-yottekuru-ken\"}",
+    "title": "Netorare Manga no Kuzu Otoko ni Tensei Shita Hazu ga Heroine ga Yottekuru Ken",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i496337.jpg",
+    "artist": "SUMIKAWA Haru",
+    "author": "Myon",
+    "description": "ふと俺は思い出した。この世界がエロ漫画の世界であり、ヒロインを寝取る役目のクズ男に自分が転生したことを。まあ俺にその趣味はないので、ヒロインは主人公と仲良くやってくれ。と思ったのに…ヒロイン、なんでお前は俺に構うんだよ! 小説投稿サイト掲載の人気作『漫画に登場する最悪の男に生まれ変わったはずがヒロインが寄ってくる件』をついにコミカライズ!\n\nRyuichi Shishido is suddenly reincarnated into the antagonist of an NTR story, but as he hates the personality of his character, he decides to avoid any events that may occur. But for some reason the Heroine of the story, Shizuna Rindou always appears around him. Could it be that these two were already in a relationship before the game even started?\nAdaptation of the popular Novel posted in Kakuyomu “The Story of a Man Who Is Reincarnated as the Shittiest Guy in a Doujin, but the Heroine Keeps on Coming Close to Him”\n\nAlternative Names:\n- I Was Reincarnated as the Scumbag From a Netorare Manga\n- but the Heroine Is Coming on to Me\n- Manga ni Tōjōsuru Saiaku no Otoko ni Umarekawatta hazu ga Hiroin ga yottekuru ken\n- Netorare Manga no Kuzu Otoko ni Tensei Shita Hazu ga Heroine ga Yotte Kuru Ken\n- The Story of a Man Who Is Reincarnated as the Shittiest Guy in a Doujin\n- but the Heroine Keeps on Coming Close to Him\n- เกิดใหม่เป็นหนุ่มสวะในการ์ตูน NTR ทั้งที แต่นางเอกดันรุกใส่เองซะงั้น\n- 寝取られ漫画のクズ男に転生したはずがヒロインが寄ってくる件\n- 漫画に登場する最悪の男に生まれ変わったはずがヒロインが寄ってくる件\n- 關於雖然轉生成為漫畫中的渣男卻毫無幹勁的我\n- 네토라레 망가의 쓰레기남으로 전생했더니 히로인이 다가온다",
+    "genre": "Adult, Comedy, Ecchi, Harem, Romance, School Life, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 58405
+    }
+   },
+   {
+    "url": "{\"id\":139243,\"slug\":\"seinaru-otome-to-himegoto-wo\"}",
+    "title": "Seinaru Otome to Himegoto wo",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/Seinaru-Otome-to-Himegoto-wo-scaled.jpg",
+    "artist": "Hirameki Bonjin",
+    "author": "HIRAMEKI Bonjin",
+    "description": "「私達にHなことを教えてください」――ある日、異世界に転移してしまったイツキの前に現れたのは、女神に仕えるシスター達。現世に戻るには、彼女たちに性教育の実技指導を行わなくてはならなくて!?\n\nA guy is Isekai-ed, then he is confronted by sisters who serve the goddess. In order to return to the real world, he must give them practical sex education!\n\nAlternative Names:\n- Doing Secret Things with the Holy Maidens\n- The Holy Maiden and the Secret\n- 聖なる乙女と秘めごとを",
+    "genre": "Adult, Comedy, Fantasy, Harem, Romance, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 139243
+    }
+   },
+   {
+    "url": "{\"id\":1002,\"slug\":\"kage-no-jitsuryokusha-ni-naritakute\"}",
+    "title": "Kage no Jitsuryokusha ni Naritakute",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i492337.jpg",
+    "artist": "SAKANO Anri",
+    "author": "AIZAWA Daisuke",
+    "description": "From Yen Press:\n\nCid Kagenou has a dream. Not of being some typical protagonist or the Final Boss-he has his eyes set on becoming a hidden mastermind working in the shadows. Now that he’s been reborn in another world, Cid has been hard at work building the perfect stage to act out his long-desired role. \nThe only issue? His imaginary adversaries and plot devices seem to actually exist in this new realm and he alone is left in the dark.\n[Official English](https://yenpress.com/series/the-eminence-in-shadow-manga)\n\nAlternative Names:\n- Chúa Tể Bóng Tối (Comic)\n- Kage no Jitsuryokusha ni Naritakute!\n- The Eminence in Shadow\n- Восхождение в тени\n- म पर्दा पछाडिको शक्ति बन्न चाहन्छु!\n- ชีวิตไม่ต้องเด่นขอแค่เป็นเทพในเงา\n- 想要成为影之实力者\n- 我想成為影之強者！\n- 陰の実力者になりたくて！\n- 숨은 실력자가 되고싶어서",
+    "genre": "Action, Adventure, Comedy, Drama, Ecchi, Fantasy, Harem, School Life, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 1002
+    }
+   },
+   {
+    "url": "{\"id\":83512,\"slug\":\"savage-hero\"}",
+    "title": "Savage Hero",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i499023.jpg",
+    "artist": "Yonoki",
+    "author": "Yonoki",
+    "description": "無双チート淫魔、異世界に降臨!\n\nどんな女も即ハーレムファンタジー!!\n\n──魔界に転生し、女性と性行為すればするほど無双チート化する伝説の種族「淫魔(インキュバス)」になった俺。\n\n金も名誉も女も全部ゲットできたけど、本当に欲しいのはより強力なスキル。\n\n次は人間かエルフとヤらないとスキルツリーが解放されないので、人間界にテレポート!\n\n薬師のエルフ少女、SSランクアサシンの冷酷美女をさっそく支配下に!?\n\n10 years since he reincarnated in hell…Takamichi is troubled. With the “Incubus” power unlocking further to become stronger by having sex with women but his growth peaked. “I’ll move to a new area, wait for me beautiful women of the new world!” Sexy & violent pretty girl battle fantasy!\n\nAlternative Names:\n- Incubus of Frustration\n- Kichiku Eiyuu\n- Kichiku Hero\n- 鬼畜英雄\n- 귀축 영웅",
+    "genre": "Action, Adult, Adventure, Drama, Fantasy, Harem, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 83512
+    }
+   },
+   {
+    "url": "{\"id\":2923,\"slug\":\"oreaku-ore-wa-seikan-kokka-no-akutoku-ryoushu\"}",
+    "title": "OreAku, Ore wa Seikan Kokka no Akutoku Ryoushu!",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i484249.jpg",
+    "artist": "NADASHIMA Kai",
+    "author": "MISHIMA Yomu",
+    "description": "辺境惑星を治める伯爵家に転生し、幼くして領主となったリアム。彼は善良ゆえに失敗した前世を踏まえ、今世は「悪徳領主」となって好き勝手生きると決めていた。しかし破天荒に振る舞えば振る舞うほど、領民からの好感度はなぜか急上昇! 悪徳領主を目指しているはずが、いつの間にか名君と勘違いされてしまい――!?\n\nIn his last life, Liam lived as a moral, responsible person but died deep in debt and betrayed by his wife. Reborn into the ruling family of a vast interstellar empire, Liam knows that life is divided between the downtrodden and the ones who do the stomping, so this time he’s going to take what he wants and live for himself. But somehow, things refuse to work out that way. Despite doing his best to become a tyrant, Liam’s decisions lead to nothing but peace and prosperity for the empire under his rule, and he just gets more and more popular.\n\nAlternative Names:\n- I am the Villainous Lord of the Interstellar Nation\n- I’M THE EVIL LORD OF AN INTERGALACTIC EMPIRE!\n- Ore wa Seikan Kokka no Akutoku Ryoushu!\n- Злой Лорд Межгалактической Империи\n- 俺は星間国家の悪徳領主!\n- 我在星际国家当恶徳领主!",
+    "genre": "Action, Adventure, Comedy, Fantasy, Harem, Mecha, Sci-fi, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 2923
+    }
+   },
+   {
+    "url": "{\"id\":193533,\"slug\":\"taida-na-akujoku-kizoku-ni-tensei-shita-ore-scenario-o-bukkowa-shitara-kikaku-gai-no-maryoku-de-saikyou-ni-natta\"}",
+    "title": "Taida na Akujoku Kizoku ni Tensei Shita Ore, Scenario o Bukkowa Shitara Kikaku-gai no Maryoku de Saikyou ni Natta",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Taidana-Akuhazukashime-Kizoku-ni-Tensei-Shita-Ore-Scenario-wo-Bukkowashitara-Kikaku-Gai-No-Maryoku-de-Saikyou-ni-Natta.jpg",
+    "artist": "ODA Douma",
+    "author": "KIKUCHI Kousei",
+    "description": "大好きな学園ゲームに登場する悪役貴族・ヴァイスに転生してしまった…。 やがてこの身に待ち受けるのは、救いなしの最悪な破滅エンド。 それだけはなんとしてでも回避したい! だったらこのゲームの主人公すら遠く及ばない、圧倒的な力を身につけて最強になるしかない! 最凶成り上がり異世界学園ファンタジーコミカライズ!!!!\n\nI’ve been reincarnated as the villainous noble Weiss from my favorite academy game, and the fate that awaits me is nothing but the worst possible ruin, with no salvation.\nI absolutely have to avoid that at all costs!\nThen the only way out is to gain overwhelming power that even surpasses the game’s protagonist and become the strongest!\n\nAlternative Names:\n- Reborn as an Aristocratic Scoundrel\n- I Broke the Game and Mastered Magic Beyond Limits!\n- Reincarnated as the Lazy and Villainous Noble\n- I Broke the Scenario and Became the Most Formidable With Extraordinary Magic\n- Taida na Akujoku Kizoku ni Tensei Shita Ore\n- Scenario o Bukkowashitara Kikakugai no Maryoku de Saikyō ni Natta\n- 怠惰な悪辱貴族に転生した俺、シナリオをぶっ壊したら規格外の魔力で最凶になった\n- 轉生為懶惰的惡辱貴族，破壞劇情後，以超規格的魔力成為了最兇惡之人\n- TAIDANA AKUHAZUKASHIME KIZOKU NI TENSEI SHITA ORE\n- SCENARIO WO BUKKOWASHITARA KIKAKU GAI NO MARYOKU DE SAIKYO NI NATTA",
+    "genre": "Action, Adventure, Comedy, Fantasy, Harem, School Life, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 193533
+    }
+   },
+   {
+    "url": "{\"id\":2425,\"slug\":\"shangri-la-frontier-kusoge-hunter-kami-gee-ni-idoman-to-su\"}",
+    "title": "Shangri-La Frontier: Kusoge Hunter, Kami-gee ni Idoman to su",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i493176.jpg",
+    "artist": "FUJI Ryosuke",
+    "author": "KATA Rina",
+    "description": "「小説家になろう」の超人気作が待望のコミカライズ!“クソゲー”をこよなく愛する男・陽務楽郎。彼が次に挑んだのは、総プレイヤー数3000万人の“神ゲー”『シャングリラ・フロンティア』だった。集う仲間(外道)、広がる世界。そして“宿敵”との出会いが、彼の、全てのプレイヤーの運命を変えていく!! 最強クソゲーマーによる最高のゲーム冒険譚、ここに開幕!! ※「小説家になろう」は株式会社ヒナプロジェクトの商標登録です\n\nSecond-year high school student Rakurou Hizutome is interested in one thing only: finding “shitty games” and beating the crap out of them. His gaming skills are second to none, and no game is too bad for him to enjoy. So when he’s introduced to the new VR game Shangri-La Frontier, he does what he does best min-maxes and skips the prologue to jump straight into the action. But can even an expert gamer like Rakurou discover all the secrets that Shangri-La Frontier hides?\nNote: Won the 47th Annual Kodansha Manga Award in the Shounen category in 2023.\n[Official English](https://kmanga.kodansha.com/title/10011/episode/317222)\n\nAlternative Names:\n- Shanfro\n- Shanfuro\n- Shangri-la Frontier - Thợ săn game rác khiêu chiến game thần thánh -\n- Shangri-La Frontier ~ Crappy Game Hunter ChallengSHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~es God-Tier Game~\n- Shangri-La Frontier ~Kusoge Hunter\n- Kamige ni Idoman to su~\n- Shangri-La Frontier ~Pemburu Game Sampah Menantang Game Dewa~\n- Shangri-La Frontier ~เมื่อนักล่าเกมขยะท้าสู้ในเกมเทพ~\n- Shangri-La Frontier: From Trash-Game Hunter to God-Tier Game Master!\n- Shangrila Frontier\n- SLF\n- Фронтир Шангри-Ла: Любитель игрошлака бросает вызов топ-игре\n- シャングリラ・フロンティア　～クソゲーハンター、神ゲーに挑まんとす～\n- シャンフロ\n- 香格里拉・開拓異境~糞作獵手挑戰神作~\n- 샹그릴라 프론티어\n- SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~",
+    "genre": "Action, Adventure, Comedy, Drama, Fantasy, Sci-fi, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 2425
+    }
+   }
+  ],
+  "hasNextPage": true
+ },
+ "recordedAt": 1796479806132
+}

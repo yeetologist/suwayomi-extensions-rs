@@ -1,0 +1,375 @@
+{
+ "method": "source.search",
+ "params": {
+  "page": 2,
+  "query": "love",
+  "filters": [],
+  "sourceId": 5746834068092446709
+ },
+ "result": {
+  "mangas": [
+   {
+    "url": "{\"id\":253092,\"slug\":\"futari-ecchi\"}",
+    "title": "Futari Ecchi",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2026/01/i499718.jpg",
+    "artist": "KATSU Aki",
+    "author": "KATSU Aki",
+    "description": "お見合い結婚した童貞の真と処女の優良。H初心者同士の二人は試行錯誤しながらステップアップ…!! 性に関する知識も満載!! Hをマジメに考える世界一のラブコメディです!!\n\nMakoto and Yura just got married and they have a lot to learn. At the age of twenty-five, newlyweds Makoto and Yura are still virgins. But not for long! That is if they can figure out how everything works. Will the sweet and voluptuous Yura enjoy her first “experience?” Or is Makoto not yet savvy enough to light her fire? Follow the hot young couple as they step up into love and experiment with getting it on and on and on!\n\nAlternative Names:\n- Futari H\n- Love Diary\n- Manga Love Story (German)\n- Manga Sutra\n- Miłość krok po kroku (Polish)\n- Step up - Love Story\n- The One And Only Step Up Love Story\n- Yura y Makoto (Spanish)\n- ふたりエッチ\n- 两人性世界\n- 兩人性世界\n- 夫妻成長日記\n- 夫妻成长日记\n- 夫妻甜蜜物語\n- 夫妻甜蜜物语",
+    "genre": "Adult, Comedy, Drama, Romance, Seinen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 253092
+    }
+   },
+   {
+    "url": "{\"id\":193964,\"slug\":\"love-shooting-star-cowwwwpa\"}",
+    "title": "Love Shooting Star Cowwwwpa!",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Love-Shooting-Star-Cowwwwpa.jpg",
+    "artist": "URAN (雨蘭)",
+    "author": "URAN (雨蘭)",
+    "description": "映画研究部に所属する大学生、因瀬は「自分の人生に恋愛は必要ない」と言い切るほどの恋愛嫌い。しかしそんな彼に人生を変える、ある出会いがあり…。「無邪気の楽園」「俺はロリコンじゃない!」の雨蘭が描く、キャンパスライフSFラブコメ!\n\nInse, a university student in the film research club, hates love so much that he declares, “I don’t need love in my life.” However, he has a life-changing encounter. A campus life sci-fi romantic comedy.\n\nAlternative Names:\n- Ai no Ryuusei Cowwwwpa\n- Ai no Ryūsei Kaupa\n- Love's Meteor Kaupa\n- 愛の流星カウーパ\n- LOVE SHOOTING STAR CROWWWPAI",
+    "genre": "Adult, Comedy, Ecchi, Sci-fi, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 193964
+    }
+   },
+   {
+    "url": "{\"id\":3646,\"slug\":\"kyuutei-tanyashi-no-shiawase-na-nichijou-black-na-shokuba-wo-tsuihousareta-ga-ringoku-de-koushaku-reijou-ni-dekiaisare-nagara-white-na-seikatsu-okurimasu\"}",
+    "title": "Kyuutei Tanyashi no Shiawase na Nichijou – Black na Shokuba wo Tsuihousareta ga, Ringoku de Koushaku Reijou ni Dekiaisare Nagara White na Seikatsu Okurimasu",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i451508.jpg",
+    "artist": "KANBAYASHI Makoto",
+    "author": "KIJIMA Ryuuta",
+    "description": "大人気人生逆転スローライフラブコメ! 鍛冶の仕事にとことん真摯な宮廷鍛冶師・フェイクは、下っ端として同僚や上司から日々いじめられていた。 どれだけいじめられても一心に鍛冶に取り組むフェイクは、ある日突然隣国の公爵令嬢・アリシアに婚約者として引き抜かれることに!? どん底ブラック職場から一転、才能と努力で令嬢との幸せな日常をつかみ取る、鍛冶師フェイクによる日常譚!!\n\nFake, a court blacksmith who is very serious about his work, was bullied every day by his colleagues and boss. Fake, who worked hard on blacksmithing no matter how much he was bullied, suddenly gets picked up as the fiancé of the daughter of the Duke of the neighboring country, Alicia!? He is provided an environment where he can work freely and demonstrate his talent.\n[Original raw](https://comic-walker.com/detail/KC_002554_S/episodes/KC_0025540000100011_E?episodeType=first)\n\nAlternative Names:\n- Kyutei Kejishi No Shiawase Na Nichijo\n- Happy Daily Life of a Court Blacksmith ~I Was Banished From a Black Workplace\n- but I Live a White Life While Being Loved by the Duke's Daughter in a Neighboring Country~\n- Kyutei Kajishi no Shiawase na Nichijo\n- Kyuutei Kajishi no Shiawase na Nichijou\n- 宮廷鍛冶師の幸せな日常 ～ブラックな職場を追放されたが、隣国で公爵令嬢に溺愛されながらホワイトな生活送ります～",
+    "genre": "Comedy, Drama, Fantasy, Romance, Shounen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 3646
+    }
+   },
+   {
+    "url": "{\"id\":970,\"slug\":\"daikenja-no-manadeshi-bougyo-mahou-no-susumecomic\"}",
+    "title": "Daikenja no Manadeshi: Bougyo Mahou no Susume@COMIC",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i446457.jpg",
+    "artist": "abua",
+    "author": "NAKANOMURA Ayasuke",
+    "description": "辺境の村で生まれた幼馴染みの2人。\n\nその1人の少年アルフィは文武に長け、魔法も四属性持ちの天才(+イケメン)として育ち、エリート魔法学校に特待生として入学した。\n\n一方、もう1人の少年リースは初心者向けの防御魔法しか使えない、一見平凡で脳天気な少年だったが、実は希代の大賢者に才覚を見出され、幼少の頃から英才教育を受けていた!\n\nそしてリースは極めつくした防御魔法1つでエリート魔法学校に入学し、幼馴染みや教師や生徒たちの常識を華麗にぶち壊していく!\n\n傍若無人な平民が貴族を押しのけ、スクールカーストを爆速で駆け上がる!\n\nTwo childhood friends born in a remote village. One of the boys, Alfi, was good at everything, and grew up as a genius (+handsome) with four attributes of magic, and entered the elite magic school as a scholarship student. On the other hand, the other boy, Reese, was a seemingly mediocre and naughty boy who could only use defensive magic for beginners, but in fact he was discovered by a rare Sage and had been educated as a gifted child since he was a child! And Reese enrolls in the elite magic school with one extremely defensive magic, brilliantly destroying the common sense of childhood friends, teachers and students! An uncaring and selfish commoner pushes the aristocrats away and runs up the school caste at explosive speed!\n\nAlternative Names:\n- Great Wise Man's Beloved Pupil\n- 大賢者の愛弟子～防御魔法のススメ～@COMIC\n- 大贤者的爱徒，力荐防御魔法",
+    "genre": "Action, Comedy, Fantasy, Harem, Romance, School Life, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 970
+    }
+   },
+   {
+    "url": "{\"id\":304,\"slug\":\"boukensha-license-o-hakudatsusareta-ossan-dakedo-manamusume-ga-dekita-node-nonbiri-jinsei-o-ouka-suru\"}",
+    "title": "Boukensha License o Hakudatsusareta Ossan Dakedo, Manamusume ga Dekita node Nonbiri Jinsei o Ouka Suru",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i490098.jpg",
+    "artist": "TADAURA Fumi",
+    "author": "WATANABE Itsuki",
+    "description": "かつて、伝説の強化魔術師と名を馳せたダグラス。だが今ではおっさんと呼ばれる歳になり、体は衰えてボロボロに。さらに勇者パーティーは首になり、遂にはギルドから冒険者ライセンスを剥奪される事態に…。こうして一人当てのない旅をすることになったダグラスが、放浪の途中、呪われた少女・ラビと遭遇し、二人の旅が始まります──…。\n\nDouglas, once known as a legendary enhancement spellcaster, is now little more than your average, weak old man. On top of that, he was kicked out of the hero party, and eventually had his adventurer’s license revoked… And that’s how he ended up a vagabond, wandering aimlessly. After an encounter with Rabi, a cursed little girl, a new adventure begins…\nSource: MANGA UP! Global\n\nAlternative Names:\n- Boukensha License o Hakudatsu Sareta Ossan Dakedo\n- Manamusume ga Dekita no de Nonbiri Jinsei o Ouka Suru\n- Enjoy New Life with My Daughter\n- I Lost My Adventurer's License\n- but It's Fine Because I Have an Adorable Daughter Now\n- I'm a Middle-Aged Man Who Got My Adventurer License Revoked\n- but I Can Enjoy Life Because I Have a Lovely Daughter\n- but I'm Enjoying a Carefree Lifestyle Because I Have an Adorable Daughter Now\n- La rencontre entre une enfant maudite\n- et un vieil homme mourant\n- อดีตนักผจญภัย กับ เด็กสาววัยใส\n- 冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する\n- 被剝奪了冒險者執照的大叔，得到了愛女悠閒的謳歌人生\n- 被剥夺了冒险者执照的大叔，得到了爱女悠闲的讴歌人生\n- 모험가 라이센스를 박탈당한 아저씨지만\n- 귀여운 딸이 생겨서 느긋하게 인생을 구가한다",
+    "genre": "Action, Adventure, Fantasy, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 304
+    }
+   },
+   {
+    "url": "{\"id\":193688,\"slug\":\"boku-no-kowareta-seigi-wa-loop-suru-isekai-de-ai-to-tsumi-wo-tenbin-ni-kakeru\"}",
+    "title": "Boku no Kowareta Seigi wa Loop Suru Isekai de Ai to Tsumi wo Tenbin ni Kakeru",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Boku-no-Kowareta-Seigi-wa-Loop-Suru-Isekai-de-Ai-to-Tsumi-wo-Tenbin-ni-Kakeru.jpg",
+    "artist": "Sugaleon",
+    "author": "SEO Tsukasa",
+    "description": "『ぼくは異世界で付与魔法と召喚魔法を天秤にかける』\n\n衝撃の新シリーズ開幕!\nオークに蹂躙され地獄と化した学園で、生と死を繰り返すサバイバルファンタジー!\n原作小説は集英社ダッシュエックス文庫より9月20日(木)発売!!\n突如異世界に転移した学園は、モンスターたちに蹂躙され地獄と化した。最愛の義姉、春名と逃げようとして命を落とした御好巧は自身が死ぬ度に同じ時間に戻っていることに気づく。\nモンスターたちの死の包囲に翻弄され、死ぬ度に同じ時間に巻き戻される時の牢獄に囚われた巧は、愛する者の凌辱と死を何度も乗り越えて足掻き続け――\nオークを狩ることに成功した巧の脳裏にファンファーレが響きわたる。\n「あなたは、レベルアップしました!」\n「小説家になろう」で好評を博し大ヒットした\n\n『ぼくは異世界で付与魔法と召喚魔法を天秤にかける』の新たなる物語をお見逃しなく!\n\n★☆日曜日更新☆★\n\n[title](https://www.cmoa.jp/title/1101432899/)      A survival fantasy where life and death repeat in a school that has been overrun by orcs and turned into he**! The school is suddenly transported to another world, where it is overrun by monsters and turned into he**. Okoyo Takumi, who lost his life while trying to escape with his beloved sister-in-law, Haruna, realizes that every time he dies he returns to the same time. Takumi is at the mercy of the monsters deadly siege and imprisoned in a prison of time that sends him back to the same time every time he dies. He continues to struggle, overcoming the ra** and death of his loved ones time and time againAfter successfully hunting an orc, a fanfare resonates in Takumis mind. You have leveled up!\n\nAlternative Names:\n- Boku No Kowareta Masayoshi Wa Rupu Suru Isekai De Ai To Tsumi Wo Tenbin Ni Kakeru\n- My Broken Justice Weighs Love and Sin on the Scales in a Looping Parallel World\n- ぼくの壊れた正義はループする異世界で愛と罪を天秤にかける",
+    "genre": "Action, Adventure, Fantasy, Horror, Mature, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 193688
+    }
+   },
+   {
+    "url": "{\"id\":58677,\"slug\":\"danzai-sareteiru-akuyaku-reijou-to-irekawatte-konyakusha-tachi-o-buttobashitara-dekiai-ga-matteimashita\"}",
+    "title": "Danzai Sareteiru Akuyaku Reijou to Irekawatte Kon’yakusha-tachi o Buttobashitara, Dekiai ga Matteimashita",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i501163.jpg",
+    "artist": "NORIDE Ikiru",
+    "author": "BlueBlue",
+    "description": "「私が彼女だったら、奴らをぶっ飛ばしてやるのに――」交通事故により転生することになった私は、乙女ゲームの世界で断罪イベント中の悪役令嬢アレクサンドラと入れ替わっていた。ヒロインの魅了魔法に操られた、婚約者の第二王子をぶっ飛ばし、そのままハッピーエンドかと思いきや、世界が崩壊して、子供時代からやり直すことに――!?5歳に戻ったアレクサンドラは断罪イベントを回避すべく動き出した。すると今度は、元婚約者の第二王子ではなく、年上のハイスペックなイケメン王太子に惹かれ始めるが…。「小説家になろう」発、痛快ラブコメファンタジーついに開幕!\n\n“If I were her, I’d send them flying!” After a traffic accident, I was reincarnated in an otome game and swapped places with the villainess, Lady Alexandra. She was right in the middle of being condemned by her fiance, the second prince, under the spell of the heroine’s charm magic. I sent him and the others flying! I thought I achieved a happy ending, but suddenly the world collapsed?! I awoke and found myself reliving Alexandra’s life from childhood. Since regaining my memories, I’ve done all I could to avoid being condemned. This time around, instead of the second prince, I’ve caught the eye of the older and handsome crown prince…\n\nhttps://www.cmoa.jp/title/267873/\n\nAlternative Names:\n- Danzai Sareteiru Akuyaku Reijou to Irekawatte Konyakusha-tachi o Buttobashitara\n- Dekiai ga Matteimashita\n- Danzaisareteiru Akuyaku Reijou to Irekawatte Konyakusha-tachi wo Buttobashitara\n- Dekiai ga Matte Imashita\n- How I Swapped Places With the Villainess\n- Beat up Her Fiancé\n- and Found True Love\n- I Switched Places With the Condemned Villainess\n- But After Beating up Her Fiancé\n- True Love Was Waiting for Me\n- I'm the Villainess\n- so I'll Just Beat up My Problems!\n- Replaced the Condemned Villainess and Turned Everything Upside Down!\n- 断罪されている悪役令嬢と入れ替わって婚約者たちをぶっ飛ばしたら、溺愛が待っていました",
+    "genre": "Comedy, Fantasy, Romance, Shoujo, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 58677
+    }
+   },
+   {
+    "url": "{\"id\":69954,\"slug\":\"ikenie-to-shite-suterareta-no-de-henkyou-hakke-ni-jibun-wo-urimasu-itsunomanika-seijo-to-yobare-dekiaisareteimashita\"}",
+    "title": "Ikenie to shite Suterareta no de, Henkyou Hakke ni Jibun wo Urimasu – Itsunomanika Seijo to Yobare, Dekiaisareteimashita",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i496309.jpg",
+    "artist": "HARUNO Mai",
+    "author": "Shiryu",
+    "description": "虐げられる人生はもうこりごり!辺境伯家に自分を売り込んだら、聖女と呼ばれ…!?\n\nツンデレ×溺愛×逆転劇!\n魔導士一家の婚外子であるルアーナは、家族から冷遇されていた。そんなある日、魔獣と戦う最前線の地にある辺境伯家に売られることに…。\n\nそれでも誰かの思惑通りになんて死にたくない。\n\n“I’ve had enough of being oppressed! When she sells herself to the family of a border count, she is called a saint…!”\n\nTsundere x love love x reversal of fortune!\nLuana, the bastard daughter of a family of mages, was treated coldly by her family. One day, she is sold to the family of a frontier count on the front line of battle against demonic beasts…\n\nBut she still doesn’t want to die on someone else’s orders.\n\nIn fact, Luana has a secret she hasn’t told anyone… I don’t know if this will help, but it is the only weapon I have!\n\nSince the day she first stood on the battlefield with Sieg, the son of a border count’s family, she has been called a “saint”!\n\nA realistic romantic comedy with a tsundere son!\n[Original Web Serialization](https://comic-walker.com/contents/detail/KDCW_FL00204181010000_68/)\n\nAlternative Names:\n- Cast Away as a Sacrifice\n- Loved as a Saint by a Frontier Marquis\n- Ikenie to shite Suterareta no de\n- Henkyou Hakke ni Jibun wo Urimasu\n- Since I Was Abandoned as a Sacrifice\n- I Will Sell Myself to the Margrave.\n- 生贄として捨てられたので、辺境伯家に自分を売ります\n- 生贄として捨てられたので、辺境伯家に自分を売ります～いつの間にか聖女と呼ばれ、溺愛されていました～",
+    "genre": "Comedy, Fantasy, Romance, Shoujo, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 69954
+    }
+   },
+   {
+    "url": "{\"id\":135953,\"slug\":\"exorcist-wo-otosenai\"}",
+    "title": "Exorcist wo Otosenai",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/Exorcist-wo-Otosenai-scaled.jpg",
+    "artist": "FUKAYAMA Masuku",
+    "author": "ARIMA Aruma",
+    "description": "神に選ばれし少年は、最強のエクソシストとして魔王たちと死闘を繰り広げていた。人類の命運を背負いつつも本当は静かにお菓子作りをしていたい、そんな彼に訪れた一人の少女との出会い…。これは壮絶な聖戦の中で芽吹いた、恋と希望の物語。\n\nAs the strongest exorcist, a boy chosen by God was engaged in mortal combat with the Demon Kings. Although he bears the fate of humanity on his shoulders, he actually wants to make sweets peacefully. One day, he meets a girl. This is a story of love and hope growing in the midst of a holy war.\n[Read for FREE on Manga Plus](https://mangaplus.shueisha.co.jp/titles/100198)\n\nAlternative Names:\n- Exorcist o Otosenai\n- Make the Exorcist Fall in Love\n- Make the Exorcist Fall in Love. Egzorcysta nie do wyrwania (Polish)\n- เอ็กซอร์ซิสไม่มีวันตกหลุกรัก (Luckpim)\n- エクソシストを堕とせない\n- 讓驅魔師免於墮落\n- 让驱魔师免于堕落\n- 엑소시스트를 타락시킬 수 없어",
+    "genre": "Action, Comedy, Drama, Mature, Psychological, Romance, Shounen, Supernatural, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 135953
+    }
+   },
+   {
+    "url": "{\"id\":234846,\"slug\":\"otonari-san-no-gal-ga-boku-wo-horesasetakute-zenryoku-sugiru\"}",
+    "title": "Otonari-san no Gal ga Boku wo Horesasetakute Zenryoku Sugiru",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/11/Otonari-san-no-Gal-ga-Boku-wo-Horesasetakute-Zenryoku-Sugiru.jpg",
+    "artist": "",
+    "author": "瀬口たかひろ",
+    "description": "プライベートスペースのない大家族で育った僕、佐伯真白は高校入学を機に念願の一人暮らしを許された。ただし【不純異性交遊はしないこと】の条件付きで。それなのに、お隣さんで同じ学校のギャル・天城有咲をトラブルから助けた途端、あの手この手で誘惑してくるんだけど!? こんなの耐えられるワケない!!!! ちょっとえっちで甘々なラブコメディ、開幕!\n\nAlternative Names:\n- お隣さんのギャルが僕を惚れさせたくて全力すぎる\n- The Gal Next Door Tries Too Hard To Win My Heart\n- The Gal Next to Me Is Trying Too Hard to Make Me Fall in Love With Her\n- Otonari San No Gal Ga Boku Wo Horesasetakute Zenryoku Sugiru\n- Otonari-san no Gyaru ga Boku wo Horesasetakute Zenryoku Sugiru",
+    "genre": "Comedy, Ecchi, Romance, School Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 234846
+    }
+   },
+   {
+    "url": "{\"id\":83650,\"slug\":\"dame-ningen-no-itoshikata\"}",
+    "title": "Dame Ningen no Itoshikata",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i496265.jpg",
+    "artist": "IWABA Junki",
+    "author": "IWABA Junki",
+    "description": "SNSで話題沸騰の「ダメ人間と付き合ってくれている彼女」が\n\nタイトルを新たに連載漫画化!\n「才能もない お金もない 学歴もない キミは底辺のダメ人間」\n\n「でも・・・そんなキミを見ているだけで 私は幸せなの」\n無職の青年・シンバは所謂ダメ人間と呼ばれるタイプ。\n\nそんな彼となぜか付き合っている、クールでとても美しい女性、ヒズミ。\nシンバは大好きなヒズミのために、ダメ人間からの卒業を目指すものの、空回りばかりの毎日。\n\nそんな彼を見て、彼女は嘲嗤い/愛を囁く 否定して/傍にいる。\nダメ人間と魔性の彼女が贈る、不揃いな恋物語が幕を開ける。\n\nShinba has no talent, no job, no money—in short, he’s got nothing going for him. But despite the odds, this good for-nothing guy has a girlfriend. Hizumi is beautiful, smart, and extremely competent. Some might wonder how she could love such a loser. Well, it might have something to do with the way he tries his best but still fails pathetically, or the way he quivers with tears in his eyes as he begs for another chance…but who’s to say?\n\nhttps://www.cmoa.jp/title/294321/\n\nAlternative Names:\n- Dame Ningen no Aishikata\n- How to Love a Loser\n- How to Love a Misfit\n- How to Love a Useless Person\n- ダメ人間の愛しかた",
+    "genre": "Comedy, Psychological, Romance, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 83650
+    }
+   },
+   {
+    "url": "{\"id\":9,\"slug\":\"black-clover\"}",
+    "title": "Black Clover",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i499677.jpg",
+    "artist": "TABATA Yuuki",
+    "author": "TABATA Yuuki",
+    "description": "From Viz:\n\nYoung Asta was born with no magic ability in a world where magic is everything. In order to prove his strength and keep a promise with his friend, Asta dreams of becoming the greatest mage in the land, the Wizard King.\n[Read for FREE on Manga Plus](https://mangaplus.shueisha.co.jp/titles/100003)\n\nAlternative Names:\n- البرسيم_الأسود\n- شبدر_سیاه\n- وێنجەی_ڕەش\n- แบล็คโคลเวอร์\n- ブラッククローバー\n- 黑色五葉草\n- 블랙 클로버",
+    "genre": "Action, Adventure, Comedy, Drama, Fantasy, Shounen, Supernatural, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 9
+    }
+   },
+   {
+    "url": "{\"id\":139264,\"slug\":\"renai-no-jugyou\"}",
+    "title": "Renai no Jugyou",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/Renai-no-Jugyou.jpg",
+    "artist": "TAKAHASHI Tsubasa",
+    "author": "TAKAHASHI Tsubasa",
+    "description": "20××年、恋愛教育法成立。少子化対策として「恋愛」が必修科目となった。色恋を断ち勉学に勤しむ高校生・佐藤道孝は、奥手ゆえに落第寸前に陥る。留年回避のため補習授業に参加すると、パートナーとして問題児の美少女・藍原舞が現れ…? 突然、美少女と二人きりで密着・密接・密室の三密で恋愛の勉強が始まった! さらに藍原さんには秘密があって…? 美少女JK×がり勉男子の恋愛学習ラブコメ! 面白かったら「いいね♥」をつけてね。 期間限定で、特別読切を読むと10ボーナスコインプレゼント! ボーナスコインの配布期限は、2023年9月11日23:59まで! (※「いいね♥」・ボーナスコインの配布はガンガンONLINEアプリ限定の企画です)\n\nIn 20XX, the Love Education Law was enacted. ”Love” has become a mandatory subject in response to the declining birthrate. Michitaka Sato, a high school student who has given up on romance and works hard on his studies, is on the verge of failing school. When he attends a supplementary class to avoid repeating a grade, Mai Aihara, a beautiful girl who is a problem child, appears as his partner. Suddenly, he begins to study love alone with the beautiful girl in the three C’s.\n\nClose contact, close quarters, and behind closed doors! Does Aihara-san have a secret? A love-learning romantic comedy between a beautiful JK girl and a boy.\n\nAlternative Names:\n- Love Class (TAKAHASHI Tsubasa)\n- Love Lesson (TAKAHASHI Tsubasa)\n- 恋愛の授業",
+    "genre": "Comedy, Ecchi, Romance, School Life, Shounen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 139264
+    }
+   },
+   {
+    "url": "{\"id\":70266,\"slug\":\"saegusa-san-wa-megane-senpai-to-koi-wo-egaku\"}",
+    "title": "Saegusa-san wa Megane-senpai to Koi wo Egaku",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i498555.jpg",
+    "artist": "SEREBI Ryousangata",
+    "author": "SEREBI Ryousangata",
+    "description": "コミックス好評発売中!!! クールぶってる無表情女子と真面目男がただひたすらイチャラブ(たまにちょっとムフフ)するラブコメ!!!!! クールで一匹オオカミな女の子・三枝さん。その実態は人と関わるのが苦手な陰キャ&ややダウナー女子。 そんな彼女にはある秘密が。それは先輩のメガネ先輩と付き合っていること――。彼との距離を埋めるために、今日も三枝さんは頑張って体を張る(いろんな意味で)のだが…!? 一方メガネ先輩は三枝さんの無自覚SE●アピールに悶々しっぱなし。三枝さんも初彼なら、メガネ先輩も初彼女。どこまで手を出していいか分からず、戸惑うばかり!! 果たして、二人の恋はの行方は――!!? 糖質1000000パーセントな甘々イチャラブコメ、集中連載開始!!!!!! ※この作品の今後は、再生数、お気に入り数によって決まるので、気に入った人はお気に入り登録して応援して下さい!\n\nGet ready for this romance comedy where a cool, expressionless girl and a serious boy get swept up in a steamy romance (and a bit of other things as well!) Saegusa-san is a cool lone wolf who in reality is asocial, a downer, and overall sucks at interacting with others. But she harbors a secret. She’s actually going out with her senior, referred to by everyone as Glasses-Senpai. In order to close the gap between them, every day Saegusa-san puts herself on the line (in more ways than one!) On the other hand, Glasses-Senpai is agonized over Saegusa-san’s unintentional sex appeal. If he is Saegusa-san’s first boyfriend, then she is his first girlfriend, and neither of them have any clue about how far they should go! Where will this romance end up?! Buckle in for this flirtatious romance comedy packed with 1,000,000% sugar!\n\nAlternative Names:\n- Saegusa-san Manifests Love With Glasses-senpai\n- Saegusa-san wa Megane-senpai to Koi o Egaku\n- 三枝さんはメガネ先輩と恋を描く",
+    "genre": "Comedy, Ecchi, Mature, Romance, School Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 70266
+    }
+   },
+   {
+    "url": "{\"id\":137885,\"slug\":\"seiken-ga-saikyou-no-sekai-de-shounen-wa-yumi-ni-aisareru-fuuin-sareta-maou-ga-kureta-chikara-de-seikenshi-tachi-wo-engo-shimasu\"}",
+    "title": "Seiken ga Saikyou no Sekai de, Shounen wa Yumi ni Aisareru ~Fuuin sareta Maou ga Kureta Chikara de Seikenshi-tachi wo Engo shimasu~",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/Seiken-ga-Saikyou-no-Sekai-de-Shounen-wa-Yumi-ni-Aisareru-Fuuin-sareta-Maou-ga-Kureta-Chikara-de-Seikenshi-tachi-wo-Engo-shimasu.jpg",
+    "artist": "SADAKIYO Kazuhiko",
+    "author": "SADAKIYO Kazuhiko",
+    "description": "かつて人類は、四人の魔王が率いる魔族との戦争に敗れ、七本の聖剣の守護のもと、わずかに残された土地で生き延びていた。 女神が残した七本の聖剣を模倣して作られた数多の「模造聖剣」を手に、人類は今も襲い来る魔族たちと戦いながら暮らしている。 これは、聖剣こそ至上の世界で「落ちこぼれ」の烙印を押された少年・ロイと、四人の魔王に封じられた最強最悪の魔王が世界を救う物語。\n\nLong ago, humanity was defeated in a war against demons led by four demon kings, and only managed to survive on what little land remained under the protection of seven holy swords.\nHumanity continues to fight against demons that attack them, wielding many “imitation holy swords” made in imitation of the seven sacred swords left behind by the goddess.\nThis is the story of Roy, a boy who is branded a “dropout” in a world where holy swords are supreme, and the strongest and worst demon king sealed away by the four demon kings; together, they will save the world.\n\nAlternative Names:\n- Kiyoshi Ken Ga Saikyou No Sekai De\n- Shounen Wa Yumi Ni Aisareru\n- In a World Where the Holy Sword Is the Strongest\n- a Boy Is Loved by His Bow ~Supporting the Holy Swordsmen With the Power Given to Him by the Sealed Demon King~\n- 聖剣が最強の世界で、少年は弓に愛される～封印された魔王がくれた力で聖剣士たちを援護します～",
+    "genre": "Action, Adventure, Fantasy, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 137885
+    }
+   },
+   {
+    "url": "{\"id\":1316,\"slug\":\"maou-no-ore-ga-dorei-elf-o-yome-ni-shitanda-ga-dou-medereba-ii\"}",
+    "title": "Maou no Ore ga Dorei Elf o Yome ni Shitanda ga, Dou Medereba Ii?",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i475484.jpg",
+    "artist": "ITAGAKI Hako",
+    "author": "TESHIMA Fuminori",
+    "description": "悪の魔術師として人々に恐れられているザガン。 不器用で口の悪い彼は、今日も魔術の研究をしながら領内の賊をぶちのめしていた。 そんな彼が闇オークションで見つけたのは、絶世の美しさを持った白い奴隷エルフの少女・ネフィ。 彼女に一目ぼれをしたザガンは財産をはたいてネフィを購入するが、口下手な彼はネフィにどう接していいか分からず……。 大人気ライトノベルのコミカライズが待望のスタート!!\n\nZagan is feared by the masses as an evil sorcerer. Both socially awkward and foulmouthed, he spends his days studying sorcery while beating down any trespassers within his domain. One day he’s invited to a dark auction, and what he finds there is an elven slave girl of peerless beauty, Nephy. Having fallen in love at first sight, Zagan uses up his entire fortune to purchase her, but being a poor conversationalist, he has no idea how to properly interact with her.\n\nThus, the awkward cohabitation of a sorcerer who has no idea how to convey his love and his slave who yearns for her master but has no idea how to appeal to him begins.\n\nAlternative Names:\n- An Archdemon's Dilemma: How to Love Your Elf Bride\n- Eu\n- um Lorde Demônio\n- comprei uma elfa escrava como minha esposa\n- mas como eu amo ela?\n- Maou no Ore ga Dorei Elf wo Yome ni Shitanda ga\n- Dou Medereba Ii?\n- Moi\n- un seigneur des démons\n- j'ai épousé une esclave elfe\n- mais comment l'aimer ?\n- Я\n- Владыка демонов\n- взял эльфийку в жёны. И как прикажете её любить?\n- взял эльфийку-рабыню в жёны. И как же мне её любить?\n- 身為魔王的我娶了奴隸精靈為妻、該如何表白我的愛？\n- 魔奴嫁\n- 魔王の俺が奴隷エルフを嫁にしたんだが、どう愛でればいい？\n- 마왕인 내가 노예 엘프를 신부로 삼았는데 어떻게 사랑하면 되지?",
+    "genre": "Action, Comedy, Drama, Fantasy, Romance, Shounen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 1316
+    }
+   },
+   {
+    "url": "{\"id\":195093,\"slug\":\"isekai-sauna-de-totonoi-slow-life-muchina-onna-boukensha-to-love-love-konyoku-shichau\"}",
+    "title": "Isekai Sauna de Totonoi Slow Life ~Muchina Onna Boukensha to Love Love Konyoku Shichau~",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Isekai-Sauna-de-Totonoi-Slow-Life-Muchina-Onna-Boukensha-to-Love-Love-Konyoku-Shichau.jpg",
+    "artist": "Leonat",
+    "author": "Kugui",
+    "description": "異世界転移した社畜リーマン・ランスケ。\n\n彼が異世界で始めたのは、人生の楽しみであったサウナをファンタジックに楽しむ『異世界サ活』!\n\nしかもサウナを知らない異世界の女の子と全裸で混浴をすることになってしまい――!?\n\n異世界サウナを堪能しつつ、エッチな”ととのい”も楽しむ異世界スローライフ、ここに開幕!!\n\nRansuke, a corporate slave who worked himself to death, suddenly finds himself transported to another world! Instead of fighting monsters or becoming a hero, he decides to pursue his greatest passion—saunas!Using magical flames for heat waves, chilling in enchanted cold baths, and discovering exotic herbs for the ultimate relaxation, he introduces the wonders of “isekai sauna culture”! But things take an unexpected turn when the beautiful women of this world—an elven maiden, a proud knight princess, a beastgirl, and more—get curious and decide to join him for some steamy “totonoi” (sauna bliss)! ――Isekai × Sauna × Slow Life!A slightly steamy (in more ways than one) fantasy adventure begins!\n\nAlternative Names:\n- 異世界サウナでととのいスローライフ ～無知な女冒険者とラブラブ混浴しちゃう～",
+    "genre": "Adult, Comedy, Fantasy, Harem, Seinen, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 195093
+    }
+   },
+   {
+    "url": "{\"id\":3017,\"slug\":\"isekai-teni-shitara-aiken-ga-saikyou-ni-narimashita-silver-fenrir-to-ore-ga-isekai-kurashi-wo-hajimetara\"}",
+    "title": "Isekai Teni shitara Aiken ga Saikyou ni narimashita – Silver Fenrir to Ore ga Isekai Kurashi wo Hajimetara",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i500536.jpg",
+    "artist": "ICHIKA Hana",
+    "author": "Ryuuou",
+    "description": "残業につぐ残業の日々を送るサラリーマン、タクミ。ある日、彼が目を覚ますとそこは深い森の中。そして目の前には巨大な狼が——\n\nこれ、飼ってた犬(マルチーズ)のレオ!?\n\n最強の魔獣シルバーフェンリルに変化した愛犬と、タクミに与えられた「雑草栽培」という謎の能力。二つのチートで目指すは——スローライフ!\n\nTakumi is a salaryman who spends his days working overtime. One day, he wakes up in a deep forest. And in front of him is a huge wolf–\n“Is this Leo, the Maltese dog I had?!”\nHis dog, which turned into the strongest demon beast, Silver Fenrir, and the mysterious ability of “weed cultivation” given to Takumi… The goal of two cheats is — slow life!\n\nAlternative Names:\n- Even Dogs Go to Other Worlds\n- Even Dogs Go to Other Worlds: Life in Another World with My Beloved Hound\n- Isekai Teni shitara Aiken ga Saikyou ni narimashita\n- Isekai Teni Shitara Aiken ga Saikyou ni Narimashita ~Silver Fenrir to Ore ga Isekai Kurashi o Hajimetara~\n- Isekai Teni Shitara Aiken ga Saikyō ni Narimashita ~Silver Fenrir to Ore ga Isekai Kurashi o Hajimetara~\n- Isekai Tensei Shitara Aiken ga Saikyou ni Narimashita\n- Isekai Tensei Shitara Aiken ga Saikyou ni Narimashita: Silver Fenrir to Ore ga Isekai Kurashi wo Hajimetara\n- Ketika aku pindah ke dunia lain\n- anjingku menjadi yang terkuat\n- anjingku menjadi yang terkuat: Ketika Silver Fenrir dan aku mulai hidup di dunia lain\n- Köpeğimle Başka Dünyalara Yolculuk: Gümüş Fenrir Efsanesi\n- When I Moved to Another World\n- My Dog Became the Strongest\n- My Dog Became the Strongest: When Silver Fenrir and I Started Living in Another World\n- 異世界転移したら愛犬が最強になりました\n- 異世界転移したら愛犬が最強になりました ～シルバーフェンリルと俺が異世界暮らしを始めたら～\n- 이세계로 전이했더니 반려견이 최강이 되었습니다",
+    "genre": "Adventure, Fantasy, Shounen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 3017
+    }
+   },
+   {
+    "url": "{\"id\":83692,\"slug\":\"konyakusha-ga-ashita-kekkon-suru-sou-desu\"}",
+    "title": "Konyakusha ga Ashita, Kekkon Suru Sou desu.",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i492771.jpg",
+    "artist": "MIKE Tama",
+    "author": "SAKURAI Mikoto",
+    "description": "捨てられた主人公がつかむ溺愛!幸せに満ちたシンデレラストーリー!王都から遠く離れた小さな村に住むラネは、5年前に出て行った婚約者が聖女と結婚する、という話を聞く。もう諦めていたから、なんとも思わない。どうしてか彼は、幼馴染たちを式に招待したいと言っているらしい。王城からの招きを断るわけにはいかず、婚約者と聖女の結婚式に参列することになったラネ。暗い気持ちで出向いた王都である人と出会い、彼女の運命は大きく変わっていく。不幸の中にいたラネが、真実の愛を手に入れる、ハッピーエンドロマンス。\n\nIn a quiet village far from the royal capital, Lane hears the news: Her former fiancé—the man who left her five years ago—is marrying the Saintess tomorrow. She thought she’d moved on. Her heart should be fine. But then she learns he wants to invite their childhood friends… and her. Unable to refuse the royal summons, Lane travels to the capital to attend the wedding. What she doesn’t expect is to meet someone entirely new—someone who sees her as more than the shadow of the past. And so begins a gentle yet powerful tale of healing, fate, and a love that was meant to be. This is the story of a girl who thought she’d been forgotten—only to discover she was destined for something greater.\n**Original Web Novel:** [Kakyomu](https://kakuyomu.jp/works/16817330652902866209), [Syosetu](https://ncode.syosetu.com/n1501hv/)\n[Original Web Serialization](https://gaugau.futabanet.jp/list/work/64fad985905bd46a9c000000)\nhttps://www.cmoa.jp/title/289178/\n\nAlternative Names:\n- I Attended My Ex-Fiancé's Wedding\n- and Found My True Love\n- 婚約者が明日、結婚するそうです。\n- Konyakusha ga Ashita\n- Kekkon Suru Soudesu.",
+    "genre": "Fantasy, Romance, Shoujo, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 83692
+    }
+   },
+   {
+    "url": "{\"id\":70374,\"slug\":\"tensei-shite-arayuru-mono-ni-sukarenagara-isekai-de-suki-na-koto-wo-shite-ikiteiku\"}",
+    "title": "Tensei shite Arayuru Mono ni Sukarenagara Isekai de Suki na Koto wo shite Ikiteiku",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i500755.jpg",
+    "artist": "MIYAO Ryuu",
+    "author": "Omine.",
+    "description": "辺境の領主の家に生まれたクラウドは、前世の記憶を持つ異世界転生者だった。 前世ではなぜかやたらと動物に好かれまくり、苦労の毎日を過ごしていたクラウドだったが、 今世は優しい両親、可愛い弟と妹に囲まれ穏やかな生活を送っていた。 そんなある日、町に伝説の魔獣・ケルベロスが襲来する危機が訪れる――。 動物にモテモテな主人公の異世界もふもふ冒険譚、開幕!\n\nBorn into the family of a frontier lord, Cloud was a reincarnation from another world with memories of his previous life.\n\nIn his previous life, for some reason, Cloud was a favorite of the animals and spent his days in hardship,\n\nIn this life, he leads a peaceful life, surrounded by kind parents and a very cute younger brother and sister.\n\nThen, one day, the town is threatened by the legendary Cerberus, a magical beast.\nThe hero, irresistible to animals, begins his story of cute, otherworldly adventure!\nRaw\n\nhttps://comic-walker.com/contents/detail/KDCW_AM01204182010000_68/\n\nAlternative Names:\n- Reincarnate and Live in a Different World Doing What You Love While Being Liked by Everything\n- 転生してあらゆるモノに好かれながら異世界で好きな事をして生きて行く",
+    "genre": "Comedy, Fantasy, Seinen, Shotacon, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 70374
+    }
+   },
+   {
+    "url": "{\"id\":195395,\"slug\":\"ore-no-manamusume-wa-akuyaku-reijou\"}",
+    "title": "Ore no Manamusume wa Akuyaku Reijou",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Ore-no-Manamusume-wa-Akuyaku-Reijou.jpg",
+    "artist": "HOZUMI Riya",
+    "author": "KAWAMORI Kagura",
+    "description": "愛しい我が娘・ルイーゼが生まれたその瞬間、主人公・ヴォルフガングは思い出した。\n\n自らが乙女ゲーム「蒼乙女の幻想曲」の世界に転生していたこと、\n\nそしてその愛娘が悪役令嬢となる未来をーー!\n\nやがて愛する妻と死別し、悲しみに暮れるヴォルフガング。\n\nゲームでは妻の死を契機にルイーゼはワガママな悪役令嬢に育っていくのだが、彼は悲しみを乗り越えて娘の幸せのために立ち上がる。\n\nこれは、大事な娘を悪役令嬢にさせないため、ゲームシナリオという名の運命に抗おうとする父親の奮闘記!!\n\n“What do you think you’re doing to my daughter? Huh?”\nWolfgang, the eldest son of the Lehman ducal family, realized as a child that he had been reincarnated as the father of the villainess from the otome game Fantasia: The Ballad of the Azure Maiden.\nDue to certain circumstances, Wolfgang was unable to use magic properly. This led his parents to abandon the idea of him inheriting the duchy. Instead, they decided he would manage the Count of Zonta territory, which was under the administration of the Lehman Duchy.\nHowever, fate took a turn when his parents died in an accident, leaving behind his younger brother, the heir to the duchy, who was still a child. With no other choice, Wolfgang stepped in as the acting duke until his brother could graduate from the academy and officially come of age.\nFollowing the game’s storyline, Wolfgang married his beloved wife and had a daughter, Louise. Tragically, his wife succumbed to a devastating illness. According to the game, Louise was supposed to grow into a tantrum-throwing, selfish “duke’s daughter.”\nBut Wolfgang’s personality was entirely different from the in-game version of himself. Because of his unique approach to parenting, Louise’s upbringing veered away from her predetermined fate.\nTo complicate matters further, events that never occurred in the game began to unfold, revealing that this world wasn’t a perfect replica of the game. Wolfgang assumed that, as a count’s daughter, Louise wouldn’t be engaged to the crown prince like in the game’s storyline.\nUnfortunately, Wolfgang’s good intentions backfired, and Louise ended up betrothed to the crown prince anyway. While Louise had grown into a kind and thoughtful young woman, vastly different from the villainess of the game, the crown prince remained exactly the same. At this rate, if the game’s heroine appeared, Wolfgang feared his beloved daughter might still be falsely accused and humiliated.\n“Alright. Time to come up with a countermeasure.”\nThis is the story of a devoted father’s struggle to protect his daughter, who was destined to become a villainess, and the unexpected beginning of a new romance.\n\nAlternative Names:\n- Bring Justice to Those Who Dare to Harm My Beloved Daughter (The Villainess)!\n- My Darling Daughter is the Villainess\n- Ore no Manamusume wa Akuyaku Reijō\n- 俺の愛娘は悪役令嬢",
+    "genre": "Action, Adventure, Drama, Fantasy, Romance, Shounen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 195395
+    }
+   },
+   {
+    "url": "{\"id\":67881,\"slug\":\"koibami-shoujo\"}",
+    "title": "Koibami Shoujo",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/09/i495386.jpg",
+    "artist": "Kawabatao",
+    "author": "Kawabatao",
+    "description": "女性を恐れる男子高校生・大石饗。 彼に突然告白してきた、5人の少女。 そのうち4人は、人間の恋愛感情を喰らう生物「恋喰（こいばみ）」。 彼女たちに恋愛感情を食べられると、二度と恋をすることができなくなってしまう。 ただ、本当の告白をした1人の気持ちを、見捨てるわけにはいかない―― 饗は覚悟を決め、5人の中から、本命の1人を見つけだすことを決意する！ 脳を揺さぶる、ラブコメ・サスペンス 開幕。\n\nHigh school student Ooishi Kyou is afraid of women.\nSuddenly, five girls confessed to him. Among them, four are creatures called Koibami – beings that devour human romantic feelings. If he has his romantic feelings eaten by these girls, he will never be able to love again.\nHowever, he cannot abandon the feelings of the one who confessed to him for real – Kyou decides to find the one he truly loves among the five! A brain-shaking, romantic comedy suspense begins!\n\nAlternative Names:\n- Devoradoras de Amor\n- Koibami Shōjo\n- Las Chicas Devoradoras de Amor\n- Love-Eating Girl\n- Luyến Thực Nữ\n- Голодные до любви девушки\n- 恋喰少女\n- 애찬소녀. koi kui shoujo. koi shoujo",
+    "genre": "Comedy, Drama, Harem, Mystery, Romance, Shounen, Supernatural, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 67881
+    }
+   },
+   {
+    "url": "{\"id\":195597,\"slug\":\"osake-to-senpai-kanojo-to-no-amaama-doukyo-lovecome-wa-nijuusai-ni-natte-kara\"}",
+    "title": "Osake to Senpai Kanojo to no Amaama Doukyo Lovecome wa Nijuusai ni Natte kara",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Osake-to-Senpai-Kanojo-to-no-Amaama-Doukyo-Lovecome-wa-Nijuusai-ni-Natte-kara.jpg",
+    "artist": "SUZUGIRI Hijiri",
+    "author": "Kobaya J",
+    "description": "「私たち、そろそろ同居してみない?」\n\n二十歳の誕生日に、恋人・紅葉先輩から誘われ始まった同居生活。お酒が大好きな先輩は、一度飲むと刺激的で…もう、俺の理性は限界です!!\n\nピュアな恋人同士のイチャえろ同居ラブコメ♪\n\n“Why don’t we try living together?”\nThat’s the question Takashi’s girlfriend Kureha-senpai asks him on the day he turned twenty. From there, their lovey-dovey cohabitation begins, and there’s practically zero distance between them! Kureha Senpai, who loves alcohol, becomes even more enchanting and seductive once she starts drinking… Takashi’s reasoning is about to explode! The two of them, deeply caring for each other, grow bolder in their affection whether they’re drinking at home or out, using every trick in the book to flirt and get closer!\nA slightly naughty and pure love comedy about two people who can’t contain their love for each other, living out their exciting days together!\n\nAlternative Names:\n- Setelah Berusia 20 Tahun\n- Aku Memulai Hidup Berdua yang Manis dengan Pacar Seniorku yang Suka Minum\n- Sweet Cohabitation Romcom With My Senior Girlfriend and Alcohol Starts At Twenty\n- お酒と先輩彼女との甘々同居ラブコメは二十歳になってから",
+    "genre": "Comedy, Romance, Seinen, Slice of Life, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 195597
+    }
+   },
+   {
+    "url": "{\"id\":231215,\"slug\":\"renai-mahou-gakuin-otomege-sekai-de-saikyou-wo-mezasu\"}",
+    "title": "Renai Mahou Gakuin: Otomege Sekai de Saikyou wo Mezasu",
+    "thumbnail_url": "https://rawkuma.net/wp-content/uploads/2025/10/Renai-Mahou-Gakuin-Otomege-Sekai-de-Saikyou-wo-Mezasu.jpg",
+    "artist": "はのい",
+    "author": "岡村豊蔵",
+    "description": "気が付くとＲＰＧ要素がある乙女ゲーム『恋愛魔法学院』の攻略対象の一人「アリウス」として転生していた。\nこの世界で攻略対象として生きる？そんなのご免だ。\nゲームのキャラクターとしてではなく人間として生き、そして最強を目指す。\n恋愛イベントを無視して己が道を突き進む爽快バトルアクション!!\n\nAlternative Names:\n- 恋愛魔法学院 ～乙女ゲー世界で最強を目指す～\n- Ren'ai Mahou Gakuin: Otome Game Sekai de Saikyou o MezasuLove & Magic Academy: Who Cares About the Heroine and Villainess? I Want to Be the Strongest in This Otome Game World\n- Romance Magic Academy?! Fuck Romance\n- I'm Here to Become the Strongest!",
+    "genre": "Action, Adventure, Comedy, Fantasy, Manga",
+    "status": 1,
+    "update_strategy": "ALWAYS_UPDATE",
+    "initialized": true,
+    "memo": {
+     "id": 231215
+    }
+   }
+  ],
+  "hasNextPage": true
+ },
+ "recordedAt": 1796479797757
+}

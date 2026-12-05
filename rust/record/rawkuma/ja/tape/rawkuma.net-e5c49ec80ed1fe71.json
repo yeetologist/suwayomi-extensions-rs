@@ -1,0 +1,89 @@
+{
+    "method": "GET",
+    "request": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=erotic-x-anabolic&slug%5B%5D=net-idol-no-haishin-wo-tetsudatte-ita-manager-no-ore-naze-ka-bazutte-shimau&slug%5B%5D=konbini-de-deatta-eroi-onnanoko-to-tadare-kitta-kankei-ni-narimashita&slug%5B%5D=ma-mama-musou-maou-no-mama-ni-amaemakuttara-saikyou-ni-saijaku-skill-amaenbou-de-musou-shite-akugyaku-yuusha-ni-fukushuu-shimasu&slug%5B%5D=mannen-wo-ikiru-heiwashugi-vampire-itsunomanika-sekai-saikyou&slug%5B%5D=inori-no-ori-hime-wa-koi-wo-suru&slug%5B%5D=buddy-monetize&slug%5B%5D=kekkaishi-no-ichirinka&slug%5B%5D=himesama-goranshin&slug%5B%5D=mushikui-no-iris&slug%5B%5D=downer-megami-wa-oshi-ga-tsuyoi&slug%5B%5D=hunter-guild-no-ura-quest&slug%5B%5D=kyou-kara-boku-wa-kanojo-no-xx-wo-kaishou-suru&slug%5B%5D=inaka-de-koi-wa-muzukashii&slug%5B%5D=ore-no-tantou-wa-kaibutsu&slug%5B%5D=isekai-ichinichi-1000-yen-de-ikinukimasu&slug%5B%5D=shoukan-sareta-kenja-wa-isekai-o-yuku-saikyou-na-no-wa-fuyou-zaiko-no-aitemu-deshita&slug%5B%5D=saegusa-san-wa-megane-senpai-to-koi-wo-egaku&slug%5B%5D=joshikousei-ga-koroshiya-to&slug%5B%5D=danshi-koukousei-dakedo-gal-ni-ts-shimashita&slug%5B%5D=succubus-tamer-no-isekai-musou-genjuu-tachi-no-chi-wo-hiku-saikyou-no-succubus-to-hajimeru-mazokuryou-kaitaku&slug%5B%5D=tonari-no-neko-to-koi-shirazu&slug%5B%5D=monogatari-no-kuromaku-ni-tensei-shite&slug%5B%5D=ani-to-imouto-mitai-na-futari-wa-ryoukataomoi&per_page=25&_embed",
+    "url": "https://rawkuma.net/wp-json/wp/v2/manga?slug%5B%5D=erotic-x-anabolic&slug%5B%5D=net-idol-no-haishin-wo-tetsudatte-ita-manager-no-ore-naze-ka-bazutte-shimau&slug%5B%5D=konbini-de-deatta-eroi-onnanoko-to-tadare-kitta-kankei-ni-narimashita&slug%5B%5D=ma-mama-musou-maou-no-mama-ni-amaemakuttara-saikyou-ni-saijaku-skill-amaenbou-de-musou-shite-akugyaku-yuusha-ni-fukushuu-shimasu&slug%5B%5D=mannen-wo-ikiru-heiwashugi-vampire-itsunomanika-sekai-saikyou&slug%5B%5D=inori-no-ori-hime-wa-koi-wo-suru&slug%5B%5D=buddy-monetize&slug%5B%5D=kekkaishi-no-ichirinka&slug%5B%5D=himesama-goranshin&slug%5B%5D=mushikui-no-iris&slug%5B%5D=downer-megami-wa-oshi-ga-tsuyoi&slug%5B%5D=hunter-guild-no-ura-quest&slug%5B%5D=kyou-kara-boku-wa-kanojo-no-xx-wo-kaishou-suru&slug%5B%5D=inaka-de-koi-wa-muzukashii&slug%5B%5D=ore-no-tantou-wa-kaibutsu&slug%5B%5D=isekai-ichinichi-1000-yen-de-ikinukimasu&slug%5B%5D=shoukan-sareta-kenja-wa-isekai-o-yuku-saikyou-na-no-wa-fuyou-zaiko-no-aitemu-deshita&slug%5B%5D=saegusa-san-wa-megane-senpai-to-koi-wo-egaku&slug%5B%5D=joshikousei-ga-koroshiya-to&slug%5B%5D=danshi-koukousei-dakedo-gal-ni-ts-shimashita&slug%5B%5D=succubus-tamer-no-isekai-musou-genjuu-tachi-no-chi-wo-hiku-saikyou-no-succubus-to-hajimeru-mazokuryou-kaitaku&slug%5B%5D=tonari-no-neko-to-koi-shirazu&slug%5B%5D=monogatari-no-kuromaku-ni-tensei-shite&slug%5B%5D=ani-to-imouto-mitai-na-futari-wa-ryoukataomoi&per_page=25&_embed",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 14:09:49 GMT"
+        ],
+        [
+            "content-type",
+            "application/json; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "vary",
+            "Origin"
+        ],
+        [
+            "cf-edge-cache",
+            "cache,platform=wordpress"
+        ],
+        [
+            "x-robots-tag",
+            "noindex"
+        ],
+        [
+            "link",
+            "<https://rawkuma.net/wp-json/>; rel=\"https://api.w.org/\""
+        ],
+        [
+            "x-content-type-options",
+            "nosniff"
+        ],
+        [
+            "access-control-expose-headers",
+            "X-WP-Total, X-WP-TotalPages, Link"
+        ],
+        [
+            "access-control-allow-headers",
+            "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type"
+        ],
+        [
+            "x-wp-total",
+            "24"
+        ],
+        [
+            "x-wp-totalpages",
+            "1"
+        ],
+        [
+            "allow",
+            "GET"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dFSrEAzyEn1HVYGNipLbpdFyW97X91b6%2FludQCdUzqDVoOiDCbn0vQxGAOnTxBzzENGJ%2FnZkxoJ0haCh5fjQT4bLptZoPYPieqUVgmcLTz6FxSgqE1c4vgUNgIFvaQ%3D%3D\"}]}"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-ray",
+            "a653a1775ee340aa-SIN"
+        ]
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "method": "POST",
+    "request": "https://rawkuma.net/wp-admin/admin-ajax.php?action=advanced_search",
+    "url": "https://rawkuma.net/wp-admin/admin-ajax.php?action=advanced_search",
+    "code": 200,
+    "message": "",
+    "headers": [
+        [
+            "date",
+            "Sat, 05 Dec 2026 14:10:03 GMT"
+        ],
+        [
+            "content-type",
+            "text/html; charset=UTF-8"
+        ],
+        [
+            "server",
+            "cloudflare"
+        ],
+        [
+            "vary",
+            "Accept-Encoding"
+        ],
+        [
+            "cf-edge-cache",
+            "cache,platform=wordpress"
+        ],
+        [
+            "access-control-allow-methods",
+            "POST, GET, OPTIONS"
+        ],
+        [
+            "access-control-allow-headers",
+            "Content-Type, Authorization"
+        ],
+        [
+            "access-control-allow-origin",
+            "https://rawkuma.net"
+        ],
+        [
+            "access-control-allow-credentials",
+            "true"
+        ],
+        [
+            "x-robots-tag",
+            "noindex"
+        ],
+        [
+            "x-content-type-options",
+            "nosniff"
+        ],
+        [
+            "referrer-policy",
+            "strict-origin-when-cross-origin"
+        ],
+        [
+            "x-frame-options",
+            "SAMEORIGIN"
+        ],
+        [
+            "content-security-policy",
+            "frame-ancestors 'self';"
+        ],
+        [
+            "hx-trigger-after-swap",
+            "searchResults"
+        ],
+        [
+            "expires",
+            "Wed, 11 Jan 1984 05:00:00 GMT"
+        ],
+        [
+            "cache-control",
+            "no-cache, must-revalidate, max-age=0, no-store, private"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000"
+        ],
+        [
+            "alt-svc",
+            "h3=\":443\"; ma=86400"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+        ],
+        [
+            "cf-cache-status",
+            "DYNAMIC"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=PKGY8u0K4tQUWCbzfhJJzKrRdn%2FGWJz2f6qhSEWkV5XlMfZtNWxAy7HvzHRmOnv2X7TkI4y47P3nK5b4nIT%2Fk%2FWZGCnD3lPBe8WHWN%2Bsmcn6c9lhpRB6%2BErvhkTh9Q%3D%3D\"}]}"
+        ],
+        [
+            "cf-ray",
+            "a653a1cb9b0040aa-SIN"
+        ]
+    ]
+}

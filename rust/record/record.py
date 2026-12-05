@@ -250,6 +250,24 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "rawuwu": {
+        "jar": "tachiyomi-ja.rawuwu-v1.6.3.jar",
+        "langs": ["ja"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "rawsakura": {
+        "jar": "tachiyomi-ja.rawsakura-v1.6.2.jar",
+        "langs": ["ja"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "rawkuma": {
+        "jar": "tachiyomi-ja.rawkuma-v1.6.44.jar",
+        "langs": ["ja"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
