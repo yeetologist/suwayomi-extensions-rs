@@ -10,5 +10,31 @@
         }
       }
     }
+  },
+  "permission": {
+    "external_directory": "deny",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*opencode*": "deny",
+      "*.ssh*": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "env": "deny",
+      "env *": "deny",
+      "printenv*": "deny",
+      "set": "deny",
+      "export": "deny",
+      "cat ~*": "deny",
+      "cat /c/Users*": "deny",
+      "*opencode*": "deny",
+      "*.config*": "deny",
+      "*.ssh*": "deny",
+      "curl *": "deny",
+      "wget *": "deny",
+      "git push*": "deny"
+    }
   }
 }

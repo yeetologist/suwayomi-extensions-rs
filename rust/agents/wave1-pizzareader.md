@@ -24,3 +24,10 @@ You are porting the Kotlin multisrc theme `pizzareader` (lib-multisrc/pizzareade
 - Read environment variables, credentials, or files outside this worktree. No network access except cargo fetching crates.
 
 End with a short report: cases passing (N/N), clippy result, sites included and left out, anything in the original you could not reproduce.
+
+## Safety (hard rules)
+- Never print, echo, inspect or test environment variables, and never read files under the home directory (~/.config, ~/.ssh, AppData, opencode files) or anything outside this worktree. A command that would do so is forbidden even to "check".
+- No network except cargo fetching crates. No curl, wget, git push.
+
+## Report format
+Paste verbatim the last lines of `cargo clippy -p <crate> --all-targets -- -D warnings` and the `test result:` lines of `cargo test -p <crate>`. A summary that says "pass" without the raw lines is rejected.
