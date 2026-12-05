@@ -1,0 +1,10 @@
+# Extensions → Rust: agent guide
+
+Read first: [MAP.md](MAP.md), [DECISIONS.md](DECISIONS.md), [GLOSSARY.md](GLOSSARY.md), research/. Server side: yeetologist/suwayomi-server-rs rust/AGENTS.md (same Rust rules).
+
+## Rules
+- Rust: fmt, clippy pedantic `-D warnings`, tests; no `unsafe`; no production unwrap/expect/panic (only `// INFALLIBLE:`); functions under 100 lines; `#[expect]` never `#[allow]`; `cargo add`/`cargo remove`; no code comments except `// INFALLIBLE:` and `// SAFETY:`.
+- **JavaScript: never write plain `.js`.** Code that runs inside rquickjs (shims, bundler stubs) is written in TypeScript, built with `bun build` and checked with `biome check`; the Rust crate embeds the built output (ADR-009).
+- Python (rust/record/): format and lint with `ruff format` / `ruff check --fix`, type-check with `ty check`; no mypy/pyright.
+- Proof (ADR-003): `python rust/record/record.py replay <ext>` must pass for the original before a port starts; the Rust port must match the same cases. Never edit recorded cases or tapes by hand; record again instead.
+- Bulk agent (ADR-008): `agy -p "<prompt>" --model "Gemini 4 Neon (Low)"`; review and gate every result. Agents never read env vars, credentials or files outside their worktree.
