@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["ext-common", "hentaifox", "comix", "zeistmanga", "mangacatalog", "yiimanga", "pizzareader", "foolslide", "mangathemesia", "madara", "iken", "zinmangaart", "solomanga", "guya"]
+members = ["ext-common", "hentaifox", "comix", "zeistmanga", "mangacatalog", "yiimanga", "pizzareader", "foolslide", "mangathemesia", "madara", "iken", "zinmangaart", "solomanga", "guya", "manga18"]
 
 [workspace.package]
 edition = "2024"

@@ -190,6 +190,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "hanman18": {
+        "jar": "tachiyomi-zh.hanman18-v1.6.1.jar",
+        "langs": ["zh"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "eighteenporncomic": {
+        "jar": "tachiyomi-en.eighteenporncomic-v1.6.1.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
