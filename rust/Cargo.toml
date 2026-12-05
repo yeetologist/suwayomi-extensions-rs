@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["ext-common", "hentaifox"]
+members = ["ext-common", "hentaifox", "comix"]
 
 [workspace.package]
 edition = "2024"

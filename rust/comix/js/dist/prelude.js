@@ -15,11 +15,8 @@
   };
   scope.__n = (getters, plain) => {
     const namespace = {};
-    for (const name in getters) {
-      Object.defineProperty(namespace, name, {
-        get: getters[name],
-        enumerable: true
-      });
+    for (const [name, get] of Object.entries(getters)) {
+      Object.defineProperty(namespace, name, { get, enumerable: true });
     }
     if (!plain) {
       Object.defineProperty(namespace, Symbol.toStringTag, { value: "Module" });
