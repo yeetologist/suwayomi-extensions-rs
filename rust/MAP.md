@@ -13,7 +13,7 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 | wave 1: zeistmanga (cases: ar/manhatok, pt/duoscans) | claimed by opencode agent 2026-12-05, worktree ext-wt/zeistmanga, branch rust/zeistmanga |
 | wave 1: mangacatalog (cases: en/readichithewitchmangaonline, en/readberserkmanga) | claimed by opencode agent 2026-12-05, worktree ext-wt/mangacatalog, branch rust/mangacatalog |
 | wave 1: yiimanga (cases: en/manhwaddict, en/yaoiscanme) | claimed by opencode agent 2026-12-05, worktree ext-wt/yiimanga, branch rust/yiimanga |
-| wave 1: pizzareader (cases: fr/fmteam, it/phoenixscans) | claimed by opencode agent 2026-12-05, worktree ext-wt/pizzareader, branch rust/pizzareader |
+| pizzareader | done 2026-12-05: all recorded cases pass (fmteam, phoenixscans), 8 unit tests, clippy pedantic clean, 8 sites (FMTEAM manga-URL override as a Site field) |
 | wave 1: foolslide (cases: en/deathtollscans, it/nifteam) | claimed by opencode agent 2026-12-05, worktree ext-wt/foolslide, branch rust/foolslide |
 | wave 2: madara (230 sites, 99 with no overrides) | open |
 | wave 2: mangathemesia (109 sites, 69 with no overrides) | open |
