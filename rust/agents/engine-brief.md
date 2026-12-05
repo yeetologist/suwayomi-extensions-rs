@@ -10,6 +10,7 @@ You port one Kotlin multisrc theme to a Rust **engine**: one crate that builds o
 - Ground truth (read-only): rust/record/<site>/<lang>/*.json and tape/ for the recorded sites in your task.
 
 ## Contract
+- The recordings are already verified against the original by the orchestrator: do **not** run `rust/record/record.py` (record or replay) and do not look for the original JARs; the AGENTS.md replay prerequisite is met for every recorded site in your task.
 - `<crate>::sites::Site`: `#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]`, `#[serde(rename_all = "camelCase", deny_unknown_fields)]`. Required fields `id: i64`, `name`, `lang`, `base_url`; `version_id` defaults to 1. Add the theme's constructor arguments and overridable values as fields with serde defaults equal to the Kotlin defaults.
 - Site classes that override theme methods with real code: add a `quirks: Vec<Quirk>` field (`#[serde(default)]`) where `Quirk` is a `#[serde(rename_all = "camelCase")]` enum in sites.rs; each variant is one named behaviour implemented in the engine. A site never ships code. If a site needs behaviour you cannot express this way, leave its JSON out and list it in your report.
 - `<crate>::sites::{descriptor, site, source_id}` exactly as in yiimanga, and `<Engine>::new(site: Site, net: Net, now: Arc<dyn Fn() -> i64 + Send + Sync>)` implementing `ext_common::api::Source`.
