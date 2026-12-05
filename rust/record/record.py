@@ -226,6 +226,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "xarthunter": {
+        "jar": "tachiyomi-all.xarthunter-v1.6.5.jar",
+        "langs": ["all"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "ftvhunter": {
+        "jar": "tachiyomi-all.ftvhunter-v1.6.5.jar",
+        "langs": ["all"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
