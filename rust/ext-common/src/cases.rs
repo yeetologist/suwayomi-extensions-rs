@@ -94,6 +94,14 @@ fn same(expected: &Value, actual: &Value) -> bool {
                 let other = actual.get(key).unwrap_or(&Value::Null);
                 match key.as_str() {
                     "url" if value.is_null() => true,
+                    "chapter_number" => match (value.as_f64(), other.as_f64()) {
+                        #[expect(
+                            clippy::cast_possible_truncation,
+                            reason = "SChapter.chapter_number is f32 (ADR-010)"
+                        )]
+                        (Some(a), Some(b)) => (a as f32).to_bits() == (b as f32).to_bits(),
+                        _ => value == other,
+                    },
                     "date_upload" => match (value.as_i64(), other.as_i64()) {
                         (Some(a), Some(b)) => (a - b).abs() <= 10_000,
                         _ => value == other,

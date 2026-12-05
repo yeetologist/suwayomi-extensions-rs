@@ -45,3 +45,9 @@ Status: accepted (2026-12-05)
 Context: Comix reads its signing key by evaluating apicore-*.js in QuickJS with bundler shims (ApicoreKey.kt; research/comix-network.md section 4).
 Decision: Use rquickjs (the same QuickJS engine). Any JS we write for it (shims) is TypeScript, built with bun and checked with biome; no hand-written .js.
 Consequences: The comix crate builds QuickJS from C (MSVC is installed).
+
+## ADR-010: How recorded cases are compared
+Status: accepted (2026-12-05)
+Context: ADR-003 needs a concrete comparison; some recorded values cannot match byte for byte.
+Decision: ext-common's case runner compares JSON exactly except: `date_upload` within 10 s (relative dates, clock pinned to the recording time); a recorded `url: null` (host artifact after a details fetch) matches any URL; `chapter_number` compared as the same f32 value (SChapter.chapter_number is f32; Kotlin prints the shortest f32 text); errors compared by host error code, plus the HTTP status for HTTP errors, not by message text.
+Consequences: Any further relaxation needs a new ADR approved by the user.
