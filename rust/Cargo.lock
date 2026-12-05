@@ -815,7 +815,7 @@ version = "0.1.0"
 dependencies = [
  "aes",
  "async-trait",
- "base64",
+ "base64 0.23.1",
  "cbc",
  "chrono",
  "ext-common",
@@ -834,7 +834,7 @@ name = "manga18"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "base64",
+ "base64 0.23.1",
  "chrono",
  "ext-common",
  "md-5 0.10.6",
@@ -1382,7 +1382,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 name = "store"
 version = "0.1.0"
 dependencies = [
- "base64",
+ "base64 0.23.1",
  "ed25519-dalek",
  "serde_json",
  "sha2",
