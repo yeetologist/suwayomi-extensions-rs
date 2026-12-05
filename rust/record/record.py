@@ -166,6 +166,30 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "readmanga18": {
+        "jar": "tachiyomi-en.readmanga18-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "doctruyen5s": {
+        "jar": "tachiyomi-vi.doctruyen5s-v1.6.1.jar",
+        "langs": ["vi"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "guya": {
+        "jar": "tachiyomi-en.guya-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "hachirumi": {
+        "jar": "tachiyomi-en.hachirumi-v1.6.2.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
