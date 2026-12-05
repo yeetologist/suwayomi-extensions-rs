@@ -25,7 +25,7 @@ You port one Kotlin multisrc theme to a Rust **engine**: one crate that builds o
 2. `cargo fmt -p <crate>` and `cargo clippy -p <crate> --all-targets -- -D warnings` are clean.
 3. Unit tests: sites.rs checks every descriptor parses and its id; tests for non-trivial parsing helpers.
 4. Do **not** build for wasm32 or in release mode; the orchestrator builds every engine in one batch.
-5. `git add rust/<crate> rust/Cargo.lock && git commit -m "rust/<crate>: engine"`.
+5. Do not commit or stage: git cannot write this worktree's index from the sandbox. Leave the changes in the working tree; the orchestrator reviews and commits them.
 
 ## Never
 - Edit anything outside rust/<crate>/ except rust/Cargo.lock (through cargo). Never edit rust/record/**, tests/cases.rs, other crates, AGENTS.md, DECISIONS.md or lint configs.
