@@ -154,6 +154,18 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "thebeginningaftertheendmangaonline": {
+        "jar": "tachiyomi-en.thebeginningaftertheendmangaonline-v1.6.3.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "ruridragonmangaonline": {
+        "jar": "tachiyomi-en.ruridragonmangaonline-v1.6.3.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
