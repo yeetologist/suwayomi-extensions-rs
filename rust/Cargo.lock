@@ -511,7 +511,13 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "ext-common",
+ "indexmap",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
  "tokio",
+ "url",
 ]
 
 [[package]]
