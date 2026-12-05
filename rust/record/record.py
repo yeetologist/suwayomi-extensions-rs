@@ -202,6 +202,30 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
+    "goda": {
+        "jar": "tachiyomi-en.goda-v1.6.4.jar",
+        "langs": ["en"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "hentaitokyo": {
+        "jar": "tachiyomi-pt.hentaitokyo-v1.6.1.jar",
+        "langs": ["pt-BR"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "uzaymanga": {
+        "jar": "tachiyomi-tr.uzaymanga-v1.6.49.jar",
+        "langs": ["tr"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
+    "tenshimanga": {
+        "jar": "tachiyomi-tr.tenshimanga-v1.6.9.jar",
+        "langs": ["tr"],
+        "query": "love",
+        "missing": {"url": "AUTO", "title": "missing"},
+    },
 }
 
 
