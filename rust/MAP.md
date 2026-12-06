@@ -17,6 +17,7 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 
 | theme engine wave | done 2026-12-06: masonry, solomanga, mangacatalog, madara, foolslide, mangathemesia, zinmangaart, zeistmanga, uzaymanga, manga18, guya, rawspa, iken, zmanga, fansubscat as engines with sites/*.json (madara 158 of 230 sites, mangathemesia 95 of 109; sites needing interceptors, crypto or custom APIs listed in each agent report), every recorded case passes, wasm32 release builds, one site per theme installed from a locally signed store and browsed live through the server; pizzareader still a single-site crate |
 | left-out sites | done 2026-12-06: 56 of 90 recorded and ported as quirks (madara 43, mangathemesia 9, yiimanga 4); every recorded case passes |
+| theme engine wave 3 | in progress 2026-12-06: aesir, bakkin, catharsis, dm5, eromuse, ezmanhwa, heancms, hentaicosplayxxx, hwalumi, inkstory, komikindo, komiko, mangadventure, mangaworld, mangotheme, manhwaindo, manhwaz, mmlook, monochrome, moonlighttl, oceanwp, origines, renascans, senkuro, vercomics scaffolded with recorded cases (43 sites); opencode workers per theme |
 | theme engine wave 2 | done 2026-12-06: comiciviewer, fmreader, galleryadults, gattsu, gigaviewer, goda, greenshit, hiper, initmanga, kemono, keyoapp, koi, liliana, loneseal, mangabox, mangareader, mmrcms, yiimadara, zing; every recorded case passes, wasm32 release builds, 574 packages in a locally signed store, one site per engine browsed live through the server (comiciviewer sites geo-block non-JP IPs with 403, so its recordings hold only 403s; Toonily 403 is Cloudflare); hentaifox now ships through galleryadults (standalone wasm removed); welovemangaone re-recorded off a minute boundary |
 
 ## Blocked (ADR-014)
@@ -24,7 +25,8 @@ Goal: Rust ports of every extension so the server runs no JVM (server ADR-023). 
 - The original does not replay its own recording (nondeterministic requests or the host errors): mangasnosekai, bakamh, rosesquadscans, opiatoon, hentai4free, yaoifanclub, lectorhentai, goonscans, rizzcomic.
 - Not expressible as engine quirks: mmrcms es/mangasin (JS deobfuscation + CryptoJS), zing ja/rawfree and ja/rawlazy (own HTML/REST/AJAX implementations).
 - No official jar in the repo index: mangarama. libgroup (mangalib hangs while the host loads it).
-- Themes whose originals do not replay: wpcomics, mangahub, crunchyscanst, mccms, grouple, vinetheme, aurora, natsuid, sinmh, duckscans, multichan.
+- Themes whose originals do not replay: wpcomics, mangahub, crunchyscanst, mccms, grouple, vinetheme, aurora, natsuid, sinmh, duckscans, multichan, bfang, colorlibanime, fuzzydoodle, hentaihand, imperiomanhwa, mangak, mangataro, mangaverse, mangawork, manhuarm, oyst, pam, scanreader.
+- Sites whose originals do not replay (their theme is ported from its other site): bakkinselfhosted, bacakomik, mehentai, mangasoriginesfr, chochox. No official jar: id/kaguya, es/aedex.
 
 ## Recording notes
 - Use the official jars from the repo index (`gzip -dc index.pb`, `releases/download/.../*.jar`); locally built APKs fail in the host (debug: kotlinx.serialization 1.11 vs server 1.13; release: VerifyError after dex2jar).
