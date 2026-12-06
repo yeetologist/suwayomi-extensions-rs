@@ -34,6 +34,8 @@ pub struct Site {
     #[serde(default)]
     pub custom_base_url: bool,
     #[serde(default)]
+    pub base_url_lookup: Option<BaseUrlLookup>,
+    #[serde(default)]
     pub rate_limit: Option<RateLimit>,
     #[serde(default)]
     pub user_agent: Option<String>,
@@ -73,6 +75,14 @@ pub struct Site {
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct BaseUrlLookup {
+    pub url: String,
+    #[serde(default)]
+    pub selector: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct RateLimit {
     pub requests: u32,
     pub seconds: u64,
@@ -84,6 +94,22 @@ pub struct RateLimit {
 #[serde(rename_all = "camelCase")]
 pub enum Quirk {
     AdvancedSearch,
+    HomepageBrowseSections,
+    OmitAuthorYearFilters,
+    RootQuerySearch,
+    RootTextQuerySearch,
+    CatalogQuerySearch,
+    PagedTextSearch,
+    ProjectPathPagination,
+    SearchPathAndGenreLinks,
+    ExactSpanishStatus,
+    RefreshReaderImageTokens,
+    PackedReader,
+    ScriptLockedChapters,
+    SameDomainDeeplinks,
+    EncodedChapterPost,
+    SucuriChallengeError,
+    OctetStreamJpeg,
     AreaChapterApi,
     AreaChapterFields,
     AthreaPublishingStatus,
@@ -235,8 +261,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 95);
-        assert_eq!(sites, 96);
+        assert_eq!(files, 104);
+        assert_eq!(sites, 105);
     }
 
     #[test]

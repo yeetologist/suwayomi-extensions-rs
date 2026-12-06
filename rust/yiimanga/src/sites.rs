@@ -20,6 +20,24 @@ pub struct Site {
     pub popular_path: Option<String>,
     #[serde(default)]
     pub supports_filter_fetching: bool,
+    #[serde(default)]
+    pub supports_latest: Option<bool>,
+    #[serde(default = "genre_path")]
+    pub genre_path: String,
+    #[serde(default)]
+    pub quirks: Vec<Quirk>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Quirk {
+    SpanishGenreFilters,
+    GenrePageWithoutSegment,
+    HomepagePopular,
+}
+
+fn genre_path() -> String {
+    "genre".to_owned()
 }
 
 const fn first_version() -> i32 {
@@ -83,7 +101,7 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 8);
+        assert_eq!(count, 12);
     }
 
     #[test]

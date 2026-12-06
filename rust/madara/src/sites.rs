@@ -100,6 +100,24 @@ pub struct Site {
     pub send_view_count: bool,
     #[serde(default)]
     pub quirks: Vec<Quirk>,
+    #[serde(default)]
+    pub archive_id_attribute: Option<String>,
+    #[serde(default)]
+    pub manga_id_selector: Option<String>,
+    #[serde(default)]
+    pub manga_id_attribute: Option<String>,
+    #[serde(default)]
+    pub archive_page_parameter: Option<String>,
+    #[serde(default)]
+    pub home_path: Option<String>,
+    #[serde(default)]
+    pub popular_order: Option<String>,
+    #[serde(default)]
+    pub latest_order: Option<String>,
+    #[serde(default)]
+    pub reader_image_attribute: Option<String>,
+    #[serde(default)]
+    pub reader_challenge_host: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
@@ -135,6 +153,67 @@ pub enum Quirk {
     WordPressImageUserAgent,
     OnlyFetchOnce,
     PostVerifiedChapter,
+    NonceChapterRows,
+    PackedImageTiles,
+    DriveReader,
+    CatalogueViaSearch,
+    SearchQueryPage,
+    ArchiveNoMemo,
+    MediumImageHost,
+    UnsupportedReaderCipher,
+    AllowMissingArchiveId,
+    FullChapterPath,
+    AdvancedSearchOnly,
+    ArchivePageThreshold,
+    BackgroundImages,
+    DeduplicateChapterPreference,
+    EmbeddedPostId,
+    EmptyFilters,
+    ExcludeSeriesTypeGenre,
+    FilterFromHome,
+    FilterFromSearch,
+    FilterListingLanguage,
+    HighlightSynopsis,
+    HomeRedirectMissing,
+    HtmlBrowseOnly,
+    HttpsImages,
+    IgnorePlaceholderImages,
+    ImageQualityPreference,
+    IsoChapterDates,
+    JsonGenreRoutes,
+    LanguageArchiveFilters,
+    LocalizedArchivePath,
+    MatureCookie,
+    NoticeForLoginRequired,
+    OpenGraphThumbnail,
+    OriginalWpfcImage,
+    PlainPageImages,
+    PlainRatingPrefix,
+    PreferLargeStaticCover,
+    QueryGenreArchive,
+    QueryPageArchive,
+    RatedSummaryRows,
+    RatingBeforeSynopsis,
+    ReadMoreChapters,
+    RecommendationArchive,
+    SlugArchiveId,
+    SmallerProxyImage,
+    StandaloneChapterSlugs,
+    PrependChapterDirectory,
+    AppendReadMoreChapters,
+    ChaptersFromSeriesLinks,
+    CoverFromNoscriptSrcset,
+    DiscoverRedirectedBase,
+    IsoDateFallback,
+    NormalizeChapterDeeplink,
+    UniqueReaderImages,
+    StripWwwrootImagePath,
+    TagPageFilters,
+    UnproxyThumbnail,
+    VietnameseChapterTimezone,
+    VipEarlyAccess,
+    WorkCatalogueFilters,
+    YearlessChapterDates,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -271,11 +350,23 @@ pub fn source_id(name: &str, lang: &str, version_id: i32) -> i64 {
     i64::from_be_bytes(bytes) & i64::MAX
 }
 
+impl Site {
+    pub(crate) fn has(&self, quirk: Quirk) -> bool {
+        self.quirks.contains(&quirk)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const EXPLICIT_IDS: [&str; 4] = ["brainrotcomics", "flowermanga", "ghosthentai", "yuriverso"];
+    const EXPLICIT_IDS: [&str; 5] = [
+        "brainrotcomics",
+        "flowermanga",
+        "ghosthentai",
+        "yuriverso",
+        "noindexscan",
+    ];
 
     #[test]
     fn source_ids_match_the_gradle_plugin_formula() {
@@ -307,8 +398,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 158);
-        assert_eq!(sites, 162);
+        assert_eq!(files, 201);
+        assert_eq!(sites, 209);
     }
 
     #[test]

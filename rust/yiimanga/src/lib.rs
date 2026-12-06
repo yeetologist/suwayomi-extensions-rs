@@ -19,14 +19,44 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::html::doc_base_url;
-use crate::parse::{parse_chapters, parse_details, parse_genres, parse_manga_list, parse_pages};
-use crate::sites::Site;
+use crate::parse::{
+    parse_chapters, parse_details, parse_genres, parse_homepage_popular, parse_manga_list,
+    parse_pages,
+};
+use crate::sites::{Quirk, Site};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 const SEARCH_HINT: &str = "Ignored when using text search";
 const GENRE_ALL: &str = "All";
+const SPANISH_GENRES: &[(&str, &str)] = &[
+    ("Todos", ""),
+    ("Acción", "accion"),
+    ("Adulto", "adulto"),
+    ("Aventura", "aventura"),
+    ("Ciencia ficción", "ciencia-ficcion"),
+    ("Comedia", "comedia"),
+    ("Drama", "drama"),
+    ("Ecchi", "ecchi"),
+    ("Familia", "familia"),
+    ("Fantasía", "fantasia"),
+    ("Harem", "harem"),
+    ("Isekai", "isekai"),
+    ("Josei", "josei"),
+    ("Maduro", "maduro"),
+    ("Magia", "magia"),
+    ("Recuentos de la vida", "recuentos-de-la-vida"),
+    ("Reencarnación", "reencarnacion"),
+    ("Romance", "romance"),
+    ("Seinen", "seinen"),
+    ("Shonen", "shonen"),
+    ("Sin censura", "sin-censura"),
+    ("Smut", "smut"),
+    ("Sobrenatural", "sobrenatural"),
+    ("Supervivencia", "supervivencia"),
+    ("Vida escolar", "vida-escolar"),
+];
 
 pub struct Yiimanga {
     config: Site,
@@ -43,7 +73,9 @@ impl Yiimanga {
             id,
             name: config.name.clone(),
             lang: config.lang.clone(),
-            supports_latest: config.popular_path.is_some(),
+            supports_latest: config
+                .supports_latest
+                .unwrap_or(config.popular_path.is_some()),
             is_configurable: false,
             display_name: format!("{} ({})", config.name, config.lang.to_uppercase()),
             base_url: Some(config.base_url.clone()),
@@ -71,6 +103,22 @@ impl Yiimanga {
             .push("page")
             .push(&page)
             .push("");
+        Ok(url)
+    }
+
+    fn has_quirk(&self, quirk: Quirk) -> bool {
+        self.config.quirks.contains(&quirk)
+    }
+
+    fn genre_url(&self, slug: &str, page: i32) -> Result<Url, SourceError> {
+        let path = self.config.genre_path.as_str();
+        if !self.has_quirk(Quirk::GenrePageWithoutSegment) {
+            return self.list_url(&[path, slug], page);
+        }
+        let mut url = self.base()?;
+        url.path_segments_mut()
+            .map_err(|()| SourceError::Other("cannot build a path for the base url".to_owned()))?
+            .extend([path, slug, &page.to_string(), ""]);
         Ok(url)
     }
 
@@ -157,6 +205,12 @@ impl Yiimanga {
             return Ok(None);
         };
         let state = usize::try_from(state).unwrap_or(0);
+        if self.has_quirk(Quirk::SpanishGenreFilters) {
+            return Ok(SPANISH_GENRES
+                .get(state)
+                .filter(|(_, slug)| !slug.is_empty())
+                .map(|(_, slug)| (*slug).to_owned()));
+        }
         let genres = self.load_genres().await?;
         let slug = if state == 0 {
             String::new()
@@ -173,6 +227,21 @@ impl Yiimanga {
     }
 
     async fn build_filters(&self) -> Vec<Filter> {
+        if self.has_quirk(Quirk::SpanishGenreFilters) {
+            return vec![
+                Filter::Header {
+                    name: "Se ignora al buscar por texto".to_owned(),
+                },
+                Filter::Select {
+                    name: "Género".to_owned(),
+                    values: SPANISH_GENRES
+                        .iter()
+                        .map(|(name, _)| (*name).to_owned())
+                        .collect(),
+                    default: 0,
+                },
+            ];
+        }
         if !self.config.supports_filter_fetching {
             return Vec::new();
         }
@@ -223,6 +292,10 @@ impl Source for Yiimanga {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
+        if self.has_quirk(Quirk::HomepagePopular) {
+            let (doc, base) = self.get_doc(self.base()?.to_string()).await?;
+            return parse_homepage_popular(&doc, &base);
+        }
         let Some(path) = &self.config.popular_path else {
             return self.latest(page).await;
         };
@@ -258,7 +331,7 @@ impl Source for Yiimanga {
         let Some(slug) = self.genre_slug(filters).await? else {
             return self.latest(page).await;
         };
-        let url = self.list_url(&["genre", &slug], page)?;
+        let url = self.genre_url(&slug, page)?;
         self.fetch_list(&url).await
     }
 
@@ -358,6 +431,27 @@ mod tests {
         assert_eq!(
             source.search_url("a b", 1)?.as_str(),
             "https://manhwagalaxy.com/search/?q=a+b&page=1"
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn genre_route_uses_site_path_and_optional_page_segment() -> Result<(), SourceError> {
+        let net = Net::Tape("unused".into());
+        let clock: Clock = Arc::new(|| 0);
+        let spanish = Yiimanga::new(
+            sites::site("tmomanhwa").unwrap(),
+            net.clone(),
+            clock.clone(),
+        );
+        let toon = Yiimanga::new(sites::site("toongodcc").unwrap(), net, clock);
+        assert_eq!(
+            spanish.genre_url("accion", 3)?.as_str(),
+            "https://tmomanhwa.com/genero/accion/page/3/"
+        );
+        assert_eq!(
+            toon.genre_url("action", 3)?.as_str(),
+            "https://toongod.cc/genre/action/3/"
         );
         Ok(())
     }

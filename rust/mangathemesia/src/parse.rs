@@ -288,7 +288,16 @@ pub fn parse_details(
         site,
     )?
     .map(text);
-    manga.status = parse_status(status.as_deref(), site);
+    manga.status = if site.has(Quirk::ExactSpanishStatus) {
+        match status.as_deref() {
+            Some("En emisi\u{f3}n") => 1,
+            Some("Completed") => 2,
+            Some("Hiatus") => 3,
+            _ => 0,
+        }
+    } else {
+        parse_status(status.as_deref(), site)
+    };
     if site.has(Quirk::AthreaPublishingStatus)
         && manga.status == 2
         && first(doc.root_element(), "#chapterlist [data-athlc-amount]")?.is_some()
@@ -541,7 +550,11 @@ fn chapter_locked(el: ElementRef<'_>, site: &Site) -> Result<bool, SourceError> 
     Ok(false)
 }
 
-fn chapter(el: ElementRef<'_>, site: &Site, locked: bool) -> Result<SChapter, SourceError> {
+pub(crate) fn chapter(
+    el: ElementRef<'_>,
+    site: &Site,
+    locked: bool,
+) -> Result<SChapter, SourceError> {
     let links = select(el, "a")?;
     let mut url = strip_domain(attr(&links, "href"));
     let mut name = select(el, ".lch a, .chapternum")?
@@ -606,16 +619,18 @@ fn chapter(el: ElementRef<'_>, site: &Site, locked: bool) -> Result<SChapter, So
 }
 
 pub fn decode64(data: &str) -> Result<String, SourceError> {
+    let decoded = decode64_bytes(data)?;
+    Ok(String::from_utf8_lossy(&decoded).into_owned())
+}
+
+pub fn decode64_bytes(data: &str) -> Result<Vec<u8>, SourceError> {
     let compact: String = data.chars().filter(|c| !c.is_ascii_whitespace()).collect();
     let engine = if compact.ends_with('=') {
         &STANDARD
     } else {
         &base64::engine::general_purpose::STANDARD_NO_PAD
     };
-    let decoded = engine
-        .decode(compact)
-        .map_err(|err| error(err.to_string()))?;
-    Ok(String::from_utf8_lossy(&decoded).into_owned())
+    engine.decode(compact).map_err(|err| error(err.to_string()))
 }
 
 pub fn pages<I: IntoIterator<Item = String>>(images: I) -> Vec<Page> {

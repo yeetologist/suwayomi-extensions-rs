@@ -70,6 +70,24 @@ impl Document {
         }
     }
 
+    pub(crate) fn inside_link<'a>(&self, el: ElementRef<'a>, css: &str) -> Option<ElementRef<'a>> {
+        let relative;
+        let css = if css.starts_with('>') {
+            relative = format!(":scope {css}");
+            &relative
+        } else {
+            css
+        };
+        let selector = self.selector(css)?;
+        std::iter::once(el)
+            .filter(|el| selector.matches(el))
+            .chain(el.select(&selector))
+            .find(|link| {
+                link.attr("href")
+                    .is_some_and(|value| !value.trim().is_empty())
+            })
+    }
+
     pub(crate) fn url(&self, el: ElementRef<'_>, attr: &str) -> Option<Url> {
         let href = el.attr(attr)?.trim();
         if href.is_empty() {
@@ -93,10 +111,21 @@ fn compile(html: &mut Html, original: &str, next_marker: &mut usize) -> Option<S
             None
         };
         let needle = arg.to_lowercase();
+        let subject = css[..start]
+            .rsplit(|ch: char| ch.is_whitespace() || matches!(ch, ',' | '(' | '>' | '+' | '~'))
+            .next()
+            .filter(|part| {
+                !part.is_empty()
+                    && part
+                        .bytes()
+                        .all(|byte| byte.is_ascii_alphanumeric() || b"._-#".contains(&byte))
+            })
+            .and_then(|part| Selector::parse(part).ok());
         let ids: Vec<_> = html
             .tree
             .nodes()
             .filter_map(ElementRef::wrap)
+            .filter(|el| subject.as_ref().is_none_or(|selector| selector.matches(el)))
             .filter(|el| {
                 let value = if kind.ends_with("Own") {
                     own_text(*el)

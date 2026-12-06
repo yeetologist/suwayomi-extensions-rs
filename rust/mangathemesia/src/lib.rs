@@ -4,6 +4,7 @@ mod html;
 mod parse;
 mod preferences;
 pub mod sites;
+mod variants;
 
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -18,12 +19,12 @@ use ext_common::api::{
     Response, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use scraper::Html;
-use tokio::sync::mpsc::Sender;
+use tokio::sync::{OnceCell, mpsc::Sender};
 use url::Url;
 
 use crate::filters::Genres;
 use crate::html::{abs, doc_base, error, first, select};
-use crate::parse::{parse_chapters, parse_details, parse_list, parse_pages, post_id};
+use crate::parse::{parse_details, parse_list, parse_pages, post_id};
 use crate::sites::{Quirk, Site};
 
 type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -47,6 +48,11 @@ impl Document {
     }
 }
 
+struct ReaderImages {
+    chapter: String,
+    urls: Vec<Url>,
+}
+
 struct Cached<T> {
     data: T,
     loaded_at: i64,
@@ -57,6 +63,7 @@ struct Preferences {
     custom_base: Option<String>,
     dynamic_urls: Option<bool>,
     hide_paid: Option<bool>,
+    show_script_locked: bool,
 }
 
 pub struct MangaThemesia {
@@ -67,6 +74,8 @@ pub struct MangaThemesia {
     genres: Mutex<Option<Cached<Genres>>>,
     slugs: Mutex<Option<Cached<HashMap<String, String>>>>,
     prefs: Mutex<Preferences>,
+    discovered_base: OnceCell<Option<String>>,
+    refreshed_images: tokio::sync::Mutex<Option<Cached<ReaderImages>>>,
 }
 
 impl MangaThemesia {
@@ -92,6 +101,8 @@ impl MangaThemesia {
             genres: Mutex::new(None),
             slugs: Mutex::new(None),
             prefs: Mutex::default(),
+            discovered_base: OnceCell::new(),
+            refreshed_images: tokio::sync::Mutex::new(None),
         }
     }
 
@@ -100,6 +111,7 @@ impl MangaThemesia {
             .lock()
             .ok()
             .and_then(|prefs| prefs.custom_base.clone())
+            .or_else(|| self.discovered_base.get().and_then(Clone::clone))
             .unwrap_or_else(|| self.site.base_url.clone())
     }
 
@@ -147,6 +159,9 @@ impl MangaThemesia {
         changes: &[FilterChange],
         genres: &Genres,
     ) -> Result<String, SourceError> {
+        if let Some(url) = self.special_list_url(page, query, order, changes, genres)? {
+            return Ok(url);
+        }
         let base = self.base_url();
         let site = &self.site;
         let advanced = site.has(Quirk::AdvancedSearch);
@@ -164,9 +179,11 @@ impl MangaThemesia {
                 .path_segments_mut()
                 .map_err(|()| error("cannot extend site URL"))?;
             path.pop_if_empty();
+            let root_query = site.has(Quirk::RootQuerySearch)
+                || (site.has(Quirk::RootTextQuerySearch) && !query.is_empty());
             if sushi {
                 path.extend(["page", &page]);
-            } else {
+            } else if !root_query {
                 path.push(directory);
             }
             if project {
@@ -176,10 +193,19 @@ impl MangaThemesia {
             path.push("");
         }
         let mut pairs = Vec::new();
-        if advanced || sushi || !query.is_empty() {
+        if advanced
+            || sushi
+            || !query.is_empty()
+            || site.has(Quirk::RootQuerySearch)
+            || site.has(Quirk::CatalogQuerySearch)
+        {
             let key = if advanced {
                 "name"
-            } else if sushi {
+            } else if sushi
+                || site.has(Quirk::RootQuerySearch)
+                || site.has(Quirk::RootTextQuerySearch)
+                || site.has(Quirk::CatalogQuerySearch)
+            {
                 "s"
             } else {
                 "title"
@@ -230,7 +256,25 @@ impl MangaThemesia {
         {
             request = request.header("Referer", format!("{}/", self.base_url()));
         }
-        self.net.send(request).await?.success()
+        let challenge_check = self.site.has(Quirk::SucuriChallengeError)
+            && variants::same_host(&request.url, &self.base_url());
+        let mut response = self.net.send(request).await?;
+        if challenge_check
+            && variants::response_header(&response, "x-sucuri-id").is_some()
+            && variants::response_header(&response, "x-sucuri-cache").is_none_or(str::is_empty)
+        {
+            return Err(error(
+                "Situs yang dilindungi - Buka di WebView untuk mencoba membuka blokir.",
+            ));
+        }
+        if self.site.has(Quirk::OctetStreamJpeg) && (200..300).contains(&response.code) {
+            for (key, value) in &mut response.headers {
+                if key.eq_ignore_ascii_case("content-type") && value == "application/octet-stream" {
+                    "image/jpeg".clone_into(value);
+                }
+            }
+        }
+        response.success()
     }
 
     async fn get_doc(&self, url: String) -> Result<Document, SourceError> {
@@ -277,13 +321,17 @@ impl MangaThemesia {
     }
 
     async fn by_url(&self, mut url: Url) -> Result<MangasPage, SourceError> {
-        if url.host_str()
-            != Url::parse(&self.base_url())
-                .ok()
-                .and_then(|base| base.host_str().map(str::to_owned))
-                .as_deref()
-        {
-            return Ok(MangasPage::default());
+        let base = Url::parse(&self.base_url()).map_err(|err| error(err.to_string()))?;
+        if url.host_str() != base.host_str() {
+            if !self.site.has(Quirk::SameDomainDeeplinks)
+                || !variants::same_lookup_domain(&url, self.site.base_url_lookup.as_ref())
+            {
+                return Ok(MangasPage::default());
+            }
+            url.set_scheme(base.scheme())
+                .map_err(|()| error("invalid source scheme"))?;
+            url.set_host(base.host_str())
+                .map_err(|err| error(err.to_string()))?;
         }
         url.set_query(None);
         url.set_fragment(None);
@@ -314,6 +362,10 @@ impl MangaThemesia {
     }
 
     async fn fetch_genres(&self) -> Result<Genres, SourceError> {
+        if self.site.has(Quirk::SearchPathAndGenreLinks) {
+            let doc = self.get_doc(format!("{}/", self.base_url())).await?;
+            return variants::widget_genres(&doc.html);
+        }
         let doc = self
             .get_doc(format!(
                 "{}/{}",
@@ -398,7 +450,7 @@ impl MangaThemesia {
             let doc = self.get_doc(self.manga_url(&manga)).await?;
             (
                 parse_details(&doc.html, &doc.location, &doc.base, &self.site)?,
-                parse_chapters(&doc.html, &doc.base, &self.site, self.hide_paid())?,
+                self.document_chapters(&doc)?,
                 post_id(&doc.html)?,
             )
         };
@@ -471,7 +523,12 @@ impl MangaThemesia {
                 .header("Sec-Fetch-Mode", "no-cors")
                 .header("Sec-Fetch-Site", "same-site");
         }
-        Ok(self.send(request).await?.into_fetched())
+        let response = if self.site.has(Quirk::RefreshReaderImageTokens) {
+            self.fetch_reader_image(request).await?
+        } else {
+            self.send(request).await?
+        };
+        Ok(response.into_fetched())
     }
 }
 
@@ -522,10 +579,18 @@ impl Source for MangaThemesia {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.resolve_base().await;
+        if self.site.has(Quirk::HomepageBrowseSections) {
+            return self.homepage_browse(1, "Popular").await;
+        }
         self.fetch_browse(page, "popular").await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.resolve_base().await;
+        if self.site.has(Quirk::HomepageBrowseSections) {
+            return self.homepage_browse(page, "Latest").await;
+        }
         self.fetch_browse(page, "update").await
     }
 
@@ -535,6 +600,7 @@ impl Source for MangaThemesia {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        self.resolve_base().await;
         if let Ok(url) = Url::parse(query)
             && matches!(url.scheme(), "http" | "https")
         {
@@ -551,6 +617,7 @@ impl Source for MangaThemesia {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
+        self.resolve_base().await;
         let now = (self.now)();
         let (cached, fresh) = self
             .genres
@@ -581,10 +648,16 @@ impl Source for MangaThemesia {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
+        self.resolve_base().await;
+        if self.site.has(Quirk::EncodedChapterPost) {
+            return self
+                .encoded_update(manga, chapters, fetch_details, fetch_chapters)
+                .await;
+        }
         self.fetch_update(manga).await
     }
 
@@ -600,6 +673,18 @@ impl Source for MangaThemesia {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        self.resolve_base().await;
+        if self.site.has(Quirk::RefreshReaderImageTokens) {
+            let (post, pages) = {
+                let doc = self.post_reader(self.chapter_url(chapter)).await?;
+                (
+                    post_id(&doc.html)?,
+                    parse_pages(&doc.html, &doc.base, &self.site, &self.base_url()),
+                )
+            };
+            self.send_view(post.as_deref()).await;
+            return pages;
+        }
         let (post, pages, area) = {
             let doc = self.get_doc(self.chapter_url(chapter)).await?;
             let post = post_id(&doc.html)?;
@@ -616,7 +701,11 @@ impl Source for MangaThemesia {
             } else {
                 (
                     post,
-                    parse_pages(&doc.html, &doc.base, &self.site, &self.base_url())?,
+                    if self.site.has(Quirk::PackedReader) {
+                        variants::packed_pages(&doc.html)?
+                    } else {
+                        parse_pages(&doc.html, &doc.base, &self.site, &self.base_url())?
+                    },
                     None,
                 )
             }

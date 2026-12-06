@@ -10,6 +10,7 @@ enum Setting {
     Base,
     Dynamic,
     Paid,
+    ScriptLocked,
 }
 
 fn settings(site: &Site) -> Vec<Setting> {
@@ -23,13 +24,25 @@ fn settings(site: &Site) -> Vec<Setting> {
     if site.has_paid_chapters() {
         settings.push(Setting::Paid);
     }
+    if site.has(Quirk::ScriptLockedChapters) {
+        settings.push(Setting::ScriptLocked);
+    }
     settings
 }
 
 impl Preferences {
     pub fn list(&self, site: &Site) -> Vec<Preference> {
         settings(site).into_iter().map(|setting| match setting {
-            Setting::Base => self.base_preference(&site.lang),
+            Setting::Base => self.base_preference(site),
+            Setting::ScriptLocked => Preference::SwitchPreference {
+                key: Some("pref_show_locked_chapters".to_owned()),
+                title: Some("Tampilkan chapter terkunci".to_owned()),
+                summary: Some("Chapter Early Access khusus member Premium, ditandai \u{1f512}".to_owned()),
+                visible: true,
+                enabled: true,
+                current_value: Some(self.show_script_locked),
+                default: false,
+            },
             Setting::Dynamic => switch(
                 "pref_auto_random_url",
                 "Automatically update dynamic URLs",
@@ -45,8 +58,8 @@ impl Preferences {
         }).collect()
     }
 
-    fn base_preference(&self, lang: &str) -> Preference {
-        let (title, message) = match lang {
+    fn base_preference(&self, site: &Site) -> Preference {
+        let (title, message) = match site.lang.as_str() {
             "ar" => (
                 "عنوان أساسي مخصص",
                 "اترك الحقل فارغًا لاستخدام العنوان الافتراضي",
@@ -61,14 +74,33 @@ impl Preferences {
             ),
             _ => ("Custom Base URL", "Leave blank to use the default URL."),
         };
+        let lookup = site.base_url_lookup.is_some();
+        let fallback = if lookup {
+            self.custom_base
+                .clone()
+                .or_else(|| Some(site.base_url.clone()))
+        } else {
+            self.custom_base.clone()
+        };
         Preference::EditTextPreference {
-            key: Some("pref_base_url".to_owned()),
+            key: Some(
+                if lookup {
+                    "overrideBaseUrl"
+                } else {
+                    "pref_base_url"
+                }
+                .to_owned(),
+            ),
             title: Some(title.to_owned()),
-            summary: self.custom_base.clone(),
+            summary: fallback.clone(),
             visible: true,
             enabled: true,
-            current_value: self.custom_base.clone(),
-            default: Some(String::new()),
+            current_value: fallback,
+            default: Some(if lookup {
+                site.base_url.clone()
+            } else {
+                String::new()
+            }),
             dialog_title: Some(title.to_owned()),
             dialog_message: Some(message.to_owned()),
             text: self.custom_base.clone(),
@@ -83,6 +115,9 @@ impl Preferences {
     ) -> Result<bool, SourceError> {
         match (settings(site).get(position), value) {
             (Some(Setting::Dynamic), PrefValue::Bool(value)) => self.dynamic_urls = Some(value),
+            (Some(Setting::ScriptLocked), PrefValue::Bool(value)) => {
+                self.show_script_locked = value;
+            }
             (Some(Setting::Paid), PrefValue::Bool(value)) => self.hide_paid = Some(value),
             (Some(Setting::Base), PrefValue::Text(value)) => {
                 let raw = value.trim().trim_end_matches('/');
