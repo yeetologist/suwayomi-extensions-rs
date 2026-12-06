@@ -55,6 +55,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "aesir"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "ext-common",
+ "image",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "aho-corasick"
 version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -100,6 +120,19 @@ name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+
+[[package]]
+name = "bakkin"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "md-5 0.10.6",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
 
 [[package]]
 name = "base64"
@@ -163,6 +196,26 @@ name = "byteorder-lite"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+
+[[package]]
+name = "catharsis"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm",
+ "async-trait",
+ "base64 0.23.1",
+ "chrono",
+ "ext-common",
+ "image",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
 
 [[package]]
 name = "cbc"
@@ -440,6 +493,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "dm5"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "dtoa"
 version = "1.0.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -489,6 +558,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
+name = "eromuse"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "ext-common"
 version = "0.1.0"
 dependencies = [
@@ -496,6 +579,22 @@ dependencies = [
  "serde_json",
  "sha2",
  "suwayomi-source-api",
+]
+
+[[package]]
+name = "ezmanhwa"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
 ]
 
 [[package]]
@@ -779,10 +878,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "heancms"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+
+[[package]]
+name = "hentaicosplayxxx"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
 
 [[package]]
 name = "hentaifox"
@@ -823,6 +952,22 @@ dependencies = [
  "log",
  "markup5ever",
  "memchr",
+]
+
+[[package]]
+name = "hwalumi"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
 ]
 
 [[package]]
@@ -1046,6 +1191,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "inkstory"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.11.0",
+ "regex",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "inout"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1129,6 +1289,37 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "komikindo"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "komiko"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.11.0",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
  "tokio",
  "url",
 ]
@@ -1280,6 +1471,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "mangadventure"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "md-5 0.10.6",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "mangareader"
 version = "0.1.0"
 dependencies = [
@@ -1305,6 +1509,72 @@ dependencies = [
  "ext-common",
  "md-5 0.10.6",
  "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "mangaworld"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "mangotheme"
+version = "0.1.0"
+dependencies = [
+ "aes 0.9.4",
+ "async-trait",
+ "cbc",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "manhwaindo"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "manhwaz"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
  "scraper",
  "serde",
  "serde_json",
@@ -1386,6 +1656,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "mmlook"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "ext-common",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "mmrcms"
 version = "0.1.0"
 dependencies = [
@@ -1394,6 +1680,35 @@ dependencies = [
  "ext-common",
  "md-5 0.10.6",
  "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "monochrome"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "moonlighttl"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
  "scraper",
  "serde",
  "serde_json",
@@ -1427,10 +1742,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "oceanwp"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "opaque-debug"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
+
+[[package]]
+name = "origines"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "form_urlencoded",
+ "md-5 0.10.6",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
 
 [[package]]
 name = "parking_lot"
@@ -1677,6 +2023,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "renascans"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "roxmltree"
 version = "0.21.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1777,6 +2138,20 @@ name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+
+[[package]]
+name = "senkuro"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "ext-common",
+ "md-5 0.10.6",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
 
 [[package]]
 name = "serde"
@@ -2086,6 +2461,20 @@ dependencies = [
  "chrono",
  "ext-common",
  "md-5 0.10.6",
+ "serde",
+ "serde_json",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "vercomics"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "ext-common",
+ "md-5 0.10.6",
+ "scraper",
  "serde",
  "serde_json",
  "tokio",

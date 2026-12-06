@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["ext-common", "hentaifox", "comix", "zeistmanga", "mangacatalog", "yiimanga", "pizzareader", "foolslide", "mangathemesia", "madara", "iken", "zinmangaart", "solomanga", "guya", "manga18", "uzaymanga", "masonry", "zmanga", "rawspa", "fansubscat", "comiciviewer", "gigaviewer", "keyoapp", "galleryadults", "yiimadara", "mmrcms", "koi", "fmreader", "zing", "liliana", "loneseal", "initmanga", "mangareader", "hiper", "kemono", "gattsu", "mangabox", "greenshit", "goda", "store"]
+members = ["ext-common", "hentaifox", "comix", "zeistmanga", "mangacatalog", "yiimanga", "pizzareader", "foolslide", "mangathemesia", "madara", "iken", "zinmangaart", "solomanga", "guya", "manga18", "uzaymanga", "masonry", "zmanga", "rawspa", "fansubscat", "comiciviewer", "gigaviewer", "keyoapp", "galleryadults", "yiimadara", "mmrcms", "koi", "fmreader", "zing", "liliana", "loneseal", "initmanga", "mangareader", "hiper", "kemono", "gattsu", "mangabox", "greenshit", "goda", "aesir", "bakkin", "catharsis", "dm5", "eromuse", "ezmanhwa", "heancms", "hentaicosplayxxx", "hwalumi", "inkstory", "komikindo", "komiko", "mangadventure", "mangaworld", "mangotheme", "manhwaindo", "manhwaz", "mmlook", "monochrome", "moonlighttl", "oceanwp", "origines", "renascans", "senkuro", "vercomics", "store"]
 
 [workspace.package]
 edition = "2024"
