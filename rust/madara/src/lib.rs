@@ -2,11 +2,17 @@ pub mod sites;
 
 mod browse;
 mod date;
+mod drive;
+mod filter_labels;
 mod html;
+mod image_tiles;
 mod markdown;
 mod parse;
 mod protector;
 mod settings;
+mod site_browse;
+mod site_chapters;
+mod site_parse;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -34,6 +40,11 @@ use crate::sites::{ChapterMode, Quirk, RateScope, Site};
 
 type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
+struct FirstSearchPage {
+    query: String,
+    first_path: Option<String>,
+}
+
 pub struct Madara {
     site: Site,
     info: SourceInfo,
@@ -42,12 +53,17 @@ pub struct Madara {
     genres: Mutex<Option<Vec<GenreRoute>>>,
     settings: Mutex<Settings>,
     dispatches: Mutex<VecDeque<Instant>>,
+    drive_sessions: tokio::sync::Mutex<VecDeque<(String, String)>>,
+    discovered_base: tokio::sync::OnceCell<()>,
+    first_search_path: Mutex<Option<FirstSearchPage>>,
 }
 
 impl Madara {
     #[must_use]
     pub fn new(site: Site, net: Net, now: Clock) -> Self {
-        let home = if site.quirks.contains(&Quirk::HtmlArchive) {
+        let home = if let Some(path) = &site.home_path {
+            format!("{}{path}", site.base_url)
+        } else if site.quirks.contains(&Quirk::HtmlArchive) {
             site.base_url.clone()
         } else {
             format!(
@@ -65,11 +81,14 @@ impl Madara {
             supports_latest: site.supports_latest,
             is_configurable: site.custom_base_url
                 || site.mirrors.len() > 1
-                || site.quirks.contains(&Quirk::PremiumChapterPreference),
+                || settings::has_site_settings(&site),
         };
         Self {
             settings: Mutex::new(Settings::new(&site)),
             dispatches: Mutex::new(VecDeque::new()),
+            drive_sessions: tokio::sync::Mutex::default(),
+            discovered_base: tokio::sync::OnceCell::new(),
+            first_search_path: Mutex::new(None),
             site,
             info,
             net,
@@ -86,18 +105,56 @@ impl Madara {
     }
 
     fn hide_premium(&self) -> bool {
-        self.site.quirks.contains(&Quirk::PremiumChapterPreference)
-            && self
-                .settings
-                .lock()
-                .is_ok_and(|settings| settings.hide_premium)
+        self.settings.lock().is_ok_and(|settings| {
+            (self.site.has(Quirk::PremiumChapterPreference) && settings.hide_premium)
+                || (self.site.has(Quirk::VipEarlyAccess) && !settings.show_locked)
+        })
     }
 
-    async fn send(&self, request: Request) -> Result<Response, SourceError> {
+    async fn send(&self, mut request: Request) -> Result<Response, SourceError> {
         if self.site.quirks.contains(&Quirk::RateLimited) && !matches!(self.net, Net::Tape(_)) {
             self.wait_for_slot(&request.url);
         }
-        self.net.send(request).await
+        if self.site.has(Quirk::MatureCookie)
+            && url(&request.url)
+                .ok()
+                .zip(self.base().ok())
+                .is_some_and(|(url, base)| url.host_str() == base.host_str())
+        {
+            let show = self
+                .settings
+                .lock()
+                .is_ok_and(|settings| settings.show_mature);
+            request = request.header(
+                "Cookie",
+                if show {
+                    "toonily-mature=1"
+                } else {
+                    "toonily-mature=0"
+                },
+            );
+        }
+        if self.site.has(Quirk::SmallerProxyImage) {
+            request = request.header("Accept", "image/webp,*/*");
+        }
+        let response = self.net.send(request).await?;
+        if self.site.has(Quirk::NoticeForLoginRequired)
+            && let Ok(url) = url(&response.url)
+        {
+            if url.path() == "/giris-uyari/" {
+                return Err(error("WebView'de oturum a\u{e7}arak eri\u{15f}in"));
+            }
+            if url.path().ends_with("/wp-login.php")
+                || url
+                    .query_pairs()
+                    .any(|(key, _)| key == "password-protected")
+            {
+                return Err(error(
+                    "Autentique-se atrav\u{e9}s da WebView e tente novamente.",
+                ));
+            }
+        }
+        Ok(response)
     }
 
     fn wait_for_slot(&self, request_url: &str) {
@@ -222,17 +279,37 @@ impl Madara {
     }
 
     fn chapter_url(&self, chapter: &SChapter) -> Result<String, SourceError> {
+        if chapter.url.starts_with('/') && self.site.quirks.contains(&Quirk::FullChapterPath) {
+            return Ok(format!("{}{}", self.base_url(), chapter.url));
+        }
         if chapter.url.contains('/') {
             return Err(error("Refresh the chapter list."));
+        }
+        if self.site.has(Quirk::StandaloneChapterSlugs) {
+            return Ok(format!(
+                "{}/{}/{}/",
+                self.base_url(),
+                self.site.manga_sub_string,
+                chapter.url
+            ));
         }
         let path = chapter
             .memo
             .get("mangaPath")
             .and_then(Value::as_str)
             .ok_or_else(|| error("Refresh the chapter list."))?;
+        let base = if self.site.has(Quirk::LocalizedArchivePath) {
+            self.base()?.origin().ascii_serialization()
+        } else {
+            self.base_url()
+        };
+        let prefix = if self.site.has(Quirk::PrependChapterDirectory) {
+            "/manga"
+        } else {
+            ""
+        };
         Ok(format!(
-            "{}{}/{}/",
-            self.base_url(),
+            "{base}{prefix}{}/{}/",
             path.trim_end_matches('/'),
             chapter.url
         ))
@@ -251,7 +328,7 @@ impl Madara {
                 return Ok(response);
             }
             if id.is_none() {
-                id = parse::manga_id(&self.document(&response)?);
+                id = parse::manga_id(&self.document(&response)?, &self.site);
             }
         }
         let id = id.ok_or_else(|| error("Missing Madara post ID from redirection"))?;
@@ -267,16 +344,23 @@ impl Madara {
     }
 
     async fn manga_at(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
+        let Some(url) = self.series_deeplink(url)? else {
+            return Ok(None);
+        };
         if url.host_str() != self.base()?.host_str() {
             return Ok(None);
         }
-        let series = {
+        let (details, series) = {
             let doc = self.get_doc(url.to_string()).await?;
             if doc.first("body.reading-manga").is_none() {
-                return self.manga_from_document(&doc);
+                (self.manga_from_document(&doc)?, None)
+            } else {
+                (None, parse::manga_id(&doc, &self.site))
             }
-            parse::manga_id(&doc)
         };
+        if details.is_some() {
+            return self.enrich_deeplink(details).await;
+        }
         let Some(series) = series else {
             return Ok(None);
         };
@@ -284,6 +368,92 @@ impl Madara {
             Request::get(self.post_url(&series)?.to_string()).header("Referer", url.as_str());
         let response = self.send(request).await?.success()?;
         self.manga_from_document(&self.document(&response)?)
+    }
+
+    async fn enrich_deeplink(
+        &self,
+        mut details: Option<SManga>,
+    ) -> Result<Option<SManga>, SourceError> {
+        if self.site.has(Quirk::VipEarlyAccess)
+            && let Some(manga) = details.as_mut()
+        {
+            let original = manga.clone();
+            self.fill_card_metadata(manga, &original).await?;
+        }
+        Ok(details)
+    }
+
+    fn series_deeplink(&self, original: &Url) -> Result<Option<Url>, SourceError> {
+        let mut url = original.clone();
+        if !self.site.has(Quirk::NormalizeChapterDeeplink) {
+            return Ok(Some(url));
+        }
+        let base = self.base()?;
+        let normalize_host = |host: &str| host.strip_prefix("www.").unwrap_or(host).to_owned();
+        let share_alias = self.site.has(Quirk::LocalizedArchivePath)
+            || self.site.has(Quirk::LanguageArchiveFilters);
+        if url.host_str() != base.host_str() {
+            if !share_alias
+                || url.host_str().map(normalize_host) != base.host_str().map(normalize_host)
+            {
+                return Ok(None);
+            }
+            url.set_host(base.host_str())
+                .map_err(|err| error(err.to_string()))?;
+        }
+        let segments = original
+            .path_segments()
+            .map_or_default(|parts| parts.filter(|part| !part.is_empty()).collect::<Vec<_>>());
+        let start = usize::from(self.site.has(Quirk::LocalizedArchivePath));
+        if start == 1 && segments.first().copied() != Some(self.site.lang.as_str()) {
+            return Ok(None);
+        }
+        let series_dir = if self.site.has(Quirk::WorkCatalogueFilters) {
+            "manga"
+        } else {
+            self.site.manga_sub_string.as_str()
+        };
+        let series =
+            segments.get(start).copied() == Some(series_dir) && segments.get(start + 1).is_some();
+        if !series {
+            return Ok((!share_alias && !self.site.has(Quirk::VipEarlyAccess)).then_some(url));
+        }
+        if segments.len() > start + 2 {
+            let path = format!(
+                "/{}{}",
+                segments[..start + 2].join("/"),
+                if self.site.has(Quirk::HighlightSynopsis) {
+                    ""
+                } else {
+                    "/"
+                }
+            );
+            url.set_path(&path);
+            url.set_query(None);
+        }
+        Ok(Some(url))
+    }
+
+    async fn refresh_base(&self) {
+        if !self.site.has(Quirk::DiscoverRedirectedBase) {
+            return;
+        }
+        self.discovered_base
+            .get_or_init(|| async {
+                let previous = self.base_url();
+                if let Ok(response) = self
+                    .net
+                    .send(Request::get(format!("{previous}/")))
+                    .await
+                    .and_then(Response::success)
+                    && let Ok(url) = url(&response.url)
+                    && let Ok(mut settings) = self.settings.lock()
+                    && settings.base_url == previous
+                {
+                    settings.base_url = url.origin().ascii_serialization();
+                }
+            })
+            .await;
     }
 
     fn manga_from_document(&self, doc: &Document) -> Result<Option<SManga>, SourceError> {
@@ -295,7 +465,7 @@ impl Madara {
             return Ok(None);
         }
         let id = if self.site.supports_post_id {
-            let Some(id) = parse::manga_id(doc) else {
+            let Some(id) = parse::manga_id(doc, &self.site) else {
                 return Ok(None);
             };
             id
@@ -383,8 +553,16 @@ impl Madara {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
+        if self.site.has(Quirk::MatureCookie) && manga.url.contains("/webtoon/") {
+            manga.url = manga
+                .url
+                .replace("/webtoon/", &format!("/{}/", self.site.manga_sub_string));
+        }
         if !fetch_details && !fetch_chapters {
             return Err(error("Nothing to fetch"));
+        }
+        if self.site.has(Quirk::ReadMoreChapters) || self.site.has(Quirk::NonceChapterRows) {
+            return self.special_update(manga, chapters, fetch_chapters).await;
         }
         let id = if self.site.supports_post_id {
             manga_id(&manga)
@@ -410,11 +588,11 @@ impl Madara {
                 chapters: chapters?,
             });
         }
-        let (manga, path, id, chapters) = {
+        let (mut resolved, path, id, chapters) = {
             let doc = self.details_document(&manga).await?;
             let id = id
                 .map(str::to_owned)
-                .or_else(|| parse::manga_id(&doc))
+                .or_else(|| parse::manga_id(&doc, &self.site))
                 .ok_or_else(|| error("Missing Madara post ID"))?;
             let path = doc.location.path().to_owned();
             let manga = parse::details(&doc, &self.site, &id, Some(&manga.url))?;
@@ -430,7 +608,18 @@ impl Madara {
         } else {
             chapters
         };
-        Ok(MangaUpdate { manga, chapters })
+        if self.site.has(Quirk::VipEarlyAccess) {
+            if fetch_details {
+                self.fill_card_metadata(&mut resolved, &manga).await?;
+            } else {
+                manga.initialized = true;
+                resolved = manga;
+            }
+        }
+        Ok(MangaUpdate {
+            manga: resolved,
+            chapters,
+        })
     }
 
     async fn track_view(&self, response: &Response) {
@@ -484,6 +673,7 @@ impl Source for Madara {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
+        self.refresh_base().await;
         Ok(self.build_filters().await)
     }
 
@@ -514,11 +704,17 @@ impl Source for Madara {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.browse(page, Browse::Popular, "", &[]).await
+        self.refresh_base().await;
+        let mut result = self.browse(page, Browse::Popular, "", &[]).await?;
+        self.clean_list_titles(&mut result);
+        Ok(result)
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.browse(page, Browse::Latest, "", &[]).await
+        self.refresh_base().await;
+        let mut result = self.browse(page, Browse::Latest, "", &[]).await?;
+        self.clean_list_titles(&mut result);
+        Ok(result)
     }
 
     async fn search(
@@ -527,15 +723,21 @@ impl Source for Madara {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        self.refresh_base().await;
         if let Ok(url) = Url::parse(query)
             && matches!(url.scheme(), "https" | "http")
         {
+            if let Some(page) = self.taxonomy_deeplink(&url, page).await? {
+                return Ok(page);
+            }
             return Ok(MangasPage {
                 mangas: self.manga_at(&url).await?.into_iter().collect(),
                 has_next_page: false,
             });
         }
-        self.browse(page, Browse::Search, query, filters).await
+        let mut result = self.browse(page, Browse::Search, query, filters).await?;
+        self.clean_list_titles(&mut result);
+        Ok(result)
     }
 
     async fn manga_update(
@@ -545,8 +747,15 @@ impl Source for Madara {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        self.update(manga, chapters, fetch_details, fetch_chapters)
-            .await
+        self.refresh_base().await;
+        let mut update = self
+            .update(manga, chapters, fetch_details, fetch_chapters)
+            .await?;
+        if let Ok(settings) = self.settings.lock() {
+            settings.clean_title(&mut update.manga, &self.site, false);
+            settings.filter_chapters(&mut update.chapters, &self.site);
+        }
+        Ok(update)
     }
 
     async fn urls(
@@ -565,6 +774,7 @@ impl Source for Madara {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        self.refresh_base().await;
         let chapter_url = self.chapter_url(chapter)?;
         let response = if self.site.quirks.contains(&Quirk::PostVerifiedChapter) {
             let mut form = Form::new();
@@ -578,6 +788,21 @@ impl Source for Madara {
         } else {
             self.send(Request::get(&chapter_url)).await?.success()?
         };
+        if self.site.has(Quirk::DriveReader) {
+            let files = {
+                let doc = self.document(&response)?;
+                let pages = parse::pages(&doc, &self.site)?;
+                if !pages.is_empty() {
+                    return Ok(pages);
+                }
+                let files = drive::find_files(&doc);
+                if files.is_empty() {
+                    return drive::protected_pages(&doc);
+                }
+                files
+            };
+            return self.drive_pages(files, &chapter_url).await;
+        }
         let single = self.document(&response)?.first("#single-pager").is_some();
         let response = if single {
             let mut url = url(&chapter_url)?;
@@ -593,7 +818,8 @@ impl Source for Madara {
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
         page.image_url
             .clone()
-            .ok_or_else(|| error("Missing image URL"))
+            .filter(|url| !url.is_empty())
+            .ok_or(SourceError::Unsupported)
     }
 
     async fn fetch_image(
@@ -602,25 +828,35 @@ impl Source for Madara {
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let image = self.image_url(page).await?;
-        let mut request = Request::get(&image).header("Referer", &page.url);
+        let tiles = if self.site.has(Quirk::PackedImageTiles) {
+            image_tiles::tiles_from_url(&image)?
+        } else {
+            None
+        };
+        let image = tiles.as_ref().map_or(image.as_str(), |(url, _)| *url);
+        let mut request = Request::get(image).header("Referer", &page.url);
         if self.site.quirks.contains(&Quirk::WordPressImageUserAgent)
-            && url(&image).is_ok_and(|url| {
+            && url(image).is_ok_and(|url| {
                 url.host_str()
                     .is_some_and(|host| host.ends_with(".wordpress.com"))
             })
         {
             request = request.header("User-Agent", "Mozilla/5.0");
         }
-        let response = self.send(request).await?.success()?.into_fetched();
+        let response = self.fetch_reader_image(request).await?.success()?;
+        let response = match tiles {
+            Some((_, tiles)) => image_tiles::descramble(response, &tiles)?,
+            None => response,
+        };
         if let Some(progress) = progress {
             let _ = progress.send(100).await;
         }
-        Ok(response)
+        Ok(response.into_fetched())
     }
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self
-            .send(Request::get(url))
+            .fetch_reader_image(Request::get(url))
             .await?
             .success()?
             .into_fetched())

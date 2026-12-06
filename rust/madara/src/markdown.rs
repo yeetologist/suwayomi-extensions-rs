@@ -4,7 +4,7 @@ use scraper::{ElementRef, Node, Selector};
 
 use crate::html::{Document, block};
 
-fn escape(input: &str) -> String {
+pub(crate) fn escape(input: &str) -> String {
     let mut out = String::new();
     for line in input.lines() {
         if !out.is_empty() {
@@ -196,7 +196,7 @@ fn append_children(doc: &Document, el: ElementRef<'_>, bold: bool, out: &mut Str
     }
 }
 
-fn markdown(doc: &Document, el: ElementRef<'_>) -> String {
+pub(crate) fn markdown(doc: &Document, el: ElementRef<'_>) -> String {
     let mut output = String::new();
     append_children(doc, el, false, &mut output);
     let mut lines = Vec::new();
@@ -224,7 +224,12 @@ fn markdown(doc: &Document, el: ElementRef<'_>) -> String {
     escape_backticks(&lines.join("\n"))
 }
 
-pub(crate) fn description(doc: &Document, css: &str, alternative: Option<&str>) -> Option<String> {
+pub(crate) fn description(
+    doc: &Document,
+    css: &str,
+    alternative: Option<&str>,
+    lang: &str,
+) -> Option<String> {
     let mut sections = Vec::new();
     if let Some(el) = doc.first(css)
         && let Ok(selector) = Selector::parse("p")
@@ -237,11 +242,17 @@ pub(crate) fn description(doc: &Document, css: &str, alternative: Option<&str>) 
         }
     }
     if let Some(alt) = alternative.map(str::trim).filter(|alt| !alt.is_empty()) {
-        sections.push(format!(
-            "**Alternative Names:**\n- {}",
-            escape_backticks(&escape(alt))
-        ));
+        sections.push(alternative_section(alt, lang));
     }
     sections.retain(|section| !section.is_empty());
     (!sections.is_empty()).then(|| sections.join("\n\n"))
+}
+
+pub(crate) fn alternative_section(alt: &str, lang: &str) -> String {
+    let label = match lang {
+        "tr" => "Di\u{11f}er Adlar",
+        "pt-BR" => "Nomes alternativos",
+        _ => "Alternative Names",
+    };
+    format!("**{label}:**\n- {}", escape_backticks(&escape(alt)))
 }

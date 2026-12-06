@@ -165,6 +165,23 @@ fn genre_group(site: &Site, genres: &Genres) -> Filter {
 }
 
 pub fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
+    if site.has(Quirk::SearchPathAndGenreLinks) {
+        return match genres.filter(|genres| !genres.is_empty()) {
+            Some(genres) => vec![
+                header(local(
+                    site,
+                    "Genre exclusion is not available for all sources",
+                )),
+                Filter::Select {
+                    name: local(site, "Genre"),
+                    values: genres.iter().map(|(name, _)| name.clone()).collect(),
+                    default: 0,
+                },
+            ],
+            None if genres.is_none() => vec![header(hint(site))],
+            None => Vec::new(),
+        };
+    }
     let mut filters = if site.has(Quirk::MihentaiFilters) {
         vec![
             select(site, "Status", statuses(site)),
@@ -181,6 +198,9 @@ pub fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
             select(site, "Sort By", orders(site)),
         ]
     };
+    if site.has(Quirk::OmitAuthorYearFilters) {
+        filters.drain(1..3);
+    }
     if let Some(genres) = genres.filter(|genres| !genres.is_empty()) {
         if !site.has(Quirk::MihentaiFilters) {
             filters.push(header(local(
@@ -242,7 +262,8 @@ pub fn pairs(site: &Site, changes: &[FilterChange], genres: &Genres) -> Vec<(Str
     let advanced = site.has(Quirk::AdvancedSearch);
     let mut pairs: Vec<(String, String)> = Vec::new();
     let mut add = |key: &str, value: &str| pairs.push((key.to_owned(), value.to_owned()));
-    if !advanced && !mihentai {
+    let shift = i32::from(site.has(Quirk::OmitAuthorYearFilters)) * 2;
+    if !advanced && !mihentai && shift == 0 {
         for (position, key) in [(1, "author"), (2, "yearx")] {
             if let Some(value) = change(changes, position)
                 .and_then(|c| c.text_state.as_deref())
@@ -253,8 +274,8 @@ pub fn pairs(site: &Site, changes: &[FilterChange], genres: &Genres) -> Vec<(Str
         }
     }
     if !mihentai {
-        add("status", selected(changes, 3, statuses(site)));
-        let kind = selected(changes, 4, types(site));
+        add("status", selected(changes, 3 - shift, statuses(site)));
+        let kind = selected(changes, 4 - shift, types(site));
         add(
             "type",
             &if advanced {
@@ -266,10 +287,10 @@ pub fn pairs(site: &Site, changes: &[FilterChange], genres: &Genres) -> Vec<(Str
     }
     add(
         if advanced { "sort" } else { "order" },
-        selected(changes, if mihentai { 2 } else { 5 }, orders(site)),
+        selected(changes, if mihentai { 2 } else { 5 - shift }, orders(site)),
     );
     if !genres.is_empty() {
-        let position = if mihentai { 3 } else { 7 };
+        let position = if mihentai { 3 } else { 7 - shift };
         let mut active = changes
             .iter()
             .filter(|c| c.position == position)
@@ -304,4 +325,11 @@ pub fn pairs(site: &Site, changes: &[FilterChange], genres: &Genres) -> Vec<(Str
         add("genres", "");
     }
     pairs
+}
+
+pub fn genre_link<'a>(changes: &[FilterChange], genres: &'a Genres) -> &'a str {
+    change(changes, 1)
+        .and_then(|change| usize::try_from(change.select_state?).ok())
+        .and_then(|index| genres.get(index))
+        .map_or("", |(_, value)| value.as_str())
 }

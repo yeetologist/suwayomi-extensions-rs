@@ -31,6 +31,22 @@ pub fn select<'a>(root: ElementRef<'a>, css: &str) -> Result<Vec<ElementRef<'a>>
 }
 
 fn select_arm<'a>(root: ElementRef<'a>, arm: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
+    if let Some((outer, nested)) = arm.split_once(":has(> ")
+        && let Some((label, tail)) = nested.split_once(")) ")
+        && let Some((label_css, label_text)) = label.split_once(":contains(")
+    {
+        let label_css = selector(label_css)?;
+        let mut matches = Vec::new();
+        for candidate in select(root, outer)? {
+            if candidate
+                .child_elements()
+                .any(|el| label_css.matches(&el) && own_text(el) == label_text)
+            {
+                matches.extend(select(candidate, tail)?);
+            }
+        }
+        return Ok(matches);
+    }
     let Some((head, predicate)) = arm.split_once(":contains(") else {
         return select(root, arm);
     };

@@ -3,11 +3,13 @@ use std::collections::{HashMap, HashSet};
 use ext_common::api::{Filter, FilterChange, MangasPage, SManga, SourceError};
 use url::Url;
 
+use crate::filter_labels::local;
 use crate::parse::{self, GenreRoute};
+use crate::site_browse;
 use crate::sites::Quirk;
 use crate::{Form, Madara};
 
-const SORT: [(&str, &str); 7] = [
+pub(crate) const SORT: [(&str, &str); 7] = [
     ("Relevance", ""),
     ("Latest", "latest"),
     ("A-Z", "alphabet"),
@@ -16,7 +18,7 @@ const SORT: [(&str, &str); 7] = [
     ("Most Views", "views"),
     ("New", "new-manga"),
 ];
-const STATUS: [(&str, &str); 5] = [
+pub(crate) const STATUS: [(&str, &str); 5] = [
     ("Completed", "end"),
     ("Ongoing", "on-going"),
     ("Canceled", "canceled"),
@@ -31,7 +33,7 @@ pub(crate) enum Browse {
     Search,
 }
 
-fn select(name: &str, labels: impl IntoIterator<Item = impl Into<String>>) -> Filter {
+pub(crate) fn select(name: &str, labels: impl IntoIterator<Item = impl Into<String>>) -> Filter {
     Filter::Select {
         name: name.to_owned(),
         values: labels.into_iter().map(Into::into).collect(),
@@ -39,7 +41,7 @@ fn select(name: &str, labels: impl IntoIterator<Item = impl Into<String>>) -> Fi
     }
 }
 
-fn group(name: &str, labels: impl IntoIterator<Item = impl Into<String>>) -> Filter {
+pub(crate) fn group(name: &str, labels: impl IntoIterator<Item = impl Into<String>>) -> Filter {
     Filter::Group {
         name: name.to_owned(),
         filters: labels
@@ -64,42 +66,50 @@ impl Madara {
         if let Some(genres) = self.cached_genres() {
             return Ok(genres);
         }
-        let doc = self.get_doc(self.archive_root()).await?;
-        let genres = parse::filter_genres(&doc, &self.site);
+        let genres = self.load_site_genres().await?;
         if let Ok(mut cache) = self.genres.lock() {
             *cache = Some(genres.clone());
         }
         Ok(genres)
     }
 
-    fn cached_genres(&self) -> Option<Vec<GenreRoute>> {
+    pub(crate) fn cached_genres(&self) -> Option<Vec<GenreRoute>> {
         self.genres.lock().ok().and_then(|genres| genres.clone())
     }
 
     pub(crate) async fn build_filters(&self) -> Vec<Filter> {
         let genres = self.cached_genres();
+        if let Some(mut filters) = site_browse::filters(&self.site, genres.as_deref()) {
+            self.append_filter_hint(genres.is_none(), &mut filters)
+                .await;
+            return filters;
+        }
+        let label = |text| local(&self.site.lang, text);
         let mut filters = if self.html_archive() {
             Vec::new()
         } else {
             let mut filters: Vec<_> = ["Author", "Artist", "Year of Released"]
                 .into_iter()
                 .map(|name| Filter::Text {
-                    name: name.to_owned(),
+                    name: label(name).to_owned(),
                     default: String::new(),
                 })
                 .collect();
-            filters.push(group("Status", STATUS.map(|(label, _)| label)));
+            filters.push(group(label("Status"), STATUS.map(|(name, _)| label(name))));
             filters
         };
-        filters.push(select("Order By", SORT.map(|(label, _)| label)));
+        filters.push(select(label("Order By"), SORT.map(|(name, _)| label(name))));
         if !self.html_archive() {
-            filters.push(select("Adult Content", ["All", "None", "Only"]));
+            filters.push(select(
+                label("Adult Content"),
+                ["All", "None", "Only"].map(label),
+            ));
         }
         if let Some(genres) = genres.filter(|genres| !genres.is_empty()) {
             if self.html_archive() {
                 filters.push(select(
-                    "Genres",
-                    std::iter::once("All".to_owned())
+                    label("Genres"),
+                    std::iter::once(label("All").to_owned())
                         .chain(genres.into_iter().map(|genre| genre.name)),
                 ));
             } else {
@@ -107,21 +117,33 @@ impl Madara {
                     name: String::new(),
                 });
                 filters.push(Filter::Header {
-                    name: "Genres filter may not work for all sources".to_owned(),
+                    name: label("Genres filter may not work for all sources").to_owned(),
                 });
-                filters.push(select("Genre condition", ["OR", "AND"]));
-                filters.push(group("Genres", genres.into_iter().map(|genre| genre.name)));
+                filters.push(select(label("Genre condition"), ["OR", "AND"].map(label)));
+                filters.push(group(
+                    label("Genres"),
+                    genres.into_iter().map(|genre| genre.name),
+                ));
             }
-        } else if self.site.supports_filter_fetching && self.cached_genres().is_none() {
+        } else {
+            self.append_filter_hint(self.cached_genres().is_none(), &mut filters)
+                .await;
+        }
+        filters
+    }
+
+    async fn append_filter_hint(&self, missing: bool, filters: &mut Vec<Filter>) {
+        if self.site.supports_filter_fetching && missing {
             let _ = self.load_genres().await;
-            filters.push(Filter::Separator {
-                name: String::new(),
-            });
+            if !self.site.has(Quirk::RecommendationArchive) {
+                filters.push(Filter::Separator {
+                    name: String::new(),
+                });
+            }
             filters.push(Filter::Header {
                 name: filter_hint(&self.site.lang).to_owned(),
             });
         }
-        filters
     }
 
     pub(crate) async fn browse(
@@ -131,6 +153,9 @@ impl Madara {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if let Some(result) = self.site_browse(page, &mode, query, filters).await {
+            return result;
+        }
         if self.html_archive() {
             return self.html_browse(page, &mode, query, filters).await;
         }
@@ -197,9 +222,19 @@ impl Madara {
             form.add("vars[s]", query);
         }
         let doc = self.post_doc(self.admin_ajax(), form, None).await?;
-        let mangas = parse::archive(&doc, &self.site);
+        let mut mangas = parse::archive(&doc, &self.site);
+        let has_next_page = mangas.len() == self.site.page_size;
+        if self.site.has(Quirk::FilterListingLanguage) && self.site.lang != "all" {
+            mangas.retain(|manga| {
+                let raw = manga
+                    .title
+                    .as_deref()
+                    .is_some_and(|title| title.ends_with(" Raw"));
+                raw == (self.site.lang == "ko")
+            });
+        }
         Ok(MangasPage {
-            has_next_page: mangas.len() == self.site.page_size,
+            has_next_page,
             mangas,
         })
     }
@@ -281,8 +316,8 @@ impl Madara {
             matches!(mode, Browse::Popular) && self.site.quirks.contains(&Quirk::PopularFromHome);
         let order = match mode {
             Browse::Popular if popular_from_home => "",
-            Browse::Popular => "views",
-            Browse::Latest => "latest",
+            Browse::Popular => self.site.popular_order.as_deref().unwrap_or("views"),
+            Browse::Latest => self.site.latest_order.as_deref().unwrap_or("latest"),
             Browse::Search => sort(filters, 0),
         };
         let genre_index = index(filters, 1);
@@ -305,7 +340,13 @@ impl Madara {
         } else {
             crate::url(&self.archive_root())?
         };
-        let mut url = html_page_url(url, page);
+        let mut url = if self.site.archive_page_parameter.is_some()
+            || (direct_search && self.site.has(Quirk::SearchQueryPage))
+        {
+            url
+        } else {
+            html_page_url(url, page)
+        };
         let mut form = Form::new();
         if !direct_search && !order.is_empty() {
             form.add(&self.site.order_query_parameter, order);
@@ -316,14 +357,41 @@ impl Madara {
         if direct_search {
             form.add("post_type", "wp-manga");
         }
+        if page > 1
+            && let Some(param) = self
+                .site
+                .archive_page_parameter
+                .as_deref()
+                .or((direct_search && self.site.has(Quirk::SearchQueryPage)).then_some("page"))
+        {
+            form.add(param, page.to_string());
+        }
         if !form.is_empty() {
             url.set_query(Some(form.as_str()));
         }
         let (mangas, has_next_page, cards) = {
-            let doc = self.get_doc(url.to_string()).await?;
+            let doc = match self.get_doc(url.to_string()).await {
+                Err(SourceError::Http { code: 404 })
+                    if self.site.has(Quirk::ArchivePageThreshold) && !direct_search =>
+                {
+                    return Ok(MangasPage::default());
+                }
+                result => result?,
+            };
+            if self.site.has(Quirk::HomeRedirectMissing)
+                && doc.location.path() == "/"
+                && doc.location.query().is_none()
+            {
+                return Ok(MangasPage::default());
+            }
             let mangas = parse::archive(&doc, &self.site);
-            let next = (!direct_search || !self.site.supports_post_id)
-                && doc.first(&self.site.next_page_selector).is_some();
+            let next =
+                if self.site.has(Quirk::ArchivePageThreshold) && !matches!(mode, Browse::Search) {
+                    mangas.len() >= self.site.page_size
+                } else {
+                    (!direct_search || !self.site.supports_post_id)
+                        && doc.first(&self.site.next_page_selector).is_some()
+                };
             let cards = if direct_search && mangas.is_empty() {
                 parse::search_cards(&doc, &self.site)
             } else {
@@ -413,11 +481,11 @@ impl Madara {
                 return Ok(Some(id));
             }
         }
-        Ok(parse::manga_id(&self.get_doc(url).await?))
+        Ok(parse::manga_id(&self.get_doc(url).await?, &self.site))
     }
 }
 
-fn html_page_url(mut url: Url, page: i32) -> Url {
+pub(crate) fn html_page_url(mut url: Url, page: i32) -> Url {
     if page > 1
         && let Ok(mut path) = url.path_segments_mut()
     {
@@ -461,21 +529,21 @@ fn shortlink(header: &str) -> Option<String> {
     post_id(link.split_once('>')?.0)
 }
 
-fn change(filters: &[FilterChange], position: usize) -> Option<&FilterChange> {
+pub(crate) fn change(filters: &[FilterChange], position: usize) -> Option<&FilterChange> {
     filters
         .iter()
         .rev()
         .find(|change| usize::try_from(change.position) == Ok(position))
 }
 
-fn index(filters: &[FilterChange], position: usize) -> usize {
+pub(crate) fn index(filters: &[FilterChange], position: usize) -> usize {
     change(filters, position)
         .and_then(|change| change.select_state)
         .and_then(|value| usize::try_from(value).ok())
         .unwrap_or(0)
 }
 
-fn selected(filters: &[FilterChange], position: usize, size: usize) -> Vec<usize> {
+pub(crate) fn selected(filters: &[FilterChange], position: usize, size: usize) -> Vec<usize> {
     (0..size)
         .filter(|&i| {
             filters
@@ -532,8 +600,9 @@ fn add_sort(form: &mut Form, sort: &str) {
     form.add("vars[order]", "DESC");
 }
 
-fn filter_hint(lang: &str) -> &'static str {
+pub(crate) fn filter_hint(lang: &str) -> &'static str {
     match lang {
+        "pt-BR" => "Toque em 'Redefinir' para carregar os filtros",
         "ar" => "اضغط على 'إعادة تعيين' لتحميل الفلاتر",
         _ => "Tap 'Reset' to load filters",
     }

@@ -9,7 +9,7 @@ use serde_json::{Map, Value, json};
 
 use crate::html::{Document, own_text, text};
 use crate::sites::{Quirk, Site};
-use crate::{date, error, markdown, protector};
+use crate::{error, markdown, protector};
 
 static WORDPRESS_SIZE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"-\d+x\d+(\.\w+)$").ok());
@@ -44,6 +44,8 @@ pub(crate) fn document(input: &str, location: url::Url, site: &Site) -> Document
         &site.next_page_selector,
         site.archive_title_selector.as_deref().unwrap_or(""),
         site.chapter_name_selector.as_deref().unwrap_or(""),
+        "div.summary__content h2:contains(Highlights) ~ p",
+        ".mgcr-modern-card__fact:has(span:containsOwn(Yay\u{131}n Tarihi)) strong",
     ];
     Document::new(input, location, &selectors)
 }
@@ -81,6 +83,22 @@ fn largest_srcset(value: &str) -> Option<String> {
 }
 
 fn image_url(doc: &Document, el: ElementRef<'_>, site: &Site) -> Option<String> {
+    if site.has(Quirk::IgnorePlaceholderImages)
+        && el
+            .value()
+            .has_class("madarwv-img", scraper::CaseSensitivity::CaseSensitive)
+    {
+        return None;
+    }
+    for (quirk, attr) in [
+        (Quirk::BackgroundImages, "data-bg"),
+        (Quirk::OriginalWpfcImage, "data-wpfc-original-src"),
+        (Quirk::OriginalWpfcImage, "data-default-src"),
+    ] {
+        if site.has(quirk) && el.attr(attr).is_some() {
+            return Some(doc.url(el, attr).map_or_else(String::new, Into::into));
+        }
+    }
     if site.quirks.contains(&Quirk::AbsoluteImageCandidates) {
         for attr in [
             "data-src",
@@ -113,11 +131,21 @@ fn image_url(doc: &Document, el: ElementRef<'_>, site: &Site) -> Option<String> 
         let first = raw
             .split_once(char::is_whitespace)
             .map_or(raw, |(first, _)| first);
-        let absolute = doc.base.join(first).ok()?.to_string();
+        let absolute = absolute_image(doc, first);
         largest_srcset(&format!("{absolute}{}", &raw[first.len()..]))?
+    } else if site.has(Quirk::HighlightSynopsis) {
+        el.attr(attr).unwrap_or_default().to_owned()
     } else {
-        doc.url(el, attr).map_or_else(String::new, Into::into)
+        absolute_image(doc, el.attr(attr).unwrap_or_default().trim())
     };
+    if site.has(Quirk::HttpsImages) {
+        return Some(src.replacen("http://", "https://", 1));
+    }
+    if src.is_empty()
+        && let Some(attr) = &site.reader_image_attribute
+    {
+        return Some(el.attr(attr).unwrap_or_default().to_owned());
+    }
     if site.quirks.contains(&Quirk::TrimImages)
         || site.quirks.contains(&Quirk::AbsoluteImageCandidates)
     {
@@ -127,8 +155,31 @@ fn image_url(doc: &Document, el: ElementRef<'_>, site: &Site) -> Option<String> 
     }
 }
 
+fn absolute_image(doc: &Document, src: &str) -> String {
+    if src.is_empty() {
+        return String::new();
+    }
+    if (src.starts_with("https://") || src.starts_with("http://")) && crate::url(src).is_ok() {
+        return src.to_owned();
+    }
+    doc.base
+        .join(src)
+        .map_or_else(|_| String::new(), Into::into)
+}
+
 fn thumbnail(doc: &Document, el: ElementRef<'_>, site: &Site, from_search: bool) -> Option<String> {
     let url = image_url(doc, el, site)?;
+    if from_search && url.is_empty() && site.has(Quirk::BackgroundImages) {
+        return Some(doc.location.to_string());
+    }
+    if site.has(Quirk::UnproxyThumbnail)
+        && let Ok(parsed) = crate::url(&url)
+        && parsed.host_str().is_some_and(|host| {
+            matches!(host, "i0.wp.com" | "i1.wp.com" | "i2.wp.com" | "i3.wp.com")
+        })
+    {
+        return Some(format!("https://{}", parsed.path().trim_start_matches('/')));
+    }
     if site.quirks.contains(&Quirk::OriginalThumbnailByContext) {
         let suffix = if from_search { "-193x278" } else { "-175x238" };
         return Some(url.replacen(suffix, "", 1));
@@ -153,7 +204,19 @@ pub(crate) fn memo(path: &str, genres: &[GenreRoute], id: Option<&str>) -> Map<S
     memo
 }
 
-pub(crate) fn manga_id(doc: &Document) -> Option<String> {
+pub(crate) fn manga_id(doc: &Document, site: &Site) -> Option<String> {
+    if let Some(css) = &site.manga_id_selector {
+        return doc
+            .first(css)?
+            .attr(site.manga_id_attribute.as_deref().unwrap_or("data-id"))
+            .filter(|id| nonblank(id))
+            .map(str::to_owned);
+    }
+    if site.has(Quirk::EmbeddedPostId)
+        && let Some(id) = crate::site_parse::embedded_post_id(doc)
+    {
+        return Some(id);
+    }
     for (css, attr) in [
         ("[id^=manga-chapters-holder]", "data-id"),
         ("input.rating-post-id", "value"),
@@ -179,45 +242,64 @@ fn archive_entry(
     item: ElementRef<'_>,
     id: Option<&str>,
 ) -> Option<SManga> {
-    let link = doc.inside(item, &site.archive_url_selector)?;
-    let url = doc.url(link, "href")?;
+    let link = doc.inside_link(item, &site.archive_url_selector)?;
+    let path = doc.url(link, "href")?;
     let title = site
         .archive_title_selector
         .as_deref()
         .and_then(|css| doc.inside(item, css))
         .map_or_else(|| text(link), text);
-    let thumb_el = if site.quirks.contains(&Quirk::ArchiveThumbnailWithoutEio) {
+    let title = if site.has(Quirk::ArchiveNoMemo) {
+        link.attr("title")
+            .filter(|s| nonblank(s))
+            .map_or(title, |s| s.trim().to_owned())
+    } else {
+        title
+    };
+    let thumb_el = if site.has(Quirk::RecommendationArchive) {
+        doc.inside(item, "div.thumb > img:not(.platform-icon)")
+    } else if site.quirks.contains(&Quirk::ArchiveThumbnailWithoutEio) {
         doc.inside(item, "img:not([data-eio])")
             .or_else(|| doc.inside(item, "img"))
     } else {
         doc.inside(item, "img")
     };
-    Some(SManga {
-        url: id.unwrap_or(url.path()).to_owned(),
+    let id = if site.has(Quirk::SlugArchiveId) {
+        path.path().trim_end_matches('/').rsplit('/').next()
+    } else {
+        id.filter(|id| !id.is_empty())
+    };
+    let mut manga = SManga {
+        url: id.unwrap_or(path.path()).to_owned(),
         title: Some(title),
-        thumbnail_url: thumb_el.and_then(|el| thumbnail(doc, el, site, true)),
-        memo: memo(url.path(), &[], None),
+        thumbnail_url: thumb_el.and_then(|el| {
+            if site.has(Quirk::CoverFromNoscriptSrcset)
+                && doc.inside(item, "noscript").is_some()
+                && let Some(full) = el.attr("data-srcset").and_then(largest_srcset)
+            {
+                return Some(full);
+            }
+            thumbnail(doc, el, site, true)
+        }),
+        memo: if site.has(Quirk::ArchiveNoMemo) {
+            Map::new()
+        } else {
+            memo(path.path(), &[], None)
+        },
         ..SManga::default()
-    })
+    };
+    crate::site_parse::archive_metadata(&mut manga, doc, item, site);
+    Some(manga)
 }
 
 pub(crate) fn archive(doc: &Document, site: &Site) -> Vec<SManga> {
     doc.all(&site.archive_selector)
         .into_iter()
         .filter_map(|item| {
-            let id = if site.supports_post_id {
+            let id = if site.supports_post_id && !site.has(Quirk::SlugArchiveId) {
                 Some(
-                    item.attr("data-post-id")
-                        .filter(|id| nonblank(id))
-                        .or_else(|| {
-                            if site.quirks.contains(&Quirk::PostIdFromDataId) {
-                                item.attr("data-id").filter(|id| nonblank(id))
-                            } else {
-                                doc.inside(item, "[data-post-id]")
-                                    .and_then(|el| el.attr("data-post-id"))
-                                    .filter(|id| nonblank(id))
-                            }
-                        })?,
+                    archive_id(doc, site, item)
+                        .or_else(|| site.has(Quirk::AllowMissingArchiveId).then_some(""))?,
                 )
             } else {
                 None
@@ -227,6 +309,34 @@ pub(crate) fn archive(doc: &Document, site: &Site) -> Vec<SManga> {
         .collect()
 }
 
+fn archive_id<'a>(doc: &Document, site: &Site, item: ElementRef<'a>) -> Option<&'a str> {
+    let attr = site
+        .archive_id_attribute
+        .as_deref()
+        .unwrap_or("data-post-id");
+    item.attr("data-post-id")
+        .filter(|id| nonblank(id))
+        .or_else(|| item.attr(attr).filter(|id| nonblank(id)))
+        .or_else(|| {
+            if site.has(Quirk::PostIdFromDataId) {
+                item.attr("data-id").filter(|id| nonblank(id))
+            } else {
+                doc.inside(item, &format!("[{attr}]"))
+                    .and_then(|el| el.attr(attr))
+                    .filter(|id| nonblank(id))
+                    .or_else(|| {
+                        if site.has(Quirk::LocalizedArchivePath) {
+                            doc.inside(item, "img[post-id]")
+                                .and_then(|el| el.attr("post-id"))
+                                .filter(|id| nonblank(id))
+                        } else {
+                            None
+                        }
+                    })
+            }
+        })
+}
+
 pub(crate) fn search_cards(doc: &Document, site: &Site) -> Vec<SManga> {
     doc.all(&site.search_card_selector)
         .into_iter()
@@ -234,7 +344,7 @@ pub(crate) fn search_cards(doc: &Document, site: &Site) -> Vec<SManga> {
         .collect()
 }
 
-fn genre_route(doc: &Document, el: ElementRef<'_>) -> Option<GenreRoute> {
+pub(crate) fn genre_route(doc: &Document, el: ElementRef<'_>) -> Option<GenreRoute> {
     let href = doc.url(el, "href")?;
     let path = href.path();
     let slug = path
@@ -372,8 +482,15 @@ const STATUSES: [(i32, &[&str]); 4] = [
     ),
 ];
 
-fn status(value: &str, site: &Site) -> i32 {
+pub(crate) fn status(value: &str, site: &Site) -> i32 {
     let value = value.to_lowercase();
+    if site.has(Quirk::RecommendationArchive) {
+        return match value.as_str() {
+            "completed" | "\u{c644}\u{acb0}" => 2,
+            "ongoing" | "on going" | "updating" | "\u{c5f0}\u{c7ac}\u{c911}" => 1,
+            _ => 0,
+        };
+    }
     if let Some(id) = STATUSES.iter().find_map(|(id, options)| {
         options
             .iter()
@@ -382,14 +499,20 @@ fn status(value: &str, site: &Site) -> i32 {
     }) {
         return id;
     }
+    if site.has(Quirk::HighlightSynopsis) && value.contains("drop") {
+        return 5;
+    }
     if site.quirks.contains(&Quirk::VietnameseOngoingStatus) && value.contains("đang dịch") {
         return 1;
     }
     if site.quirks.contains(&Quirk::PortugueseStatusAliases) {
-        if value.contains("hiato") {
+        if value.contains("completa") {
+            return 2;
+        }
+        if value.contains("hiato") || value.contains("em espera") {
             return 6;
         }
-        if value.contains("dropado") {
+        if value.contains("dropado") || value.contains("cancelada") {
             return 5;
         }
     }
@@ -403,6 +526,9 @@ pub(crate) fn details(
     preserve_url: Option<&str>,
 ) -> Result<SManga, SourceError> {
     let path = doc.location.path();
+    if site.has(Quirk::HomeRedirectMissing) && path == "/" {
+        return Err(SourceError::Http { code: 404 });
+    }
     let legacy = preserve_url.filter(|url| !crate::numeric(url));
     let title = doc
         .first(&site.manga_details_selector_title)
@@ -411,12 +537,17 @@ pub(crate) fn details(
     let alternative = doc
         .first(&site.alt_name_selector)
         .map(own_text)
-        .filter(|alt| alt != &title && !updating(alt));
-    let genres: Vec<_> = doc
-        .all(&site.manga_details_selector_genre)
-        .into_iter()
-        .filter_map(|el| genre_route(doc, el))
-        .collect();
+        .filter(|alt| {
+            let placeholder = updating(alt)
+                || (site.has(Quirk::ExcludeSeriesTypeGenre) && alt.contains("G\u{fc}ncelleme"))
+                || (site.has(Quirk::EmbeddedPostId) && alt.eq_ignore_ascii_case("TBA"));
+            alt != &title && !placeholder
+        });
+    let genres = crate::site_parse::detail_genres(doc, site);
+    let state = doc
+        .all(&site.manga_details_selector_status)
+        .last()
+        .map_or(0, |el| status(&text(*el), site));
     let mut seen = HashSet::new();
     let genre = genres
         .iter()
@@ -434,37 +565,43 @@ pub(crate) fn details(
         .filter(|name| seen.insert(name.to_lowercase()))
         .collect::<Vec<_>>()
         .join(", ");
-    Ok(SManga {
+    let mut manga = SManga {
         url: if site.supports_post_id {
             legacy.unwrap_or(id)
         } else {
             path
         }
         .to_owned(),
-        title: Some(title),
+        title: Some(title.clone()),
         author: names(doc, &site.manga_details_selector_author),
         artist: names(doc, &site.manga_details_selector_artist),
-        description: markdown::description(
-            doc,
-            &site.manga_details_selector_description,
-            alternative.as_deref(),
-        ),
+        description: if site.has(Quirk::SearchQueryPage) {
+            crate::site_parse::seo_description(doc, site, &title, alternative.as_deref())
+        } else {
+            markdown::description(
+                doc,
+                &site.manga_details_selector_description,
+                alternative.as_deref(),
+                &site.lang,
+            )
+        },
         thumbnail_url: doc
             .first(&site.manga_details_selector_thumbnail)
             .and_then(|el| thumbnail(doc, el, site, false)),
-        status: doc
-            .all(&site.manga_details_selector_status)
-            .last()
-            .map_or(0, |el| status(&text(*el), site)),
+        status: state,
         genre: nonblank(&genre).then_some(genre),
         memo: memo(path, &genres, legacy.map(|_| id)),
         initialized: true,
-        update_strategy: if site.quirks.contains(&Quirk::OnlyFetchOnce) {
+        update_strategy: if site.has(Quirk::OnlyFetchOnce)
+            && (!site.has(Quirk::HomeRedirectMissing) || state == 2)
+        {
             UpdateStrategy::OnlyFetchOnce
         } else {
             UpdateStrategy::AlwaysUpdate
         },
-    })
+    };
+    crate::site_parse::detail_metadata(&mut manga, doc, site);
+    Ok(manga)
 }
 
 pub(crate) fn chapters(
@@ -474,7 +611,13 @@ pub(crate) fn chapters(
     now: i64,
     hide_premium: bool,
 ) -> Vec<SChapter> {
-    let selector = if hide_premium {
+    if site.has(Quirk::StandaloneChapterSlugs) {
+        return crate::site_parse::standalone_chapters(doc, site, path, now);
+    }
+    if site.has(Quirk::ChaptersFromSeriesLinks) {
+        return crate::site_parse::comic_link_chapters(doc, path, site);
+    }
+    let selector = if hide_premium && !site.has(Quirk::VipEarlyAccess) {
         "li.wp-manga-chapter:not(.premium-block)"
     } else {
         &site.chapter_list_selector
@@ -483,7 +626,18 @@ pub(crate) fn chapters(
         .all(selector)
         .into_iter()
         .filter_map(|el| {
-            let link = doc.inside(el, &site.chapter_url_selector)?;
+            if hide_premium
+                && site.has(Quirk::VipEarlyAccess)
+                && (el
+                    .value()
+                    .has_class("kvp-row--locked", scraper::CaseSensitivity::CaseSensitive)
+                    || doc
+                        .inside(el, ".vip-access-icon, .chapter-locked, .vip-lock")
+                        .is_some())
+            {
+                return None;
+            }
+            let link = doc.inside_link(el, &site.chapter_url_selector)?;
             let href = link.attr("href")?.trim();
             if href.starts_with('#') || href.starts_with("javascript:") {
                 return None;
@@ -500,37 +654,15 @@ pub(crate) fn chapters(
                 .as_deref()
                 .and_then(|css| doc.inside(el, css))
                 .map_or_else(|| text(link), text);
-            let date_upload = if site.quirks.contains(&Quirk::UnsetChapterDates) {
-                0
-            } else {
-                let date = doc
-                    .inside(el, "img:not(.thumb)")
-                    .and_then(|img| img.attr("alt"))
-                    .filter(|value| nonblank(value))
-                    .or_else(|| {
-                        doc.inside(el, "span a")
-                            .and_then(|a| a.attr("title"))
-                            .filter(|value| nonblank(value))
-                    })
-                    .map(str::to_owned)
-                    .or_else(|| doc.inside(el, &site.chapter_date_selector).map(text));
-                date.map_or(0, |date| {
-                    date::parse(
-                        &date,
-                        &site.chapter_date_format,
-                        &site.chapter_date_locale,
-                        now,
-                    )
-                })
-            };
-            Some(SChapter {
+            let mut chapter = SChapter {
                 url: slug.to_owned(),
                 name,
-                chapter_number: -1.0,
-                date_upload,
+                date_upload: chapter_date(doc, el, site, now),
                 memo: Map::from_iter([("mangaPath".to_owned(), json!(path))]),
                 ..SChapter::default()
-            })
+            };
+            crate::site_parse::chapter_metadata(&mut chapter, el, link, site);
+            Some(chapter)
         })
         .collect();
     if site.quirks.contains(&Quirk::RawChaptersByLanguage) {
@@ -549,15 +681,73 @@ pub(crate) fn chapters(
     list
 }
 
+fn chapter_date(doc: &Document, el: ElementRef<'_>, site: &Site, now: i64) -> i64 {
+    if site.has(Quirk::UnsetChapterDates) {
+        return 0;
+    }
+    if site.has(Quirk::IsoChapterDates) {
+        return doc
+            .inside(el, "time[datetime]")
+            .and_then(|el| el.attr("datetime"))
+            .and_then(|date| chrono::DateTime::parse_from_rfc3339(date).ok())
+            .map_or(0, |date| date.timestamp_millis());
+    }
+    let label = doc
+        .inside(el, "img:not(.thumb)")
+        .and_then(|el| el.attr("alt"))
+        .filter(|date| nonblank(date))
+        .or_else(|| {
+            doc.inside(el, "span a")
+                .and_then(|el| el.attr("title"))
+                .filter(|date| nonblank(date))
+        })
+        .map(str::to_owned)
+        .or_else(|| doc.inside(el, &site.chapter_date_selector).map(text));
+    label.map_or(0, |label| {
+        crate::site_parse::chapter_date(&label, site, now)
+    })
+}
+
 pub(crate) fn pages(doc: &Document, site: &Site) -> Result<Vec<Page>, SourceError> {
+    if site.has(Quirk::NoticeForLoginRequired)
+        && doc
+            .first(".tuhaf-lock, div.mp-lock, .reading-content .mgcr-access-card")
+            .is_some()
+    {
+        return Err(error("Log in via WebView to read this chapter"));
+    }
+    if site.has(Quirk::PackedImageTiles) {
+        return doc
+            .all(&site.page_list_parse_selector)
+            .into_iter()
+            .enumerate()
+            .map(|(index, el)| {
+                if el.value().name() == "script" {
+                    let code = el.text().collect::<String>();
+                    crate::image_tiles::tile_page(&code, index)
+                } else {
+                    Ok(Page {
+                        index: i32::try_from(index).unwrap_or(i32::MAX),
+                        url: String::new(),
+                        image_url: image_url(doc, el, site),
+                    })
+                }
+            })
+            .collect();
+    }
     if let Some(script) = doc.first("#chapter-protector-data") {
+        if site.has(Quirk::UnsupportedReaderCipher) {
+            return Err(error(
+                "Cannot find any provider supporting AES/CBC/PKCS7Padding",
+            ));
+        }
         return Ok(protector::images(script)?
             .into_iter()
             .enumerate()
             .map(|(index, image)| page(index, doc, image))
             .collect());
     }
-    let pages: Vec<_> = doc
+    let mut pages: Vec<_> = doc
         .all(&site.page_list_parse_selector)
         .into_iter()
         .enumerate()
@@ -575,6 +765,7 @@ pub(crate) fn pages(doc: &Document, site: &Site) -> Result<Vec<Page>, SourceErro
     {
         return Err(error("No se admiten vídeos"));
     }
+    crate::site_parse::page_metadata(&mut pages, doc, site);
     Ok(pages)
 }
 
@@ -583,6 +774,96 @@ fn page(index: usize, doc: &Document, image: String) -> Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: doc.location.to_string(),
         image_url: Some(image),
+    }
+}
+
+impl crate::Madara {
+    pub(crate) async fn fetch_reader_image(
+        &self,
+        request: ext_common::Request,
+    ) -> Result<ext_common::Response, SourceError> {
+        let parsed = crate::url(&request.url)?;
+        if self.site.has(Quirk::DriveReader)
+            && let Some(result) = self.fetch_drive_image(request.clone(), &parsed).await
+        {
+            return result;
+        }
+        if self.site.has(Quirk::PreferLargeStaticCover)
+            && parsed
+                .host_str()
+                .is_some_and(|host| host.starts_with("static"))
+            && let Some(name) = parsed.path_segments().and_then(Iterator::last)
+            && let Some(regex) = WORDPRESS_SIZE.as_ref()
+            && regex.is_match(name)
+        {
+            let mut large = parsed.clone();
+            if let Ok(mut path) = large.path_segments_mut() {
+                path.pop().push(&regex.replace(name, "$1"));
+            }
+            let attempt = ext_common::Request {
+                url: large.into(),
+                ..request.clone()
+            };
+            if let Ok(response) = self
+                .send(attempt)
+                .await
+                .and_then(ext_common::Response::success)
+            {
+                return Ok(response);
+            }
+        }
+        let response = self.send(request.clone()).await?;
+        if response.code == 403
+            && self
+                .site
+                .reader_challenge_host
+                .as_deref()
+                .is_some_and(|host| parsed.host_str() == Some(host))
+        {
+            return Err(error("Open chapter in WebView and retry"));
+        }
+        if response.code == 403
+            && self.site.has(Quirk::SmallerProxyImage)
+            && parsed
+                .host_str()
+                .is_some_and(|host| host.ends_with(".wp.com"))
+            && let Some((_, size)) = parsed.query_pairs().find(|(key, _)| key == "w")
+        {
+            let mut small = parsed.clone();
+            let (w, h) = if size == "175" {
+                ("193", "278")
+            } else {
+                ("175", "238")
+            };
+            small.set_query(Some(&format!("w={w}&resize={w},{h}&ssl=1")));
+            return self
+                .send(ext_common::Request {
+                    url: small.into(),
+                    ..request
+                })
+                .await;
+        }
+        if response.code == 404
+            && self.site.has(Quirk::StripWwwrootImagePath)
+            && let Some(path) = parsed.path().strip_prefix("/www/wwwroot/")
+        {
+            let mut corrected = parsed.clone();
+            let base = self.base()?;
+            let host = base
+                .host_str()
+                .ok_or_else(|| error("Missing source domain"))?;
+            corrected
+                .set_host(Some(&format!("cdn2.{host}")))
+                .map_err(|err| error(err.to_string()))?;
+            corrected.set_path(&format!("/{path}"));
+            return self
+                .send(ext_common::Request {
+                    url: corrected.into(),
+                    ..request
+                })
+                .await;
+        }
+        Ok(response)
     }
 }
 

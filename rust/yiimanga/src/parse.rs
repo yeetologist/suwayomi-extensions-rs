@@ -31,6 +31,38 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
+pub fn parse_homepage_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+    let item_sel = parse_selector(".item-move")?;
+    let title_sel = parse_selector(".name a")?;
+    let thumb_sel = parse_selector("img")?;
+    let mangas = doc
+        .select(&item_sel)
+        .map(|item| {
+            let link = item
+                .select(&title_sel)
+                .next()
+                .ok_or_else(|| SourceError::Other("missing manga title link".to_owned()))?;
+            Ok(SManga {
+                url: strip_domain(&abs_url(base, link, "href")),
+                title: Some(jsoup_text(link)),
+                thumbnail_url: item.select(&thumb_sel).next().map(|img| {
+                    let src = img.attr("src").unwrap_or_default().trim();
+                    if Url::parse(src).is_ok() {
+                        src.to_owned()
+                    } else {
+                        abs_url(base, img, "src")
+                    }
+                }),
+                ..SManga::default()
+            })
+        })
+        .collect::<Result<_, _>>()?;
+    Ok(MangasPage {
+        mangas,
+        has_next_page: false,
+    })
+}
+
 fn title_link<'a>(
     item: ElementRef<'a>,
     title_sel: &Selector,
