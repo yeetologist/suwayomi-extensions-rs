@@ -7,7 +7,7 @@
     "headers": [
         [
             "date",
-            "Sat, 05 Dec 2026 18:43:59 GMT"
+            "Sun, 06 Dec 2026 07:29:09 GMT"
         ],
         [
             "content-type",
@@ -39,7 +39,7 @@
         ],
         [
             "set-cookie",
-            "history=%7B%2218%22%3A%22308538%22%7D; expires=Sun, 05-Dec-2027 18:43:59 GMT; Max-Age=31536000; path=/"
+            "history=%7B%2218%22%3A%22308538%22%7D; expires=Mon, 06-Dec-2027 07:29:09 GMT; Max-Age=31536000; path=/"
         ],
         [
             "strict-transport-security",
@@ -47,7 +47,7 @@
         ],
         [
             "report-to",
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Kt5M2s4UJha83cO9sxUlnLNx4uSMiYUFn%2FrSo59ATL%2FdDFlGv7oVua7Iv7IsRt7raalexJ9q4wBFlf8EpNWXBEyNTMCuVcGvT4IKMDxpn4SIDZ25NmwI1lUFvbL0\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TrH3qgqC5PkZbB2wGPAqVtrs5m%2FUT0PLC1H%2FMLMO8a3kN7jQFK02HzFc7JpOsuF2aS24%2FO5mqK5Qgk1y8AkP%2Blb8g6RgrYJPrXwPcpwf4w837N%2BOdFimnScQ313t\"}]}"
         ],
         [
             "cf-cache-status",
@@ -59,11 +59,11 @@
         ],
         [
             "server-timing",
-            "cfEdge;dur=12,cfOrigin;dur=263"
+            "cfEdge;dur=3,cfOrigin;dur=263"
         ],
         [
             "cf-ray",
-            "a65533199bfffd24-SIN"
+            "a65993ef6b51c6f6-SIN"
         ],
         [
             "alt-svc",

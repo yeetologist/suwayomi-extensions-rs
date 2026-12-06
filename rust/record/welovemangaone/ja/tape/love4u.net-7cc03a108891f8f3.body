@@ -738,7 +738,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Login</h4>
 					</div>
 					<div class="modal-body">
-						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=16c82895a88618d74ed0b766e5152120">
 							<div id='signin_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -788,7 +788,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Register</h4>
 					</div>
 					<div class="modal-body">
-						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=16c82895a88618d74ed0b766e5152120">
 							<div id='register_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -844,7 +844,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Forget Password</h4>
 					</div>
 					<div class="modal-body">
-						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=16c82895a88618d74ed0b766e5152120">
 							<div id='forgot_password_output' class='form_output'></div>
 							<label class="checkbox">
 								Enter the email address you have registered for here. We will send you an email so you can retrieve your password.							</label>
@@ -1238,8 +1238,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="5 days ago ">
-													5 days ago 												</time>
+												<time class="timeago" title="6 days ago ">
+													6 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1526,8 +1526,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 days ago ">
-													3 days ago 												</time>
+												<time class="timeago" title="4 days ago ">
+													4 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -6683,11 +6683,11 @@ $(document).ready(function() {
 
 				<ul id="subsidiary-menu" class="subsidiary-menu-items">
 					<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="https://aichattings.com?via=welovemanga"><b>AI Girlfriend</b></a></li>
-					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#cabdafa6a5bcafa7aba4adabf8faf8f88abab8a5bea5a4e4a7af"><b>Contact</b></a></li>
+					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#82f5e7eeedf4e7efe3ece5e3b0b2b0b0c2f2f0edf6edecacefe7"><b>Contact</b></a></li>
 					<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="/privacy-policy/"><b>Privacy Policy & Cookies</b></a></li>
 				</ul>
 			</nav><!-- #subsidiary-nav -->
-			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="255240494a534048444b4244171517176555574a514a4b0b4840">[email&#160;protected]</a></b></span>
+			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="097e6c65667f6c6468676e683b393b3b49797b667d666727646c">[email&#160;protected]</a></b></span>
 		</div>
 	</div>
 	<div class="btn-back-to-top">

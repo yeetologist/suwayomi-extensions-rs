@@ -55,8 +55,8 @@
             "@type": "WebPage",
             "@id": "https://love4u.net/wlmr-isekai-de-tochi-o-katte-noujou-o-tsukurou-raw-chapter-74.html"
         },
-        "datePublished": "2026-12-06T01:43:59+07:00",
-        "dateModified": "2026-12-06T01:43:59+07:00"
+        "datePublished": "2026-12-06T14:29:09+07:00",
+        "dateModified": "2026-12-06T14:29:09+07:00"
     }
     </script>
     
@@ -822,7 +822,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Login</h4>
 					</div>
 					<div class="modal-body">
-						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=16c82895a88618d74ed0b766e5152120">
 							<div id='signin_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -872,7 +872,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Register</h4>
 					</div>
 					<div class="modal-body">
-						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=16c82895a88618d74ed0b766e5152120">
 							<div id='register_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -928,7 +928,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Forget Password</h4>
 					</div>
 					<div class="modal-body">
-						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=16c82895a88618d74ed0b766e5152120">
 							<div id='forgot_password_output' class='form_output'></div>
 							<label class="checkbox">
 								Enter the email address you have registered for here. We will send you an email so you can retrieve your password.							</label>
@@ -2535,11 +2535,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
 				<ul id="subsidiary-menu" class="subsidiary-menu-items">
 					<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="https://aichattings.com?via=welovemanga"><b>AI Girlfriend</b></a></li>
-					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#dcabb9b0b3aab9b1bdb2bbbdeeeceeee9cacaeb3a8b3b2f2b1b9"><b>Contact</b></a></li>
+					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#1c6b7970736a79717d727b7d2e2c2e2e5c6c6e73687372327179"><b>Contact</b></a></li>
 					<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="/privacy-policy/"><b>Privacy Policy & Cookies</b></a></li>
 				</ul>
 			</nav><!-- #subsidiary-nav -->
-			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0e796b6261786b636f60696f3c3e3c3c4e7e7c617a616020636b">[email&#160;protected]</a></b></span>
+			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="89feece5e6ffece4e8e7eee8bbb9bbbbc9f9fbe6fde6e7a7e4ec">[email&#160;protected]</a></b></span>
 		</div>
 	</div>
 	<div class="btn-back-to-top">

@@ -738,7 +738,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Login</h4>
 					</div>
 					<div class="modal-body">
-						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=16c82895a88618d74ed0b766e5152120">
 							<div id='signin_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -788,7 +788,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Register</h4>
 					</div>
 					<div class="modal-body">
-						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=16c82895a88618d74ed0b766e5152120">
 							<div id='register_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -844,7 +844,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Forget Password</h4>
 					</div>
 					<div class="modal-body">
-						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=16c82895a88618d74ed0b766e5152120">
 							<div id='forgot_password_output' class='form_output'></div>
 							<label class="checkbox">
 								Enter the email address you have registered for here. We will send you an email so you can retrieve your password.							</label>
@@ -1334,8 +1334,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 days ago ">
-													3 days ago 												</time>
+												<time class="timeago" title="4 days ago ">
+													4 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1366,8 +1366,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="1 weeks ago ">
-													1 weeks ago 												</time>
+												<time class="timeago" title="2 weeks ago ">
+													2 weeks ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1398,8 +1398,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="1 days ago ">
-													1 days ago 												</time>
+												<time class="timeago" title="2 days ago ">
+													2 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1430,8 +1430,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 days ago ">
-													3 days ago 												</time>
+												<time class="timeago" title="4 days ago ">
+													4 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1462,8 +1462,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="6 days ago ">
-													6 days ago 												</time>
+												<time class="timeago" title="7 days ago ">
+													7 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1558,8 +1558,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 days ago ">
-													3 days ago 												</time>
+												<time class="timeago" title="4 days ago ">
+													4 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1590,8 +1590,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="1 weeks ago ">
-													1 weeks ago 												</time>
+												<time class="timeago" title="2 weeks ago ">
+													2 weeks ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1718,8 +1718,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="5 days ago ">
-													5 days ago 												</time>
+												<time class="timeago" title="6 days ago ">
+													6 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -6683,11 +6683,11 @@ $(document).ready(function() {
 
 				<ul id="subsidiary-menu" class="subsidiary-menu-items">
 					<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="https://aichattings.com?via=welovemanga"><b>AI Girlfriend</b></a></li>
-					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#1166747d7e67747c707f7670232123235161637e657e7f3f7c74"><b>Contact</b></a></li>
+					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#5225373e3d24373f333c3533606260601222203d263d3c7c3f37"><b>Contact</b></a></li>
 					<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="/privacy-policy/"><b>Privacy Policy & Cookies</b></a></li>
 				</ul>
 			</nav><!-- #subsidiary-nav -->
-			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3c4b5950534a59515d525b5d0e0c0e0e7c4c4e53485352125159">[email&#160;protected]</a></b></span>
+			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ef988a8380998a828e81888edddfddddaf9f9d809b8081c1828a">[email&#160;protected]</a></b></span>
 		</div>
 	</div>
 	<div class="btn-back-to-top">

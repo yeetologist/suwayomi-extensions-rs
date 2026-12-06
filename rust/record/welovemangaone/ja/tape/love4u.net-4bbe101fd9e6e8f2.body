@@ -738,7 +738,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Login</h4>
 					</div>
 					<div class="modal-body">
-						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=16c82895a88618d74ed0b766e5152120">
 							<div id='signin_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -788,7 +788,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Register</h4>
 					</div>
 					<div class="modal-body">
-						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=16c82895a88618d74ed0b766e5152120">
 							<div id='register_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -844,7 +844,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Forget Password</h4>
 					</div>
 					<div class="modal-body">
-						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=16c82895a88618d74ed0b766e5152120">
 							<div id='forgot_password_output' class='form_output'></div>
 							<label class="checkbox">
 								Enter the email address you have registered for here. We will send you an email so you can retrieve your password.							</label>
@@ -1366,8 +1366,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 weeks ago ">
-													3 weeks ago 												</time>
+												<time class="timeago" title="4 weeks ago ">
+													4 weeks ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1430,8 +1430,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="1 hours ago ">
-													1 hours ago 												</time>
+												<time class="timeago" title="14 hours ago ">
+													14 hours ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1462,8 +1462,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="4 days ago ">
-													4 days ago 												</time>
+												<time class="timeago" title="5 days ago ">
+													5 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1558,8 +1558,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="1 days ago ">
-													1 days ago 												</time>
+												<time class="timeago" title="2 days ago ">
+													2 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -1718,8 +1718,8 @@ $(document).ready(function() {
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="4 days ago ">
-													4 days ago 												</time>
+												<time class="timeago" title="5 days ago ">
+													5 days ago 												</time>
 											</span>
 										</div>
 									</div>
@@ -6683,11 +6683,11 @@ $(document).ready(function() {
 
 				<ul id="subsidiary-menu" class="subsidiary-menu-items">
 					<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="https://aichattings.com?via=welovemanga"><b>AI Girlfriend</b></a></li>
-					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#3344565f5c45565e525d5452010301017343415c475c5d1d5e56"><b>Contact</b></a></li>
+					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#6710020b0811020a060900065557555527171508130809490a02"><b>Contact</b></a></li>
 					<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="/privacy-policy/"><b>Privacy Policy & Cookies</b></a></li>
 				</ul>
 			</nav><!-- #subsidiary-nav -->
-			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2a5b7bebda4b7bfb3bcb5b3e0e2e0e092a2a0bda6bdbcfcbfb7">[email&#160;protected]</a></b></span>
+			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d5a2b0b9baa3b0b8b4bbb2b4e7e5e7e795a5a7baa1babbfbb8b0">[email&#160;protected]</a></b></span>
 		</div>
 	</div>
 	<div class="btn-back-to-top">

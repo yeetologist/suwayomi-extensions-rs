@@ -738,7 +738,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Login</h4>
 					</div>
 					<div class="modal-body">
-						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=16c82895a88618d74ed0b766e5152120">
 							<div id='signin_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -788,7 +788,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Register</h4>
 					</div>
 					<div class="modal-body">
-						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=16c82895a88618d74ed0b766e5152120">
 							<div id='register_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -844,7 +844,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Forget Password</h4>
 					</div>
 					<div class="modal-body">
-						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=16c82895a88618d74ed0b766e5152120">
 							<div id='forgot_password_output' class='form_output'></div>
 							<label class="checkbox">
 								Enter the email address you have registered for here. We will send you an email so you can retrieve your password.							</label>
@@ -1089,23 +1089,87 @@ $(document).ready(function() {
 						<div class="card-body bg-dark">
 				<div class="row-last-update" id="history">
 																																										<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="7492" data-is-loaded="0">
-										<a href="/manga-7492/muteki-no-subaru-chapter-30.310988.html">
+									<div class="thumb-wrapper" data-id="8750" data-is-loaded="0">
+										<a href="/manga-8750/ane-no-koto-ga-suki-na-hittou-majutsushi-sama-ni-migawari-de-yomeidara-naze-ka-watashi-ga-dekiaisaremashita-munou-reijou-wa-kuni-ichiban-no-kekkai-majutsushi-ni-kaika-suru-chapter-9.1.311079.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20260510/muteki-no-subaru_6a00a776da49b.webp" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260510/muteki-no-subaru_6a00a776da49b.webp')" 
+													 data-bg="https://s4.ihlv1.xyz/images3/20250220/67b6140604fdd_67b6140845dd8.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images3/20250220/67b6140604fdd_67b6140845dd8.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(7492)">
+													 onmouseenter="show(8750)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 30">
-																									<a href="/manga-7492/muteki-no-subaru-chapter-30.310988.html">
-														Last chapter: 30													</a>
+												 title="Chap 9.1">
+																									<a href="/manga-8750/ane-no-koto-ga-suki-na-hittou-majutsushi-sama-ni-migawari-de-yomeidara-naze-ka-watashi-ga-dekiaisaremashita-munou-reijou-wa-kuni-ichiban-no-kekkai-majutsushi-ni-kaika-suru-chapter-9.1.311079.html">
+														Last chapter: 9.1													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="11 minutes ago ">
+													11 minutes ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-8750/" title="Ane No Koto Ga Suki Na Hittou Majutsushi-sama Ni Migawari De Yomeidara, Naze Ka Watashi Ga Dekiaisaremashita!? Munou Reijou Wa Kuni Ichiban No Kekkai Majutsushi Ni Kaika Suru">
+											Ane No Koto Ga Suki Na Hittou Majutsushi-sama Ni Migawari De Yomeidara, Naze Ka Watashi Ga Dekiaisaremashita!? Munou Reijou Wa Kuni Ichiban No Kekkai Majutsushi Ni Kaika Suru										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="3819" data-is-loaded="0">
+										<a href="/manga-3819/omae-ga-kawari-ni-shine-to-iwareta-watashi-imouto-no-migawari-ni-reikoku-na-henkyou-haku-no-moto-e-totsugi-shiawase-o-te-ni-ireru-chapter-29.2.311076.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images3/20231015/image_652b628d5088f.png" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images3/20231015/image_652b628d5088f.png')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(3819)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 29.2">
+																									<a href="/manga-3819/omae-ga-kawari-ni-shine-to-iwareta-watashi-imouto-no-migawari-ni-reikoku-na-henkyou-haku-no-moto-e-totsugi-shiawase-o-te-ni-ireru-chapter-29.2.311076.html">
+														Last chapter: 29.2													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="20 minutes ago ">
+													20 minutes ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-3819/" title="&quot;omae Ga Kawari Ni Shine&quot; To Iwareta Watashi. Imouto No Migawari Ni Reikoku Na Henkyou Haku No Moto E Totsugi, Shiawase O Te Ni Ireru">
+											&quot;omae Ga Kawari Ni Shine&quot; To Iwareta Watashi. Imouto No Migawari Ni Reikoku Na Henkyou Haku No Moto E Totsugi, Shiawase O Te Ni Ireru										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="6998" data-is-loaded="0">
+										<a href="/manga-6998/soup-no-mori-doubutsu-to-kaiwa-suru-olivia-to-moto-yohei-arthur-no-monogatari-chapter-7.2.311054.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260418/soup-no-mori-doubutsu-to-kaiwa-suru-olivia-to-moto-yohei-arthur-no-monogatari_69e3ad6cbf393.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260418/soup-no-mori-doubutsu-to-kaiwa-suru-olivia-to-moto-yohei-arthur-no-monogatari_69e3ad6cbf393.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(6998)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 7.2">
+																									<a href="/manga-6998/soup-no-mori-doubutsu-to-kaiwa-suru-olivia-to-moto-yohei-arthur-no-monogatari-chapter-7.2.311054.html">
+														Last chapter: 7.2													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
@@ -1116,28 +1180,28 @@ $(document).ready(function() {
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-7492/" title="Muteki No Subaru">
-											Muteki No Subaru										</a>
+										<a href="/manga-6998/" title="Soup No Mori: Doubutsu To Kaiwa Suru Olivia To Moto Yohei Arthur No Monogatari">
+											Soup No Mori: Doubutsu To Kaiwa Suru Olivia To Moto Yohei Arthur No Monogatari										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="7632" data-is-loaded="0">
-										<a href="/manga-7632/majime-fumajime-maji-koiji-chapter-15.310987.html">
+									<div class="thumb-wrapper" data-id="6997" data-is-loaded="0">
+										<a href="/manga-6997/kochira-isekai-support-center-no-suzuki-ga-uketamawarimasu-chapter-6.2.311053.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20260525/majime-fumajime-maji-koiji_6a13c46da75e7.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260525/majime-fumajime-maji-koiji_6a13c46da75e7.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260418/kochira-isekai-support-center-no-suzuki-ga-uketamawarimasu_69e3aea0db231.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260418/kochira-isekai-support-center-no-suzuki-ga-uketamawarimasu_69e3aea0db231.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(7632)">
+													 onmouseenter="show(6997)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 15">
-																									<a href="/manga-7632/majime-fumajime-maji-koiji-chapter-15.310987.html">
-														Last chapter: 15													</a>
+												 title="Chap 6.2">
+																									<a href="/manga-6997/kochira-isekai-support-center-no-suzuki-ga-uketamawarimasu-chapter-6.2.311053.html">
+														Last chapter: 6.2													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
@@ -1148,28 +1212,28 @@ $(document).ready(function() {
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-7632/" title="Majime Fumajime Maji Koiji">
-											Majime Fumajime Maji Koiji										</a>
+										<a href="/manga-6997/" title="Kochira, Isekai Support Center No Suzuki Ga Uketamawarimasu">
+											Kochira, Isekai Support Center No Suzuki Ga Uketamawarimasu										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="261" data-is-loaded="0">
-										<a href="/manga-261/shijou-saikyou-ouku-san-no-tanoshii-tanetsuke-harem-uzukuri-manga-raw-chapter-149.310986.html">
+									<div class="thumb-wrapper" data-id="6721" data-is-loaded="0">
+										<a href="/manga-6721/sasoriza-no-shinzou-chapter-8.2.311055.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images/20200808/5f2ecdcb906d8_5f2ecdcd1e8fc.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images/20200808/5f2ecdcb906d8_5f2ecdcd1e8fc.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260220/image_699828dda6fae.png" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260220/image_699828dda6fae.png')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(261)">
+													 onmouseenter="show(6721)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 149">
-																									<a href="/manga-261/shijou-saikyou-ouku-san-no-tanoshii-tanetsuke-harem-uzukuri-manga-raw-chapter-149.310986.html">
-														Last chapter: 149													</a>
+												 title="Chap 8.2">
+																									<a href="/manga-6721/sasoriza-no-shinzou-chapter-8.2.311055.html">
+														Last chapter: 8.2													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
@@ -1180,28 +1244,28 @@ $(document).ready(function() {
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-261/" title="Shijou Saikyou Ouku-san No Tanoshii Tanetsuke Harem Uzukuri (manga) - Raw">
-											Shijou Saikyou Ouku-san No Tanoshii Tanetsuke Harem Uzukuri (manga) - Raw										</a>
+										<a href="/manga-6721/" title="Sasoriza No Shinzou">
+											Sasoriza No Shinzou										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="8749" data-is-loaded="0">
-										<a href="/manga-8749/robonii-ohitori-ol-no-robo-ecchi-chapter-7.310984.html">
+									<div class="thumb-wrapper" data-id="7810" data-is-loaded="0">
+										<a href="/manga-7810/maruburu-no-akame-karasu-to-horobi-no-houshokushi-reitetsu-shounin-ni-hirowareta-tensai-houshokushi-wa-sekai-wo-miryou-suru-chapter-6.1.311051.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20261108/6aefc9159727d_6aefc916aa061.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20261108/6aefc9159727d_6aefc916aa061.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260622/maruburu-no-akame-karasu-to-horobi-no-houshokushi_6a3885a08836e.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260622/maruburu-no-akame-karasu-to-horobi-no-houshokushi_6a3885a08836e.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(8749)">
+													 onmouseenter="show(7810)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 7">
-																									<a href="/manga-8749/robonii-ohitori-ol-no-robo-ecchi-chapter-7.310984.html">
-														Last chapter: 7													</a>
+												 title="Chap 6.1">
+																									<a href="/manga-7810/maruburu-no-akame-karasu-to-horobi-no-houshokushi-reitetsu-shounin-ni-hirowareta-tensai-houshokushi-wa-sekai-wo-miryou-suru-chapter-6.1.311051.html">
+														Last chapter: 6.1													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
@@ -1212,19 +1276,19 @@ $(document).ready(function() {
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-8749/" title="Robonii ~ohitori Ol No Robo Ecchi~">
-											Robonii ~ohitori Ol No Robo Ecchi~										</a>
+										<a href="/manga-7810/" title="Maruburu No Akame-karasu To Horobi No Houshokushi: Reitetsu Shounin Ni Hirowareta Tensai Houshokushi Wa, Sekai Wo Miryou Suru">
+											Maruburu No Akame-karasu To Horobi No Houshokushi: Reitetsu Shounin Ni Hirowareta Tensai Houshokushi Wa, Sekai Wo Miryou Suru										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="7930" data-is-loaded="0">
-										<a href="/manga-7930/shinjuku-kaishoroku-tencho-miichan-to-yamada-san-gaiden-chapter-18.310977.html">
+									<div class="thumb-wrapper" data-id="6481" data-is-loaded="0">
+										<a href="/manga-6481/killertwinkle-anti-wa-stage-ni-agaremasen-chapter-18.311052.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20260712/6a52a32c70b38_6a52a32cad187.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260712/6a52a32c70b38_6a52a32cad187.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images3/20251223/image_694ab61d22d9b.png" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images3/20251223/image_694ab61d22d9b.png')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(7930)">
+													 onmouseenter="show(6481)">
 												</div>
 											</div>
 										</a>
@@ -1232,40 +1296,328 @@ $(document).ready(function() {
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
 												 title="Chap 18">
-																									<a href="/manga-7930/shinjuku-kaishoroku-tencho-miichan-to-yamada-san-gaiden-chapter-18.310977.html">
+																									<a href="/manga-6481/killertwinkle-anti-wa-stage-ni-agaremasen-chapter-18.311052.html">
 														Last chapter: 18													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
 											</span>
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-7930/" title="Shinjuku Kaishoroku Tencho: Miichan To Yamada-san Gaiden">
-											Shinjuku Kaishoroku Tencho: Miichan To Yamada-san Gaiden										</a>
+										<a href="/manga-6481/" title="Killer♥twinkle: Anti Wa Stage Ni Agaremasen♥">
+											Killer♥twinkle: Anti Wa Stage Ni Agaremasen♥										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="7273" data-is-loaded="0">
-										<a href="/manga-7273/ryuu-okuri-no-isagi-chapter-64.310976.html">
+									<div class="thumb-wrapper" data-id="6939" data-is-loaded="0">
+										<a href="/manga-6939/dungeon-de-tatakaitsuzukete-20-nen-no-doutei-yuusha-chijou-ni-modottara-danjobi-1-1000-no-sekai-datta-chapter-8.4.311050.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20230902/64f357ffb2f6f_64f35800c4708.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20230902/64f357ffb2f6f_64f35800c4708.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260329/dungeon-de-tatakaitsuzukete-20-nen-no-doutei-yuusha-chijou-ni-modottara-danjobi-1-1000-no-sekai-datta_69c8b1daf3185.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260329/dungeon-de-tatakaitsuzukete-20-nen-no-doutei-yuusha-chijou-ni-modottara-danjobi-1-1000-no-sekai-datta_69c8b1daf3185.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(7273)">
+													 onmouseenter="show(6939)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 64">
-																									<a href="/manga-7273/ryuu-okuri-no-isagi-chapter-64.310976.html">
-														Last chapter: 64													</a>
+												 title="Chap 8.4">
+																									<a href="/manga-6939/dungeon-de-tatakaitsuzukete-20-nen-no-doutei-yuusha-chijou-ni-modottara-danjobi-1-1000-no-sekai-datta-chapter-8.4.311050.html">
+														Last chapter: 8.4													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-6939/" title="Dungeon De Tatakaitsuzukete 20-nen No Doutei Yuusha, Chijou Ni Modottara Danjobi 1:1000 No Sekai Datta">
+											Dungeon De Tatakaitsuzukete 20-nen No Doutei Yuusha, Chijou Ni Modottara Danjobi 1:1000 No Sekai Datta										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="6426" data-is-loaded="0">
+										<a href="/manga-6426/hariko-no-hanayome-shishuu-wo-shiteitara-oujisama-ga-hanashite-kurenaku-narimashita-chapter-12.2.311046.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images3/20251209/hariko-no-hanayome_6937da9c91280.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images3/20251209/hariko-no-hanayome_6937da9c91280.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(6426)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 12.2">
+																									<a href="/manga-6426/hariko-no-hanayome-shishuu-wo-shiteitara-oujisama-ga-hanashite-kurenaku-narimashita-chapter-12.2.311046.html">
+														Last chapter: 12.2													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-6426/" title="Hariko No Hanayome ~shishuu Wo Shiteitara, Oujisama Ga Hanashite Kurenaku Narimashita~">
+											Hariko No Hanayome ~shishuu Wo Shiteitara, Oujisama Ga Hanashite Kurenaku Narimashita~										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="5963" data-is-loaded="0">
+										<a href="/manga-5963/kono-dame-dorudomome-chika-aidoru-o-budokan-ni-tatasenaito-gyaru-shachou-ni-boku-no-naizou-urerarechau-chapter-9.2.311045.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images3/20250820/03_68a5ebb4c0531.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images3/20250820/03_68a5ebb4c0531.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(5963)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 9.2">
+																									<a href="/manga-5963/kono-dame-dorudomome-chika-aidoru-o-budokan-ni-tatasenaito-gyaru-shachou-ni-boku-no-naizou-urerarechau-chapter-9.2.311045.html">
+														Last chapter: 9.2													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-5963/" title="Kono Dame Dorudomome! Chika Aidoru O Budokan Ni Tatasenaito, Gyaru Shachou Ni Boku No Naizou Urerarechau!?">
+											Kono Dame Dorudomome! Chika Aidoru O Budokan Ni Tatasenaito, Gyaru Shachou Ni Boku No Naizou Urerarechau!?										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="3393" data-is-loaded="0">
+										<a href="/manga-3393/rou-no-naka-de-mezameta-akuyaku-reijou-wa-shinitakunai-shokei-wo-kaihi-shitara-matteita-no-wa-dekiai-deshita-raw-chapter-36.3.311047.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images2/20230503/645288d108b35_645288d1e1dba.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images2/20230503/645288d108b35_645288d1e1dba.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(3393)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 36.3">
+																									<a href="/manga-3393/rou-no-naka-de-mezameta-akuyaku-reijou-wa-shinitakunai-shokei-wo-kaihi-shitara-matteita-no-wa-dekiai-deshita-raw-chapter-36.3.311047.html">
+														Last chapter: 36.3													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-3393/" title="Rou No Naka De Mezameta Akuyaku Reijou Wa Shinitakunai - Shokei Wo Kaihi Shitara, Matteita No Wa Dekiai Deshita - Raw">
+											Rou No Naka De Mezameta Akuyaku Reijou Wa Shinitakunai - Shokei Wo Kaihi Shitara, Matteita No Wa Dekiai Deshita - Raw										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="14" data-is-loaded="0">
+										<a href="/manga-14/hazure-potion-ga-shouyu-datta-no-de-ryouri-suru-koto-ni-shimashita-raw-chapter-75.1.311048.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images/20200901/5f4debfdefa3d_5f4dec010c07f.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images/20200901/5f4debfdefa3d_5f4dec010c07f.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(14)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 75.1">
+																									<a href="/manga-14/hazure-potion-ga-shouyu-datta-no-de-ryouri-suru-koto-ni-shimashita-raw-chapter-75.1.311048.html">
+														Last chapter: 75.1													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-14/" title="Hazure Potion Ga Shouyu Datta No De Ryouri Suru Koto Ni Shimashita (manga)">
+											Hazure Potion Ga Shouyu Datta No De Ryouri Suru Koto Ni Shimashita (manga)										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="5051" data-is-loaded="0">
+										<a href="/manga-5051/dare-ni-mo-aisare-na-katta-miniku-kegare-reijou-ga-shiawase-ni-naru-made-chapter-26.1.311044.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images3/20241118/image_673ab43fe6fbe.png" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images3/20241118/image_673ab43fe6fbe.png')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(5051)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 26.1">
+																									<a href="/manga-5051/dare-ni-mo-aisare-na-katta-miniku-kegare-reijou-ga-shiawase-ni-naru-made-chapter-26.1.311044.html">
+														Last chapter: 26.1													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-5051/" title="Dare Ni Mo Aisare Na Katta Miniku Kegare Reijou Ga Shiawase Ni Naru Made">
+											Dare Ni Mo Aisare Na Katta Miniku Kegare Reijou Ga Shiawase Ni Naru Made										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="1305" data-is-loaded="0">
+										<a href="/manga-1305/the-frontier-life-of-the-low-class-ossan-healer-and-the-lovery-girl-manga-raw-chapter-87.3.311042.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images/20200428/5ea7a6ff16868_5ea7a70188a94.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images/20200428/5ea7a6ff16868_5ea7a70188a94.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(1305)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 87.3">
+																									<a href="/manga-1305/the-frontier-life-of-the-low-class-ossan-healer-and-the-lovery-girl-manga-raw-chapter-87.3.311042.html">
+														Last chapter: 87.3													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-1305/" title="The Frontier Life Of The Low-class Ossan Healer And The Lovery Girl (manga) - Raw">
+											The Frontier Life Of The Low-class Ossan Healer And The Lovery Girl (manga) - Raw										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="1178" data-is-loaded="0">
+										<a href="/manga-1178/yuusha-densetsu-no-uragawa-de-ore-wa-eiyuu-densetsu-o-tsukurimasu-oudou-goroshi-no-eiyuutan-manga-raw-chapter-65.1.311041.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images/20200901/5f4dec8e123d6_5f4dec902fbfe.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images/20200901/5f4dec8e123d6_5f4dec902fbfe.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(1178)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 65.1">
+																									<a href="/manga-1178/yuusha-densetsu-no-uragawa-de-ore-wa-eiyuu-densetsu-o-tsukurimasu-oudou-goroshi-no-eiyuutan-manga-raw-chapter-65.1.311041.html">
+														Last chapter: 65.1													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-1178/" title="Yuusha Densetsu No Uragawa De Ore Wa Eiyuu Densetsu O Tsukurimasu: Oudou Goroshi No Eiyuutan (manga) - Raw">
+											Yuusha Densetsu No Uragawa De Ore Wa Eiyuu Densetsu O Tsukurimasu: Oudou Goroshi No Eiyuutan (manga) - Raw										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="413" data-is-loaded="0">
+										<a href="/manga-413/hakui-no-eiyuu-manga-chapter-60.1.311043.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images/20201031/5f9d192425dcf_5f9d1926a50de.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images/20201031/5f9d192425dcf_5f9d1926a50de.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(413)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 60.1">
+																									<a href="/manga-413/hakui-no-eiyuu-manga-chapter-60.1.311043.html">
+														Last chapter: 60.1													</a>
+																							</div>
+										</div>
+										<div class="manga-badge">
+											<span class="badge badge-info">
+												<time class="timeago" title="2 hours ago ">
+													2 hours ago 												</time>
+											</span>
+										</div>
+									</div>
+									<div class="thumb_attr series-title">
+										<a href="/manga-413/" title="Hakui No Eiyuu (manga)">
+											Hakui No Eiyuu (manga)										</a>
+									</div>			
+								</div>
+																															<div class="thumb-item-flow col-6 col-md-3">
+									<div class="thumb-wrapper" data-id="680" data-is-loaded="0">
+										<a href="/manga-680/katte-kita-motoyuusha-manga-raw-chapter-47.3.311039.html">
+											<div class="a6-ratio">
+												<div class="content img-in-ratio lazyloaded" 
+													 data-bg="https://s4.ihlv1.xyz/images2/20211011/61645daf0ebcb_61645db0085cc.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images2/20211011/61645daf0ebcb_61645db0085cc.jpg')" 
+													 onmouseleave="out_show()" 
+													 onmouseenter="show(680)">
+												</div>
+											</div>
+										</a>
+										<div class="thumb-detail">
+											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
+												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
+												 title="Chap 47.3">
+																									<a href="/manga-680/katte-kita-motoyuusha-manga-raw-chapter-47.3.311039.html">
+														Last chapter: 47.3													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
@@ -1276,28 +1628,28 @@ $(document).ready(function() {
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-7273/" title="Ryuu Okuri No Isagi">
-											Ryuu Okuri No Isagi										</a>
+										<a href="/manga-680/" title="Katte Kita Motoyuusha (manga) - Raw">
+											Katte Kita Motoyuusha (manga) - Raw										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="6551" data-is-loaded="0">
-										<a href="/manga-6551/kimi-to-sakura-no-hanataba-wo-chapter-13.310973.html">
+									<div class="thumb-wrapper" data-id="4" data-is-loaded="0">
+										<a href="/manga-4/mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai-manga-raw-chapter-62.1.311040.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20260106/image_695cab9145978.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260106/image_695cab9145978.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images/20200807/5f2cc4cb3e599_5f2cc4ccd2093.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images/20200807/5f2cc4cb3e599_5f2cc4ccd2093.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(6551)">
+													 onmouseenter="show(4)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 13">
-																									<a href="/manga-6551/kimi-to-sakura-no-hanataba-wo-chapter-13.310973.html">
-														Last chapter: 13													</a>
+												 title="Chap 62.1">
+																									<a href="/manga-4/mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai-manga-raw-chapter-62.1.311040.html">
+														Last chapter: 62.1													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
@@ -1308,424 +1660,72 @@ $(document).ready(function() {
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-6551/" title="Kimi To Sakura No Hanataba Wo">
-											Kimi To Sakura No Hanataba Wo										</a>
+										<a href="/manga-4/" title="Mezametara Saikyou Soubi To Uchuusen-mochi Datta No De, Ikkodate Mezashite Youhei Toshite Jiyuu Ni Ikitai (manga) - Raw">
+											Mezametara Saikyou Soubi To Uchuusen-mochi Datta No De, Ikkodate Mezashite Youhei Toshite Jiyuu Ni Ikitai (manga) - Raw										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="5422" data-is-loaded="0">
-										<a href="/manga-5422/hadowaka-nakata-chapter-79.310971.html">
+									<div class="thumb-wrapper" data-id="8346" data-is-loaded="0">
+										<a href="/manga-8346/kuro-neko-no-akuyaku-reijou-saitei-magical-desuga-saikyou-no-kenjutsu-de-shokoku-manyuu-shichaimasu-chapter-8.311037.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20250322/image_67ded3a253546.png" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20250322/image_67ded3a253546.png')" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260921/kuro-neko-no-akuyaku-reijou_6ab0bc69e4dab.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260921/kuro-neko-no-akuyaku-reijou_6ab0bc69e4dab.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(5422)">
+													 onmouseenter="show(8346)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 79">
-																									<a href="/manga-5422/hadowaka-nakata-chapter-79.310971.html">
-														Last chapter: 79													</a>
+												 title="Chap 8">
+																									<a href="/manga-8346/kuro-neko-no-akuyaku-reijou-saitei-magical-desuga-saikyou-no-kenjutsu-de-shokoku-manyuu-shichaimasu-chapter-8.311037.html">
+														Last chapter: 8													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
+												<time class="timeago" title="4 hours ago ">
+													4 hours ago 												</time>
 											</span>
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-5422/" title="Hadowaka Nakata">
-											Hadowaka Nakata										</a>
+										<a href="/manga-8346/" title="Kuro Neko No Akuyaku Reijou: Saitei Magical Desuga, Saikyou No Kenjutsu De Shokoku Manyuu Shichaimasu">
+											Kuro Neko No Akuyaku Reijou: Saitei Magical Desuga, Saikyou No Kenjutsu De Shokoku Manyuu Shichaimasu										</a>
 									</div>			
 								</div>
 																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="4904" data-is-loaded="0">
-										<a href="/manga-4904/tsuihou-sareta-tensei-ouji-jidou-seisaku-auto-craft-sukiru-de-ryouchi-wo-de-bakusoku-saikyou-no-mura-wo-tsukutte-shimau-saikyou-craft-sukiru-de-hajimeru-rakuraku-ryouchi-kaitaku-suro-raifu-chapter-85.310972.html">
+									<div class="thumb-wrapper" data-id="8042" data-is-loaded="0">
+										<a href="/manga-8042/youjo-na-majo-to-mori-no-kuma-san-isekai-de-pooshon-tsukutte-nonbiri-slow-life-ga-shitai-no-jaga-chapter-4.2.311038.html">
 											<div class="a6-ratio">
 												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20240928/02_66f820a2ec636.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20240928/02_66f820a2ec636.jpg')" 
+													 data-bg="https://s4.ihlv1.xyz/images4/20260802/youjo-na-majo-to-mori-no-kuma-san_6a6f4343a6d41.jpg" 
+													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260802/youjo-na-majo-to-mori-no-kuma-san_6a6f4343a6d41.jpg')" 
 													 onmouseleave="out_show()" 
-													 onmouseenter="show(4904)">
+													 onmouseenter="show(8042)">
 												</div>
 											</div>
 										</a>
 										<div class="thumb-detail">
 											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
 												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 85">
-																									<a href="/manga-4904/tsuihou-sareta-tensei-ouji-jidou-seisaku-auto-craft-sukiru-de-ryouchi-wo-de-bakusoku-saikyou-no-mura-wo-tsukutte-shimau-saikyou-craft-sukiru-de-hajimeru-rakuraku-ryouchi-kaitaku-suro-raifu-chapter-85.310972.html">
-														Last chapter: 85													</a>
+												 title="Chap 4.2">
+																									<a href="/manga-8042/youjo-na-majo-to-mori-no-kuma-san-isekai-de-pooshon-tsukutte-nonbiri-slow-life-ga-shitai-no-jaga-chapter-4.2.311038.html">
+														Last chapter: 4.2													</a>
 																							</div>
 										</div>
 										<div class="manga-badge">
 											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
+												<time class="timeago" title="4 hours ago ">
+													4 hours ago 												</time>
 											</span>
 										</div>
 									</div>
 									<div class="thumb_attr series-title">
-										<a href="/manga-4904/" title="Tsuihou Sareta Tensei Ouji, Jidou Seisaku “auto Craft” Sukiru De Ryouchi Wo De Bakusoku Saikyou No Mura Wo Tsukutte Shimau 〜 Saikyou Craft Sukiru De Hajimeru, Rakuraku Ryouchi Kaitaku Suro Raifu">
-											Tsuihou Sareta Tensei Ouji, Jidou Seisaku “auto Craft” Sukiru De Ryouchi Wo De Bakusoku Saikyou No Mura Wo Tsukutte Shimau 〜 Saikyou Craft Sukiru De Hajimeru, Rakuraku Ryouchi Kaitaku Suro Raifu										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="4105" data-is-loaded="0">
-										<a href="/manga-4105/majo-to-youhei-chapter-80.2.310974.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20240127/image_65b525bfa862d.png" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20240127/image_65b525bfa862d.png')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(4105)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 80.2">
-																									<a href="/manga-4105/majo-to-youhei-chapter-80.2.310974.html">
-														Last chapter: 80.2													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-4105/" title="Majo To Youhei">
-											Majo To Youhei										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="3647" data-is-loaded="0">
-										<a href="/manga-3647/henkyou-no-yakushi-miyako-de-s-rank-boukensha-to-naru-chapter-128.310975.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20230812/03_64d7a412a629b.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20230812/03_64d7a412a629b.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(3647)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 128">
-																									<a href="/manga-3647/henkyou-no-yakushi-miyako-de-s-rank-boukensha-to-naru-chapter-128.310975.html">
-														Last chapter: 128													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-3647/" title="Henkyou No Yakushi, Miyako De S Rank Boukensha To Naru">
-											Henkyou No Yakushi, Miyako De S Rank Boukensha To Naru										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="8710" data-is-loaded="0">
-										<a href="/manga-8710/omae-ga-sodateta-maou-daro-chapter-3.310970.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20261128/omae-ga-sodateta-maou-daro_6b0af6b0aaeef.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20261128/omae-ga-sodateta-maou-daro_6b0af6b0aaeef.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(8710)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 3">
-																									<a href="/manga-8710/omae-ga-sodateta-maou-daro-chapter-3.310970.html">
-														Last chapter: 3													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-8710/" title="Omae Ga Sodateta Maou Daro!?">
-											Omae Ga Sodateta Maou Daro!?										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="6864" data-is-loaded="0">
-										<a href="/manga-6864/magan-ga-kikanai-ore-wa-otogibanashi-no-yondai-maou-ni-dekiai-sareteiru--chapter-19.310968.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20260322/image_69bf575aedda1.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20260322/image_69bf575aedda1.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(6864)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 19">
-																									<a href="/manga-6864/magan-ga-kikanai-ore-wa-otogibanashi-no-yondai-maou-ni-dekiai-sareteiru--chapter-19.310968.html">
-														Last chapter: 19													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-6864/" title="Magan Ga Kikanai Ore Wa, Otogibanashi No Yondai Maou Ni Dekiai Sareteiru.">
-											Magan Ga Kikanai Ore Wa, Otogibanashi No Yondai Maou Ni Dekiai Sareteiru.										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="6477" data-is-loaded="0">
-										<a href="/manga-6477/shoujou-hime-chapter-47.310965.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20251223/018_694aa9b3056b6.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20251223/018_694aa9b3056b6.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(6477)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 47">
-																									<a href="/manga-6477/shoujou-hime-chapter-47.310965.html">
-														Last chapter: 47													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-6477/" title="Shoujou-hime">
-											Shoujou-hime										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="5613" data-is-loaded="0">
-										<a href="/manga-5613/minna-no-kiss-club-chapter-38.2.310966.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20250521/image_682d4edaf036e.png" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20250521/image_682d4edaf036e.png')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(5613)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 38.2">
-																									<a href="/manga-5613/minna-no-kiss-club-chapter-38.2.310966.html">
-														Last chapter: 38.2													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-5613/" title="Minna No Kiss Club">
-											Minna No Kiss Club										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="1447" data-is-loaded="0">
-										<a href="/manga-1447/nido-tensei-shita-shounen-wa-s-rank-boukensha-toshite-heion-ni-sugosu-zense-ga-kenja-de-eiyuu-datta-boku-wa-raise-dewa-jimini-ikiru-chapter-57.2.310969.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images2/20211026/61777423cc509_617774250b352.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images2/20211026/61777423cc509_617774250b352.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(1447)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 57.2">
-																									<a href="/manga-1447/nido-tensei-shita-shounen-wa-s-rank-boukensha-toshite-heion-ni-sugosu-zense-ga-kenja-de-eiyuu-datta-boku-wa-raise-dewa-jimini-ikiru-chapter-57.2.310969.html">
-														Last chapter: 57.2													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-1447/" title="Nido Tensei Shita Shounen Wa S Rank Boukensha Toshite Heion Ni Sugosu - Zense Ga Kenja De Eiyuu Datta Boku Wa Raise Dewa Jimini Ikiru">
-											Nido Tensei Shita Shounen Wa S Rank Boukensha Toshite Heion Ni Sugosu - Zense Ga Kenja De Eiyuu Datta Boku Wa Raise Dewa Jimini Ikiru										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="8557" data-is-loaded="0">
-										<a href="/manga-8557/kyokuhoku-tengoku-escape-from-the-far-north-chapter-4.310964.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images4/20261025/kyokuhoku-tengoku-escape-from-the-far-north_6ade104ce5241.webp" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images4/20261025/kyokuhoku-tengoku-escape-from-the-far-north_6ade104ce5241.webp')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(8557)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 4">
-																									<a href="/manga-8557/kyokuhoku-tengoku-escape-from-the-far-north-chapter-4.310964.html">
-														Last chapter: 4													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-8557/" title="Kyokuhoku Tengoku: Escape From The Far North">
-											Kyokuhoku Tengoku: Escape From The Far North										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="6259" data-is-loaded="0">
-										<a href="/manga-6259/shinda-ishii-no-taigun-chapter-26.310960.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20251101/01_6905cdb915df2.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20251101/01_6905cdb915df2.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(6259)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 26">
-																									<a href="/manga-6259/shinda-ishii-no-taigun-chapter-26.310960.html">
-														Last chapter: 26													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-6259/" title="Shinda Ishii No Taigun">
-											Shinda Ishii No Taigun										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="6154" data-is-loaded="0">
-										<a href="/manga-6154/kenshi-wa-jidaiokure-to-sasen-sareta-jinrui-saikyou-no-ossan-majutsu-gakuin-de-kyoushi-ni-natte-musou-suru-chapter-15.1.310961.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20251007/04_68e538c923d4b.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20251007/04_68e538c923d4b.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(6154)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 15.1">
-																									<a href="/manga-6154/kenshi-wa-jidaiokure-to-sasen-sareta-jinrui-saikyou-no-ossan-majutsu-gakuin-de-kyoushi-ni-natte-musou-suru-chapter-15.1.310961.html">
-														Last chapter: 15.1													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-6154/" title="&quot;kenshi Wa Jidaiokure&quot; To Sasen Sareta Jinrui Saikyou No Ossan, Majutsu Gakuin De Kyoushi Ni Natte Musou Suru">
-											&quot;kenshi Wa Jidaiokure&quot; To Sasen Sareta Jinrui Saikyou No Ossan, Majutsu Gakuin De Kyoushi Ni Natte Musou Suru										</a>
-									</div>			
-								</div>
-																															<div class="thumb-item-flow col-6 col-md-3">
-									<div class="thumb-wrapper" data-id="6139" data-is-loaded="0">
-										<a href="/manga-6139/maou-to-hajimeru-rpg-chapter-13.1.310959.html">
-											<div class="a6-ratio">
-												<div class="content img-in-ratio lazyloaded" 
-													 data-bg="https://s4.ihlv1.xyz/images3/20251003/03_68df630244cf4.jpg" 
-													 style="background-image: url('https://s4.ihlv1.xyz/images3/20251003/03_68df630244cf4.jpg')" 
-													 onmouseleave="out_show()" 
-													 onmouseenter="show(6139)">
-												</div>
-											</div>
-										</a>
-										<div class="thumb-detail">
-											<div class="thumb_attr chapter-title text-truncate btn btn-xs btn-warning" 
-												 style="background-color: #DF691D; border-color: #5c2040; width: 100%; font-size: 14px" 
-												 title="Chap 13.1">
-																									<a href="/manga-6139/maou-to-hajimeru-rpg-chapter-13.1.310959.html">
-														Last chapter: 13.1													</a>
-																							</div>
-										</div>
-										<div class="manga-badge">
-											<span class="badge badge-info">
-												<time class="timeago" title="3 hours ago ">
-													3 hours ago 												</time>
-											</span>
-										</div>
-									</div>
-									<div class="thumb_attr series-title">
-										<a href="/manga-6139/" title="Maou To Hajimeru Rpg">
-											Maou To Hajimeru Rpg										</a>
+										<a href="/manga-8042/" title="Youjo Na Majo To Mori No Kuma San: Isekai De Pooshon Tsukutte Nonbiri Slow Life Ga Shitai No Jaga?">
+											Youjo Na Majo To Mori No Kuma San: Isekai De Pooshon Tsukutte Nonbiri Slow Life Ga Shitai No Jaga?										</a>
 									</div>			
 								</div>
 																						</div>
@@ -6683,11 +6683,11 @@ $(document).ready(function() {
 
 				<ul id="subsidiary-menu" class="subsidiary-menu-items">
 					<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="https://aichattings.com?via=welovemanga"><b>AI Girlfriend</b></a></li>
-					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#82f5e7eeedf4e7efe3ece5e3b0b2b0b0c2f2f0edf6edecacefe7"><b>Contact</b></a></li>
+					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#bec9dbd2d1c8dbd3dfd0d9df8c8e8c8cfececcd1cad1d090d3db"><b>Contact</b></a></li>
 					<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="/privacy-policy/"><b>Privacy Policy & Cookies</b></a></li>
 				</ul>
 			</nav><!-- #subsidiary-nav -->
-			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1166747d7e67747c707f7670232123235161637e657e7f3f7c74">[email&#160;protected]</a></b></span>
+			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5720323b3821323a363930366567656517272538233839793a32">[email&#160;protected]</a></b></span>
 		</div>
 	</div>
 	<div class="btn-back-to-top">

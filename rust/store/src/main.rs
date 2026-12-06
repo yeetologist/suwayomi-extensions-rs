@@ -277,8 +277,12 @@ mod tests {
                 .is_file()
         );
         assert!(entries.iter().any(|e| e["packageName"]
-            == "eu.kanade.tachiyomi.extension.all.hentaifox"
+            == "eu.kanade.tachiyomi.extension.en.comix"
             && e.get("descriptor").is_none()));
+        let mut pkgs: Vec<_> = entries.iter().map(|e| &e["packageName"]).collect();
+        pkgs.sort_by_key(ToString::to_string);
+        pkgs.dedup();
+        assert_eq!(pkgs.len(), entries.len(), "duplicate package");
         std::fs::remove_dir_all(&out).unwrap();
     }
 }

@@ -733,7 +733,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Login</h4>
 					</div>
 					<div class="modal-body">
-						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="signin_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=login&token=16c82895a88618d74ed0b766e5152120">
 							<div id='signin_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -783,7 +783,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Register</h4>
 					</div>
 					<div class="modal-body">
-						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="register_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=register&token=16c82895a88618d74ed0b766e5152120">
 							<div id='register_output' class='form_output'></div>
 							<div class="form-group">
 								<label for="exampleInputPassword1">Email</label>
@@ -839,7 +839,7 @@ ul.dropdown-menu.msg_list .noti.not-read .message {
 						<h4 class="modal-title" id="myModalLabel">Forget Password</h4>
 					</div>
 					<div class="modal-body">
-						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=caaa457cb08b824ee9a73798ce602ee9">
+						<form id="forgot_password_form" class="form-signin" method="POST" action="/controllers/cont.userForm.php?action=forgot_password&token=16c82895a88618d74ed0b766e5152120">
 							<div id='forgot_password_output' class='form_output'></div>
 							<label class="checkbox">
 								Enter the email address you have registered for here. We will send you an email so you can retrieve your password.							</label>
@@ -1047,7 +1047,7 @@ $(document).ready(function() {
 					<li><b><i class="fa fa-tags fa-md text-primary" aria-hidden="true"></i> Genre(s)</b>: <small><a class="btn btn-xs btn-danger" href='/manga-list-genre-adventure.html'>Adventure</a>  <a class="btn btn-xs btn-danger" href='/manga-list-genre-comedy.html'>Comedy</a>  <a class="btn btn-xs btn-danger" href='/manga-list-genre-fantasy.html'>Fantasy</a></small></li>
 					<li><b><i class="fa fa-spinner fa-pulse fa-md fa-fw text-info"></i> Status</b>: <a href="/manga-on-going.html" class="btn btn-xs btn-success">On going</a></li>
 					<li><b><i class="fa fa-user-plus fa-md text-success" aria-hidden="true"></i> Magazine</b>: <small><a class="btn btn-xs btn-warning" href='/manga-list-magazine-denshi-birz.html'>Denshi Birz</a></small></li>
-					<li><b><i class="fa fa-eye fa-md text-warning" aria-hidden="true"></i> Views</b>: 14243767</li>
+					<li><b><i class="fa fa-eye fa-md text-warning" aria-hidden="true"></i> Views</b>: 14243794</li>
 				</ul>
 				<br />
 				<small>
@@ -1669,22 +1669,22 @@ $(document).ready(function() {
     <div class="tab-pane fade in active" id="week" role="tabpanel">
 
                 <div class="topmonth-content">
-            <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201110/5faa1046d57cb_5faa10473ef09.jpg?imgmax=150" alt="SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~ - RAW" width="100" height="120" />
+            <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201019/5f8d07a31a2b4_5f8d07a4e541e.jpg?imgmax=150" alt="OUKOKU E TSUZUKU MICHI (MANGA) - RAW" width="100" height="120" />
             <ul class="mangaW">
-              <h3 class="title-h3 text-truncate"><a href="/82/">SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~ - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">765</a></p></li>
-              <li><p class="last_update">Last Chapter: <a href="/wlmr-shangrila-frontier-shitty-games-hunter-challenges-godly-game-raw-chapter-289.html" type="button" class="btn btn-xs btn-success">289</a></p></li>
+              <h3 class="title-h3 text-truncate"><a href="/542/">OUKOKU E TSUZUKU MICHI (MANGA) - RAW</a></h3>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">827</a></p></li>
+              <li><p class="last_update">Last Chapter: <a href="/wlmr-oukoku-e-tsuzuku-michi-manga-raw-chapter-129.html" type="button" class="btn btn-xs btn-success">129</a></p></li>
             </ul>
           </div>
           <div class="clearfix"></div>
           <hr class="hr">
 
                     <div class="topmonth-content">
-            <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201019/5f8d07a31a2b4_5f8d07a4e541e.jpg?imgmax=150" alt="OUKOKU E TSUZUKU MICHI (MANGA) - RAW" width="100" height="120" />
+            <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201110/5faa1046d57cb_5faa10473ef09.jpg?imgmax=150" alt="SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~ - RAW" width="100" height="120" />
             <ul class="mangaW">
-              <h3 class="title-h3 text-truncate"><a href="/542/">OUKOKU E TSUZUKU MICHI (MANGA) - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">760</a></p></li>
-              <li><p class="last_update">Last Chapter: <a href="/wlmr-oukoku-e-tsuzuku-michi-manga-raw-chapter-129.html" type="button" class="btn btn-xs btn-success">129</a></p></li>
+              <h3 class="title-h3 text-truncate"><a href="/82/">SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~ - RAW</a></h3>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">823</a></p></li>
+              <li><p class="last_update">Last Chapter: <a href="/wlmr-shangrila-frontier-shitty-games-hunter-challenges-godly-game-raw-chapter-289.html" type="button" class="btn btn-xs btn-success">289</a></p></li>
             </ul>
           </div>
           <div class="clearfix"></div>
@@ -1694,7 +1694,7 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200729/5f21406abcfdf_5f21406caf66e.jpg?imgmax=150" alt="A Harem in the Fantasy World Dungeon" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/1164/">A Harem in the Fantasy World Dungeon</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">635</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">686</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-isekai-meikyuu-de-harem-o-raw-chapter-29.4.html" type="button" class="btn btn-xs btn-success">29.4</a></p></li>
             </ul>
           </div>
@@ -1705,8 +1705,8 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200807/5f2cc4cb3e599_5f2cc4ccd2093.jpg?imgmax=150" alt="MEZAMETARA SAIKYOU SOUBI TO UCHUUSEN-MOCHI DATTA NO DE, IKKODATE MEZASHITE YOUHEI TOSHITE JIYUU NI IKITAI (MANGA) - RAW" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/4/">MEZAMETARA SAIKYOU SOUBI TO UCHUUSEN-MOCHI DATTA NO DE, IKKODATE MEZASHITE YOUHEI TOSHITE JIYUU NI IKITAI (MANGA) - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">625</a></p></li>
-              <li><p class="last_update">Last Chapter: <a href="/wlmr-mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai-manga-raw-chapter-61.2.html" type="button" class="btn btn-xs btn-success">61.2</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">683</a></p></li>
+              <li><p class="last_update">Last Chapter: <a href="/wlmr-mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai-manga-raw-chapter-62.1.html" type="button" class="btn btn-xs btn-success">62.1</a></p></li>
             </ul>
           </div>
           <div class="clearfix"></div>
@@ -1716,7 +1716,7 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200829/5f49e0153900d_5f49e01654644.jpg?imgmax=150" alt="That Time I Got Reincarnated as a Slime (Manga)" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/1643/">That Time I Got Reincarnated as a Slime (Manga)</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">616</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">666</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-tensei-shitara-slime-datta-ken-raw-chapter-148.html" type="button" class="btn btn-xs btn-success">148</a></p></li>
             </ul>
           </div>
@@ -1730,7 +1730,7 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201110/5faa1046d57cb_5faa10473ef09.jpg?imgmax=150" alt="SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~ - RAW" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/82/">SHANGRILA FRONTIER ~ SHITTY GAMES HUNTER CHALLENGES GODLY GAME ~ - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">659</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">717</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-shangrila-frontier-shitty-games-hunter-challenges-godly-game-raw-chapter-289.html" type="button" class="btn btn-xs btn-success">289</a></p></li>
             </ul>
           </div>
@@ -1741,19 +1741,8 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201019/5f8d07a31a2b4_5f8d07a4e541e.jpg?imgmax=150" alt="OUKOKU E TSUZUKU MICHI (MANGA) - RAW" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/542/">OUKOKU E TSUZUKU MICHI (MANGA) - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">642</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">709</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-oukoku-e-tsuzuku-michi-manga-raw-chapter-129.html" type="button" class="btn btn-xs btn-success">129</a></p></li>
-            </ul>
-          </div>
-          <div class="clearfix"></div>
-          <hr class="hr">
-
-                    <div class="topmonth-content">
-            <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200729/5f21406abcfdf_5f21406caf66e.jpg?imgmax=150" alt="A Harem in the Fantasy World Dungeon" width="100" height="120" />
-            <ul class="mangaW">
-              <h3 class="title-h3 text-truncate"><a href="/1164/">A Harem in the Fantasy World Dungeon</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">542</a></p></li>
-              <li><p class="last_update">Last Chapter: <a href="/wlmr-isekai-meikyuu-de-harem-o-raw-chapter-29.4.html" type="button" class="btn btn-xs btn-success">29.4</a></p></li>
             </ul>
           </div>
           <div class="clearfix"></div>
@@ -1763,8 +1752,19 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200807/5f2cc4cb3e599_5f2cc4ccd2093.jpg?imgmax=150" alt="MEZAMETARA SAIKYOU SOUBI TO UCHUUSEN-MOCHI DATTA NO DE, IKKODATE MEZASHITE YOUHEI TOSHITE JIYUU NI IKITAI (MANGA) - RAW" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/4/">MEZAMETARA SAIKYOU SOUBI TO UCHUUSEN-MOCHI DATTA NO DE, IKKODATE MEZASHITE YOUHEI TOSHITE JIYUU NI IKITAI (MANGA) - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">541</a></p></li>
-              <li><p class="last_update">Last Chapter: <a href="/wlmr-mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai-manga-raw-chapter-61.2.html" type="button" class="btn btn-xs btn-success">61.2</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">599</a></p></li>
+              <li><p class="last_update">Last Chapter: <a href="/wlmr-mezametara-saikyou-soubi-to-uchuusen-mochi-datta-no-de-ikkodate-mezashite-youhei-toshite-jiyuu-ni-ikitai-manga-raw-chapter-62.1.html" type="button" class="btn btn-xs btn-success">62.1</a></p></li>
+            </ul>
+          </div>
+          <div class="clearfix"></div>
+          <hr class="hr">
+
+                    <div class="topmonth-content">
+            <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200729/5f21406abcfdf_5f21406caf66e.jpg?imgmax=150" alt="A Harem in the Fantasy World Dungeon" width="100" height="120" />
+            <ul class="mangaW">
+              <h3 class="title-h3 text-truncate"><a href="/1164/">A Harem in the Fantasy World Dungeon</a></h3>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">593</a></p></li>
+              <li><p class="last_update">Last Chapter: <a href="/wlmr-isekai-meikyuu-de-harem-o-raw-chapter-29.4.html" type="button" class="btn btn-xs btn-success">29.4</a></p></li>
             </ul>
           </div>
           <div class="clearfix"></div>
@@ -1774,7 +1774,7 @@ $(document).ready(function() {
             <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200829/5f49e0153900d_5f49e01654644.jpg?imgmax=150" alt="That Time I Got Reincarnated as a Slime (Manga)" width="100" height="120" />
             <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/1643/">That Time I Got Reincarnated as a Slime (Manga)</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">506</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">556</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-tensei-shitara-slime-datta-ken-raw-chapter-148.html" type="button" class="btn btn-xs btn-success">148</a></p></li>
             </ul>
           </div>
@@ -1789,7 +1789,7 @@ $(document).ready(function() {
           <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200825/5f4494c81afa9_5f4494cb3d291.jpg?imgmax=150" alt="Isekai de Tochi o Katte Noujou o Tsukurou - Raw" width="100" height="120" />
           <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/18/">Isekai de Tochi o Katte Noujou o Tsukurou - Raw</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">14243768</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">14243795</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-isekai-de-tochi-o-katte-noujou-o-tsukurou-raw-chapter-74.html" type="button" class="btn btn-xs btn-success">74</a></p></li>
           </ul>
         </div>
@@ -1801,7 +1801,7 @@ $(document).ready(function() {
           <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200802/5f265b9a3a9bc_5f265b9d1f007.jpg?imgmax=150" alt="FUKUSHUU KANSUISHA NO JINSEI NISHUUME ISEKAITAN - RAW" width="100" height="120" />
           <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/589/">FUKUSHUU KANSUISHA NO JINSEI NISHUUME ISEKAITAN - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">13798753</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">13798767</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-fukushuu-kansuisha-no-jinsei-nishuume-isekaitan-raw-chapter-73.html" type="button" class="btn btn-xs btn-success">73</a></p></li>
           </ul>
         </div>
@@ -1813,7 +1813,7 @@ $(document).ready(function() {
           <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20201119/5fb6641555a5f_5fb664165a617.jpg?imgmax=150" alt="TENSEI GOBLIN DA KEDO SHITSUMON ARU? - RAW" width="100" height="120" />
           <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/562/">TENSEI GOBLIN DA KEDO SHITSUMON ARU? - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">13574336</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">13574354</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-tensei-goblin-da-kedo-shitsumon-aru-raw-chapter-156.html" type="button" class="btn btn-xs btn-success">156</a></p></li>
           </ul>
         </div>
@@ -1825,7 +1825,7 @@ $(document).ready(function() {
           <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200730/5f225032720e6_5f225032e017f.jpg?imgmax=150" alt="DANSHI KOUKOUSEI WO YASHINAITAI ONEE-SAN NO HANASHI - RAW" width="100" height="120" />
           <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/112/">DANSHI KOUKOUSEI WO YASHINAITAI ONEE-SAN NO HANASHI - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">10620384</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">10620392</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-danshi-koukousei-wo-yashinaitai-onee-san-no-hanashi-raw-chapter-362.html" type="button" class="btn btn-xs btn-success">362</a></p></li>
           </ul>
         </div>
@@ -1837,7 +1837,7 @@ $(document).ready(function() {
           <img class="thumbnail pull-left lazy" src="https://s4.ihlv1.xyz/images/20200804/272_5f28ef605783c.jpg?imgmax=150" alt="PARALLEL PARADISE - RAW" width="100" height="120" />
           <ul class="mangaW">
               <h3 class="title-h3 text-truncate"><a href="/362/">PARALLEL PARADISE - RAW</a></h3>
-              <li><p class="view">Views: <a class="btn btn-xs btn-default">1002593</a></p></li>
+              <li><p class="view">Views: <a class="btn btn-xs btn-default">1002629</a></p></li>
               <li><p class="last_update">Last Chapter: <a href="/wlmr-parallel-paradise-raw-chapter-347.html" type="button" class="btn btn-xs btn-success">347</a></p></li>
           </ul>
         </div>
@@ -2207,11 +2207,11 @@ $(document).ready(function() {
 
 				<ul id="subsidiary-menu" class="subsidiary-menu-items">
 					<li id="menu-item-44" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44"><a href="https://aichattings.com?via=welovemanga"><b>AI Girlfriend</b></a></li>
-					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#0b7c6e67647d6e666a656c6a393b39394b7b79647f646525666e"><b>Contact</b></a></li>
+					<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="/cdn-cgi/l/email-protection#1661737a7960737b777871772426242456666479627978387b73"><b>Contact</b></a></li>
 					<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="/privacy-policy/"><b>Privacy Policy & Cookies</b></a></li>
 				</ul>
 			</nav><!-- #subsidiary-nav -->
-			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2a5b7bebda4b7bfb3bcb5b3e0e2e0e092a2a0bda6bdbcfcbfb7">[email&#160;protected]</a></b></span>
+			<span class="small-text">Email to contact: <b> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d0a7b5bcbfa6b5bdb1beb7b1e2e0e2e290a0a2bfa4bfbefebdb5">[email&#160;protected]</a></b></span>
 		</div>
 	</div>
 	<div class="btn-back-to-top">
