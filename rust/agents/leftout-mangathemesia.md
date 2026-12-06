@@ -4,7 +4,7 @@ Read rust/agents/engine-brief.md first and follow it, with these changes: the en
 
 - Crate: rust/mangathemesia (engine type `mangathemesia::MangaThemesia`), already serving its other sites from sites/*.json. Every existing recorded case must keep passing.
 - Kotlin theme: lib-multisrc/mangathemesia/.
-- Sites (9), as src/<lang-dir>/<site-dir>; each has a recording in rust/record/<site-dir>/<lang> and must replay: en/rokaricomics, es/bloomscans, es/mangatv, , id/apkomik, id/astralscans, id/komiktap, id/mangacan, id/mangasusu.
+- Sites (9), as src/<lang-dir>/<site-dir>; each has a recording in rust/record/<site-dir>/<lang> and must replay: en/rokaricomics, es/bloomscans, es/mangatv, id/luvyaa, id/apkomik, id/astralscans, id/komiktap, id/mangacan, id/mangasusu.
 - tests/cases.rs already expects 11 replayed sites; do not edit it.
 
 ## How
