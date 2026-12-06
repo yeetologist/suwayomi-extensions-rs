@@ -31,6 +31,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const PREF_MIRROR: &str = "preferred_mirror";
 const PREF_CHAPTER_COMMENTS: &str = "chapterComments";
 const PREF_SORT_CHAPTER: &str = "sortChapter";
+const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 #[derive(Default)]
 struct Prefs {
@@ -102,6 +103,9 @@ impl Dm5 {
         request
             .headers
             .push(("Cookie".to_owned(), "isAdult=1".to_owned()));
+        request
+            .headers
+            .push(("User-Agent".to_owned(), USER_AGENT.to_owned()));
         if let Some(referer) = referer {
             request
                 .headers
@@ -421,5 +425,16 @@ mod tests {
             .await?;
         assert_eq!(source.current_base_url(), "https://www.dm5.cn");
         Ok(())
+    }
+
+    #[test]
+    fn build_request_sets_desktop_user_agent() {
+        let request = Dm5::build_request("https://www.dm5.com/manhua-list-p1/".to_owned(), None);
+        assert!(
+            request
+                .headers
+                .iter()
+                .any(|(name, value)| name == "User-Agent" && value == USER_AGENT)
+        );
     }
 }
