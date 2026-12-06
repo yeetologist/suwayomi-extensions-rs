@@ -724,7 +724,7 @@ EXTS: dict[str, ExtConf] = {
         "query": "love",
         "missing": {"url": "AUTO", "title": "missing"},
     },
-    "Luvyaa": {
+    "luvyaa": {
         "jar": "tachiyomi-id.Luvyaa-v1.6.8.jar",
         "langs": ["id"],
         "query": "love",
